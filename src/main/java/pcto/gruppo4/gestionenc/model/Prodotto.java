@@ -8,7 +8,6 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
-import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
@@ -20,8 +19,9 @@ import lombok.Setter;
 
 @Getter @Setter
 @NoArgsConstructor(access = AccessLevel.PACKAGE)
-@Entity @Table(name = "Prodotti")
+@Entity
 public class Prodotto implements Serializable {
+	// Fields
 	@Setter(AccessLevel.PRIVATE)
 	@Id @GeneratedValue(strategy = GenerationType.SEQUENCE)
 	private long codice;
@@ -32,10 +32,18 @@ public class Prodotto implements Serializable {
 	@NotNull @Size(max = 200)
 	private String descrizione;
 
+	// Children
 	@Setter(AccessLevel.PRIVATE)
 	@OneToMany(mappedBy = "prodotto")
 	private List<Lotto> lotti;
 
+	// Constructors
+	public Prodotto(@NotBlank @Size(max = 50) String nome, @NotNull @Size(max = 200) String descrizione) {
+		this.nome = nome;
+		this.descrizione = descrizione;
+	}
+
+	// Methods
 	@Override
 	public String toString() {
 		return Long.toString(codice);

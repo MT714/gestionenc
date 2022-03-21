@@ -11,7 +11,6 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
-import javax.persistence.Table;
 import javax.validation.constraints.DecimalMin;
 import javax.validation.constraints.Digits;
 import javax.validation.constraints.Min;
@@ -24,8 +23,9 @@ import lombok.Setter;
 
 @Getter @Setter
 @NoArgsConstructor(access = AccessLevel.PACKAGE)
-@Entity @Table(name = "Lotti")
+@Entity
 public class Lotto implements Serializable {
+	// Fields
 	@Setter(AccessLevel.PRIVATE)
 	@Id @GeneratedValue(strategy = GenerationType.SEQUENCE)
 	private long codice;
@@ -34,23 +34,46 @@ public class Lotto implements Serializable {
 	@ManyToOne @JoinColumn(name = "prodotto")
 	private Prodotto prodotto;
 
-	@NotNull @Min(1)
-	private int quantita;
+	@Min(1)
+	private int quantita = 1;
 
 	@NotNull @DecimalMin("0")
 	@Digits(integer = 18, fraction = 2)
 	private BigDecimal prezzo;
 
-	@ManyToOne @JoinColumn(name = "reparto")
-	private Reparto reparto;
+	@Setter(AccessLevel.PRIVATE)
+	@ManyToOne @JoinColumn(name = "produttore")
+	private Reparto produttore;
 
+	@Setter(AccessLevel.PRIVATE)
 	@ManyToOne @JoinColumn(name = "fornitore")
-	private Fornitore fornitore;
+	private Esterno fornitore;
 
+	// Children
 	@Setter(AccessLevel.PRIVATE)
 	@OneToMany(mappedBy = "lotto")
 	private List<NonConformita> nonConformita;
 
+	// Constructors
+	public Lotto(@NotNull Prodotto prodotto, @Min(1) int quantita,
+			@NotNull @DecimalMin("0") @Digits(integer = 18, fraction = 2) BigDecimal prezzo,
+			@NotNull Esterno fornitore) {
+		this.prodotto = prodotto;
+		this.quantita = quantita;
+		this.prezzo = prezzo;
+		this.fornitore = fornitore;
+	}
+
+	public Lotto(@NotNull Prodotto prodotto, @Min(1) int quantita,
+			@NotNull @DecimalMin("0") @Digits(integer = 18, fraction = 2) BigDecimal prezzo,
+			@NotNull Reparto produttore) {
+		this.prodotto = prodotto;
+		this.quantita = quantita;
+		this.prezzo = prezzo;
+		this.produttore = produttore;
+	}
+
+	// Methods
 	@Override
 	public String toString() {
 		return Long.toString(codice);

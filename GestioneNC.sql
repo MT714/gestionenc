@@ -27,7 +27,7 @@ CREATE TABLE Utente (
 	cognome varchar(30) NOT NULL,
 	cf char(16) NOT NULL UNIQUE,
 	dataNascita date NOT NULL,
-	reparto bigint UNSIGNED NOT NULL,
+	reparto bigint UNSIGNED,
 	FOREIGN KEY (reparto) REFERENCES Reparto(codice)
 );
 CREATE TABLE Lotto (
@@ -47,7 +47,7 @@ CREATE TABLE NonConformita (
 	stato enum('SEGNALAZIONE', 'RIFIUTATA', 'APERTA', 'CHIUSA') NOT NULL DEFAULT 'SEGNALAZIONE',
 	dataSegnalazione date NOT NULL,
 	dataFineAnalisi date,
-	risultatoAnalisi VARCHAR(200),
+	risultatoAnalisi varchar(200),
 	lotto bigint UNSIGNED NOT NULL,
 	cliente char(11),
 	utente varchar(30),
@@ -59,7 +59,7 @@ CREATE TABLE NonConformita (
 );
 CREATE TABLE Azione (
 	codice bigint UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-	nc bigint UNSIGNED NOT NULL,
+	nc bigint UNSIGNED,
 	dataInizio date NOT NULL,
 	dataFine date,
 	descrizione varchar(200) NOT NULL,

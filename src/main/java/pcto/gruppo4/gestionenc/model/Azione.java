@@ -11,7 +11,6 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
-import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
@@ -21,43 +20,57 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Getter
-@Setter
+@Getter @Setter
 @NoArgsConstructor(access = AccessLevel.PACKAGE)
 @Entity
-@Table(name = "AzioniCorrettive")
-public class AzioneCorrettiva implements Serializable {
+public class Azione implements Serializable {
+	// Fields
 	@Setter(AccessLevel.PRIVATE)
-	@Id
-	@GeneratedValue(strategy = GenerationType.SEQUENCE)
+	@Id @GeneratedValue(strategy = GenerationType.SEQUENCE)
 	private long codice;
 
+	@Setter(AccessLevel.PRIVATE)
 	@NotNull
-	@ManyToOne
-	@JoinColumn(name = "nc")
+	@ManyToOne @JoinColumn(name = "nc")
 	private NonConformita nc;
 
 	@NotNull
 	private LocalDate dataInizio;
 
-	@NotNull
 	private LocalDate dataFine;
 
-	@NotBlank
-	@Size(max = 200)
+	@NotBlank @Size(max = 200)
 	private String descrizione;
 
-	@NotBlank
 	@Size(max = 200)
 	private String risultato;
 
-	@NotNull
-	private boolean diControllo;
-
 	@Setter(AccessLevel.PRIVATE)
-	@ManyToMany(mappedBy = "azioniCorrettive")
+	@NotNull
+	private TipoAzione tipo = TipoAzione.CORRETTIVA;
+
+	// Children
+	@Setter(AccessLevel.PRIVATE)
+	@ManyToMany(mappedBy = "azioni")
 	private List<Utente> utenti;
 
+	// Constructors
+	public Azione(@NotNull NonConformita nc, @NotNull LocalDate dataInizio, @NotNull LocalDate dataFine,
+			@NotBlank @Size(max = 200) String descrizione, boolean diControllo) {
+		this.nc = nc;
+		this.dataInizio = dataInizio;
+		this.dataFine = dataFine;
+		this.descrizione = descrizione;
+		this.tipo = diControllo ? TipoAzione.CONTROLLO : TipoAzione.CORRETTIVA;
+	}	
+
+	public Azione(@NotNull LocalDate dataInizio, @NotBlank @Size(max = 200) String descrizione) {
+		this.dataInizio = dataInizio;
+		this.descrizione = descrizione;
+		this.tipo = TipoAzione.PREVENTIVA;
+	}
+
+	// Methods
 	@Override
 	public String toString() {
 		return Long.toString(codice);
@@ -65,7 +78,7 @@ public class AzioneCorrettiva implements Serializable {
 
 	@Override
 	public boolean equals(Object obj) {
-		if (obj instanceof AzioneCorrettiva o)
+		if (obj instanceof Azione o)
 			return codice == o.codice;
 		return false;
 	}
@@ -73,5 +86,12 @@ public class AzioneCorrettiva implements Serializable {
 	@Override
 	public int hashCode() {
 		return System.identityHashCode(codice);
+	}
+
+	// Inner
+	public enum TipoAzione {
+		PREVENTIVA,
+		CORRETTIVA,
+		CONTROLLO
 	}
 }

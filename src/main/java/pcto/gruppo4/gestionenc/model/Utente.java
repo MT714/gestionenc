@@ -14,7 +14,6 @@ import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
-import javax.persistence.Table;
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
@@ -27,21 +26,19 @@ import lombok.Setter;
 
 @Getter @Setter
 @NoArgsConstructor(access = AccessLevel.PACKAGE)
-@Entity @Table(name = "Utenti")
+@Entity
 public class Utente implements Serializable {
+	// Fields
 	@Id @Size(min = 5, max = 30)
 	private String user;
 
-	@NotNull
-	@Size(min = 60, max = 60)
+	@NotNull @Size(min = 60, max = 60)
 	private String psw;
 
-	@Column(columnDefinition = "enum('UTENTE', 'SUPERVISORE', 'ADMIN')")
 	@NotNull @Enumerated(EnumType.STRING)
-	private RuoloUtente ruolo;
+	private AutoritaUtente autorita = AutoritaUtente.UTENTE;
 
-	@NotNull
-	private boolean abilitato;
+	private boolean abilitato = true;
 
 	@NotBlank @Email @Size(max = 50)
 	private String email;
@@ -57,21 +54,39 @@ public class Utente implements Serializable {
 	@NotNull @Size(min = 16, max = 16)
 	private String cf;
 
+	@Setter(AccessLevel.PRIVATE)
 	@NotNull
 	private LocalDate dataNascita;
 
-	@Setter(AccessLevel.PRIVATE)
 	@ManyToOne @JoinColumn(name = "reparto")
 	private Reparto reparto;
 
+	// Children
 	@Setter(AccessLevel.PRIVATE)
 	@OneToMany(mappedBy = "utente")
 	private List<NonConformita> segnalazioni;
 
 	@Setter(AccessLevel.PRIVATE)
-	@ManyToMany @JoinTable(name = "UtenteAzione", joinColumns = @JoinColumn(name = "utente"), inverseJoinColumns = @JoinColumn(name = "azione"))
-	private List<AzioneCorrettiva> azioniCorrettive;
+	@ManyToMany @JoinTable(
+		name = "UtenteAzione",
+		joinColumns = @JoinColumn(name = "utente"),
+		inverseJoinColumns = @JoinColumn(name = "azione")
+	)
+	private List<Azione> azioni;
 
+	// Constructors
+	public Utente(@Size(min = 5, max = 30) String user, @NotNull @Size(min = 60, max = 60) String psw,
+			@NotBlank @Size(max = 30) String nome, @NotBlank @Size(max = 30) String cognome,
+			@NotNull @Size(min = 16, max = 16) String cf, @NotNull LocalDate dataNascita) {
+		this.user = user;
+		this.psw = psw;
+		this.nome = nome;
+		this.cognome = cognome;
+		this.cf = cf;
+		this.dataNascita = dataNascita;
+	}
+
+	// Methods
 	@Override
 	public String toString() {
 		return user;
@@ -89,9 +104,8 @@ public class Utente implements Serializable {
 		return System.identityHashCode(user);
 	}
 
-
 	// Inner
-	public enum RuoloUtente {
+	public enum AutoritaUtente {
 		UTENTE,
 		SUPERVISORE,
 		ADMIN

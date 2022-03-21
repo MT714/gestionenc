@@ -1,11 +1,9 @@
 package pcto.gruppo4.gestionenc.model;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
@@ -15,8 +13,6 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
-import javax.validation.constraints.DecimalMin;
-import javax.validation.constraints.Digits;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
@@ -26,71 +22,66 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Getter
-@Setter
+@Getter @Setter
 @NoArgsConstructor(access = AccessLevel.PACKAGE)
 @Entity
 public class NonConformita implements Serializable {
+	// Fields
 	@Setter(AccessLevel.PRIVATE)
-	@Id
-	@GeneratedValue(strategy = GenerationType.SEQUENCE)
+	@Id @GeneratedValue(strategy = GenerationType.SEQUENCE)
 	private long codice;
 
-	@NotBlank
-	@Size(max = 200)
+	@NotBlank @Size(max = 200)
 	private String descrizione;
 
-	@Column(columnDefinition = "enum('SEGNALAZIONE','RIFIUTATA', 'APERTA', 'CHIUSA')")
-	@NotNull
-	@Enumerated(EnumType.STRING)
-	private StatoNC stato;
+	@NotNull @Enumerated(EnumType.STRING)
+	private StatoNC stato = StatoNC.SEGNALAZIONE;
 
+	@Setter(AccessLevel.PRIVATE)
 	@NotNull
-	private LocalDate dataSegnalazione;
+	private LocalDate dataSegnalazione = LocalDate.now();
 
 	private LocalDate dataFineAnalisi;
 
-	@DecimalMin("0")
-	@Digits(integer = 18, fraction = 2)
-	private BigDecimal costoRilevato;
-
-	@NotNull
-	@ManyToOne
-	@JoinColumn(name = "lotto")
-	private Lotto lotto;
-
-	@ManyToOne
-	@JoinColumn(name = "cliente")
-	private Cliente cliente;
-
-	@ManyToOne
-	@JoinColumn(name = "utente")
-	private Utente utente;
-
-	@ManyToOne
-	@JoinColumn(name = "reparto")
-	private Reparto reparto;
+	@Size(max = 200)
+	private String risultatoAnalisi;
 
 	@Setter(AccessLevel.PRIVATE)
-	@OneToMany(mappedBy = "nc")
-	private List<AzioneCorrettiva> azioniCorrettive;
+	@NotNull
+	@ManyToOne @JoinColumn(name = "lotto")
+	private Lotto lotto;
 
-	public NonConformita(@NotBlank @Size(max = 200) String descrizione, @NotNull Lotto lotto, Utente utente) {
+	@Setter(AccessLevel.PRIVATE)
+	@ManyToOne @JoinColumn(name = "cliente")
+	private Esterno cliente;
+
+	@Setter(AccessLevel.PRIVATE)
+	@ManyToOne @JoinColumn(name = "utente")
+	private Utente utente;
+
+	@Setter(AccessLevel.PRIVATE)
+	@ManyToOne @JoinColumn(name = "reparto")
+	private Reparto reparto;
+
+	// Children
+	@Setter(AccessLevel.PRIVATE)
+	@OneToMany(mappedBy = "nc")
+	private List<Azione> azioni;
+
+	// Constructors
+	public NonConformita(@NotBlank @Size(max = 200) String descrizione, @NotNull Lotto lotto, @NotNull Utente utente) {
 		this.descrizione = descrizione;
-		stato = StatoNC.SEGNALAZIONE;
-		dataSegnalazione = LocalDate.now();
 		this.lotto = lotto;
 		this.utente = utente;
 	}
 
-	public NonConformita(@NotBlank @Size(max = 200) String descrizione, @NotNull Lotto lotto, Reparto reparto) {
+	public NonConformita(@NotBlank @Size(max = 200) String descrizione, @NotNull Lotto lotto, @NotNull Reparto reparto) {
 		this.descrizione = descrizione;
-		stato = StatoNC.SEGNALAZIONE;
-		dataSegnalazione = LocalDate.now();
 		this.lotto = lotto;
 		this.reparto = reparto;
 	}
 
+	// Methods
 	@Override
 	public String toString() {
 		return Long.toString(codice);
