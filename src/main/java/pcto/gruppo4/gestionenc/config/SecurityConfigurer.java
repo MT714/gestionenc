@@ -22,17 +22,26 @@ public class SecurityConfigurer extends WebSecurityConfigurerAdapter {
 	@Override
 	protected void configure(AuthenticationManagerBuilder auth) throws Exception {
 		auth.jdbcAuthentication().passwordEncoder(passwordEncoder())
-			.dataSource(dataSource)
-			.usersByUsernameQuery("SELECT user, psw, abilitato FROM Utente WHERE user = ?")
-			.authoritiesByUsernameQuery("SELECT user, autorita from Utente WHERE user = ?");
+				.dataSource(dataSource)
+				.usersByUsernameQuery("SELECT user, psw, abilitato FROM Utente WHERE user = ?")
+				.authoritiesByUsernameQuery("SELECT user, autorita FROM Utente WHERE user = ?");
 	}
 
 	@Override
 	protected void configure(HttpSecurity http) throws Exception {
+		final String SUPERVISORE = "SUPERVISORE";
+		final String ADMIN = "ADMIN";
 		http.authorizeRequests()
-				// .antMatchers("/utente/**").authenticated()
-				// .antMatchers("/supervisore/**").hasAnyAuthority("SUPERVISORE", "ADMIN")
-				.anyRequest().authenticated()
+				.antMatchers("/azioniCorrettive/visualizza").authenticated()
+				.antMatchers("/nonConformita/esegui").authenticated()
+				.antMatchers("/nonConformita/visualizza").authenticated()
+				.antMatchers("/azioniCorrettive/modifica").hasAnyAuthority(SUPERVISORE, ADMIN)
+				.antMatchers("/azioniCorrettive/visualizzaACRep").hasAnyAuthority(SUPERVISORE, ADMIN)
+				.antMatchers("/nonConformita/eseguiNCRep").hasAnyAuthority(SUPERVISORE, ADMIN)
+				.antMatchers("/nonConformita/modifica").hasAnyAuthority(SUPERVISORE, ADMIN)
+				.antMatchers("/nonConformita/visualizzaNCRep").hasAnyAuthority(SUPERVISORE, ADMIN)
+				.antMatchers("/azioniCorrettive/assegna").hasAnyAuthority(SUPERVISORE, ADMIN)
+				.antMatchers("/utenti/visualizza").hasAnyAuthority(SUPERVISORE, ADMIN)
 				.and().formLogin().permitAll()
 				.defaultSuccessUrl("/menu")
 				.and().logout().permitAll()
