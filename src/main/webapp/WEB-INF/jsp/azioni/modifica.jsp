@@ -55,7 +55,7 @@
                     </div>
                     <div class="ms-3">
                         <h6 class="mb-0">${user}</h6>
-                        <span>Ruolo Utente</span>
+                        <span>${autorita}</span>
                     </div>
                 </div>
                 <div class="navbar-nav w-100">

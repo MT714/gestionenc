@@ -108,10 +108,10 @@ VALUES ('imballaggio', 'imballaggio della merce'),
 	('verniciatura', 'verniciatura della merce');
 -- Utenti
 INSERT INTO Utente
-VALUES -- psw: alessandroSup
+VALUES -- psw: aaa
 	(
 		'alessandro1000',
-		'$2a$12$iyENeh9TCorFz1osc7oV1uuyIAqtkoBtwd22lk.Yd3/tk7KZKqqwG',
+		'$2a$12$VRvMpVMVZDnJDd4vM/ujlObiFj0YQWHS4xEyQXbCi/SA5ewllmMQu',
 		'SUPERVISORE',
 		true,
 		'alessandro@banchi.com',

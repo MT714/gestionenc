@@ -10,9 +10,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import pcto.gruppo4.gestionenc.model.Azione;
+import pcto.gruppo4.gestionenc.model.NonConformita;
 import pcto.gruppo4.gestionenc.model.Utente;
 import pcto.gruppo4.gestionenc.service.AzioneService;
-import pcto.gruppo4.gestionenc.service.RepartoService;
+import pcto.gruppo4.gestionenc.service.NonConformitaService;
+import pcto.gruppo4.gestionenc.service.UtenteService;
 
 @Controller
 @RequestMapping("azioni")
@@ -22,10 +24,22 @@ public class AzioniController {
 	@Autowired
 	private AzioneService azioneService;
 	@Autowired
-	private RepartoService repartoService;
+	private UtenteService utenteService;
+	@Autowired
+	private NonConformitaService nonConformitaService;
 
 	public String getIndex() {
 		return REDIRECT_VISUALIZZA_TUTTE;
+	}
+
+	@GetMapping("assegnaAP")
+	public String getAssegnaAP() {
+		return ControllerUtility.ASS_AP;
+	}
+
+	@GetMapping("assegnaAContr")
+	public String getAssegnaAContr() {
+		return ControllerUtility.ASS_ACONTR;
 	}
 
 	@GetMapping("assegna")
@@ -33,10 +47,13 @@ public class AzioniController {
 		String user = authentication.getName();
 		model.addAttribute("user", user);
 
-		List<Utente> utenti = repartoService.findUtentiBySupervisore(user);
+		List<Utente> utenti = utenteService.findByStessoReparto(user);
 		model.addAttribute("utenti", utenti);
 
-		return PageNames.ASS_AC;
+		List<NonConformita> nc = nonConformitaService.findAll();
+		model.addAttribute("nc", nc);
+
+		return ControllerUtility.ASS_AC;
 	}
 
 	@GetMapping("modifica")
@@ -44,7 +61,7 @@ public class AzioniController {
 		String user = authentication.getName();
 		model.addAttribute("user", user);
 
-		return PageNames.MOD_AC;
+		return ControllerUtility.MOD_AC;
 	}
 
 	@GetMapping("visualizzaTutte")
@@ -55,7 +72,7 @@ public class AzioniController {
 		List<Azione> azioni = azioneService.findAll();
 		model.addAttribute("azioni", azioni);
 
-		return PageNames.VIS_AC_REP;
+		return ControllerUtility.VIS_AC_REP;
 	}
 
 	@GetMapping("visualizzaAssegnate")
@@ -67,6 +84,6 @@ public class AzioniController {
 
 		model.addAttribute("azioni", azioni);
 
-		return PageNames.VIS_AC;
+		return ControllerUtility.VIS_AC;
 	}
 }

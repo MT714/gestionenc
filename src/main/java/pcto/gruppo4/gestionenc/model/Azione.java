@@ -5,6 +5,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -46,7 +48,7 @@ public class Azione implements Serializable {
 	private String risultato;
 
 	@Setter(AccessLevel.PRIVATE)
-	@NotNull
+	@NotNull @Enumerated(EnumType.STRING)
 	private TipoAzione tipo = TipoAzione.CORRETTIVA;
 
 	// Children

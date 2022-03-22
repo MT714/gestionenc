@@ -6,6 +6,8 @@
     <meta content="" name="description">
     <title>Assegna Azione Correttiva</title>
 	<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+    <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%>
+
     <!-- Favicon -->
     <link href="img/favicon.ico" rel="icon">
 
@@ -52,8 +54,8 @@
                         <div class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"></div>
                     </div>
                     <div class="ms-3">
-                        <h6 class="mb-0">Nome Utente</h6>
-                        <span>Ruolo Utente</span>
+                        <h6 class="mb-0">${user}</h6>
+                        <span>${autorita}</span>
                     </div>
                 </div>
                 <div class="navbar-nav w-100">
@@ -93,7 +95,7 @@
         <div class="content">
             <!-- Navbar Start -->
             <nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0">
-                <a href="index.html" class="navbar-brand d-flex d-lg-none me-4">
+                <a href="menu" class="navbar-brand d-flex d-lg-none me-4">
                     <h2 class="text-primary mb-0"><i class="fa fa-hashtag"></i></h2>
                 </a>
                 <a href="#" class="sidebar-toggler flex-shrink-0">
@@ -103,34 +105,61 @@
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
                             <img class="rounded-circle me-lg-2" src="/img/undraw_profile.svg" alt="" style="width: 40px; height: 40px;">
-                            <span class="d-none d-lg-inline-flex">Nome Utente</span>
+                            <span class="d-none d-lg-inline-flex">${user}</span>
                         </a>
                         <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
-                            <a href="#" class="dropdown-item">My Profile</a>
-                            <a href="#" class="dropdown-item">Settings</a>
+                            <a href="#" class="dropdown-item">Profilo</a>
                             <a href="#" class="dropdown-item">Log Out</a>
                         </div>
                     </div>
                 </div>
             </nav>
             <!-- Navbar End -->
- <!-- Footer Start -->
- <div class="container-fluid pt-4 px-4">
-	<div class="bg-light rounded-top p-4">
-		<div class="row">
-			<div class="col-12 col-sm-6 text-center text-sm-start">
-				&copy; <a href="#">Your Site Name</a>, All Right Reserved. 
-			</div>
-			<div class="col-12 col-sm-6 text-center text-sm-end">
-				<!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
-				Designed By <a href="https://htmlcodex.com">HTML Codex</a>
-			</div>
-		</div>
-	</div>
-</div>
-<!-- Footer End -->
-</div>
-<!-- Content End -->
+            <div class="col-sm-12 col-xl-6">
+                <div class="bg-light rounded h-100 p-4">
+                    <h6 class="mb-4">Basic Form</h6>
+                    <form:form method="" action="visualizzaTutte">
+                        <div class="mb-3">
+                            <form:label path="nc" class="form-label">Non Conformita</form:label>
+                            <form:input type="text" class="form-control" id="nc" path="nc">
+                        </div>
+                        <div class="mb-3">
+                            <form:label path="dataInizio" class="form-label">data inizio</form:label>
+                            <form:input type="date" class="form-control" id="dataInizio" path="dataInizio">
+                        </div>
+                        <div class="mb-3">
+                            <form:label path="descrizione" class="form-label">descrizione</form:label>
+                            <form:input type="text" class="form-control" id="descrizione" path="descrizione">
+                        </div>
+                        <div class="mb-3">
+                            <form:label path="tipo" class="form-label">tipo</form:label>
+                            <form:input type="text" class="form-control" id="tipo" path="tipo">
+                        </div>
+                        <div class="mb-3">
+                            <form:label path="utenti" class="form-label">utenti</form:label>
+                            <form:select class="form-control" id="utenti" path="utenti" items="utenti">
+                        </div>
+                        <button type="submit" class="btn btn-primary">invia Segnalazione</button>
+                    </form>
+                </div>
+            </div>
+            <!-- Footer Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="bg-light rounded-top p-4">
+                    <div class="row">
+                        <div class="col-12 col-sm-6 text-center text-sm-start">
+                            &copy; <a href="#">Your Site Name</a>, All Right Reserved. 
+                        </div>
+                        <div class="col-12 col-sm-6 text-center text-sm-end">
+                            <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
+                            Designed By <a href="https://htmlcodex.com">HTML Codex</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer End -->
+            </div>
+            <!-- Content End -->
 
 
 <!-- Back to Top -->

@@ -26,6 +26,6 @@ public class UtentiController {
     public String getVisualizzaUtenti(ModelMap model) {
         List<Utente> utenti = utenteService.findAll();
         model.addAttribute("ut", utenti);
-        return PageNames.VIS_UTE;
+        return ControllerUtility.VIS_UTE;
     }
 }

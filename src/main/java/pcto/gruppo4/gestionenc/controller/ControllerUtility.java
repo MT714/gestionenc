@@ -1,15 +1,25 @@
 package pcto.gruppo4.gestionenc.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.core.Authentication;
+import org.springframework.ui.ModelMap;
+
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import pcto.gruppo4.gestionenc.model.Utente;
+import pcto.gruppo4.gestionenc.service.UtenteService;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-final class PageNames {
+@Configuration
+public class ControllerUtility {
 	static final String MENU = "menu";
 	static final String ERROR = "error";
 
 	// Azioni Correttive
 	static final String ASS_AC = "azioni/assegna";
+	static final String ASS_AP = "azioni/assegnaAP";
+	static final String ASS_ACONTR = "azioni/assegnaAContr";
 	static final String MOD_AC = "azioni/modifica";
 	static final String VIS_AC = "azioni/visualizzaAssegnate";
 	static final String VIS_AC_REP = "azioni/visualizzaTutte";
@@ -34,7 +44,26 @@ final class PageNames {
 	 * 
 	 * NC - non conformita'
 	 * AC - azione correttiva
+	 * AP - azione preventiva
+	 * ACONTR - azione di controllo
 	 * 
 	 * REP - reparto
 	 */
+
+	private static UtenteService utenteService;
+
+	@Autowired
+	public ControllerUtility(UtenteService service) {
+		utenteService = service;
+	}
+
+	public static Utente manageAuthenticationInfo(ModelMap model, Authentication authentication) {
+		String user = authentication.getName();
+		Utente utente = utenteService.findByUser(user);
+		String autorita = utente == null ? "INESISTENTE" : utente.getAutorita().name();
+		model.addAttribute("user", user);
+		model.addAttribute("autorita", autorita);
+
+		return utente;
+	}
 }

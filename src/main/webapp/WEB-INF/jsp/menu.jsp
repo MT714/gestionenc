@@ -52,18 +52,17 @@
                     </div>
                     <div class="ms-3">
                         <h6 class="mb-0">${user}</h6>
-                        <span>Ruolo Utente</span>
+                        <span>${autorita}</span>
                     </div>
                 </div>
                 <div class="navbar-nav w-100">
-                    <a href="menu" class="nav-item nav-link active"><i class="fa fa-tachometer-alt me-2"></i>Dashboard</a>
+                    <a class="nav-item nav-link active"><i class="fa fa-tachometer-alt me-2"></i>Dashboard</a>
                     <div class="nav-item dropdown">
-                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Azioni Correttive</a>
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Azioni</a>
                         <div class="dropdown-menu bg-transparent border-0">
-                            <a href="azioni/assegna" class="dropdown-item">Assegna</a>
-                            <a href="azioni/modifica" class="dropdown-item">modica</a>
-                            <a href="azioni/visualizzaAssegnate" class="dropdown-item">visualizza</a>
-                            <a href="azioni/visualizzaTutte" class="dropdown-item">visualizza AC Reparto</a>
+                            <a href="azioni/visualizzaAssegnate" class="dropdown-item">visualizza Azioni Assegnate</a>
+                            <a href="azioni/visualizzaTutte" class="dropdown-item">visualizza Azioni Reparto</a>
+                            <a href="azioni/assegnaAP" class="dropdown-item">assegna Azione Preventiva</a>
                         </div>
                     </div>
                     <div class="nav-item dropdown">
@@ -105,8 +104,7 @@
                             <span class="d-none d-lg-inline-flex">${user}</span>
                         </a>
                         <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
-                            <a href="#" class="dropdown-item">My Profile</a>
-                            <a href="#" class="dropdown-item">Settings</a>
+                            <a href="#" class="dropdown-item">Profilo</a>
                             <a href="../logout" class="dropdown-item">Log Out</a>
                         </div>
                     </div>
@@ -122,7 +120,7 @@
                         <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                             <i class="fa fa-chart-line fa-3x text-primary"></i>
                             <div class="ms-3">
-                                <p class="mb-2">Non Conformit&aacute</p>
+                                <p class="mb-2">Non Conformit&agrave;</p>
                                 <h6 class="mb-0">Numero Non Conformita</h6>
                             </div>
                         </div>

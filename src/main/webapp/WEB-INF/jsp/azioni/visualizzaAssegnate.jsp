@@ -55,7 +55,7 @@
                     </div>
                     <div class="ms-3">
                         <h6 class="mb-0">${user}</h6>
-                        <span>Ruolo Utente</span>
+                        <span>${autorita}</span>
                     </div>
                 </div>
                 <div class="navbar-nav w-100">
@@ -63,8 +63,6 @@
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" ><i class="fa fa-th me-2"></i>Azioni Correttive</a>
                         <div class="dropdown-menu bg-transparent border-0">
-                            <a href="assegnaAzioniCorrettive" class="dropdown-item">Assegna</a>
-                            <a href="modificaAzioniCorrettive" class="dropdown-item">modica</a>
                             <a href="visualizza" class="dropdown-item">visualizza</a>
                             <a href="visualizzaAzioniCorrettiveRep" class="dropdown-item">visualizza AC Reparto</a>
                         </div>
@@ -108,8 +106,7 @@
                             <span class="d-none d-lg-inline-flex">${user}</span>
                         </a>
                         <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
-                            <a href="#" class="dropdown-item">My Profile</a>
-                            <a href="#" class="dropdown-item">Settings</a>
+                            <a href="#" class="dropdown-item">Profilo</a>
                             <a href="#" class="dropdown-item">Log Out</a>
                         </div>
                     </div>
@@ -134,7 +131,7 @@
                                             <th>Data Fine</th>
                                             <th>Descrizione</th>
                                             <th>Risultato</th>
-                                            <th>Di Controllo</th>
+                                            <th>Tipo</th>
                                             <c:forEach items="${azioni}" var="a">
                                         </tr>
                                     </thead>
@@ -146,7 +143,9 @@
                                             <td style="min-width:100px;">${a.dataFine}</td>
                                             <td>${a.descrizione}</td>
                                             <td>${a.risultato}</td>
-                                            <td>${a.diControllo}</td>
+                                            <td>${a.tipo}</td>
+                                            <td><a href="assegna" class="dropdown-item">Assegna</a></td>
+                                            <td><a href="modifica" class="dropdown-item">modica</a></td>
                                         </tr>
                                         </c:forEach>
                                     </tbody>
