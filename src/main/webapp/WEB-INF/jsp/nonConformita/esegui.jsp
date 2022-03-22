@@ -53,23 +53,23 @@
                         <div class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"></div>
                     </div>
                     <div class="ms-3">
-                        <h6 class="mb-0">Nome Utente</h6>
+                        <h6 class="mb-0">${user}</h6>
                         <span>Ruolo Utente</span>
                     </div>
                 </div>
                 <div class="navbar-nav w-100">
                     <a href="../menu" class="nav-item nav-link"><i class="fa fa-tachometer-alt me-2"></i>Dashboard</a>
                     <div class="nav-item dropdown">
-                        <a href="#" class="nav-link dropdown-toggle" active data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Azioni <br/>Correttive</a>
+                        <a href="#" class="nav-link dropdown-toggle" active data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Azioni Correttive</a>
                         <div class="dropdown-menu bg-transparent border-0">
-                            <a href="../azioniCorrettive/assegna" class="dropdown-item">Assegna</a>
-                            <a href="../azioniCorrettive/modifica.jsp" class="dropdown-item">modica</a>
-                            <a href="../azioniCorrettive/visualizza" class="dropdown-item">visualizza</a>
-                            <a href="../azioniCorrettive/visualizzaACRep" class="dropdown-item">visualizza AC Reparto</a>
+                            <a href="../azioni/assegna" class="dropdown-item">Assegna</a>
+                            <a href="../azioni/modifica.jsp" class="dropdown-item">modica</a>
+                            <a href="../azioni/visualizza" class="dropdown-item">visualizza</a>
+                            <a href="../azioni/visualizzaACRep" class="dropdown-item">visualizza AC Reparto</a>
                         </div>
                     </div>
                     <div class="nav-item dropdown">
-                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Non Conformit&agrave;</a>
+                        <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Non Conformit&agrave;</a>
                         <div class="dropdown-menu bg-transparent border-0">
                             <a href="eseguiSegnalazione" class="dropdown-item">esegui</a>
                             <a href="eseguiSegnalazioneRep" class="dropdown-item">esegui NC Reparto</a>
@@ -104,7 +104,7 @@
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
                             <img class="rounded-circle me-lg-2" src="/img/undraw_profile.svg" alt="" style="width: 40px; height: 40px;">
-                            <span class="d-none d-lg-inline-flex">Nome Utente</span>
+                            <span class="d-none d-lg-inline-flex">${user}</span>
                         </a>
                         <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
                             <a href="#" class="dropdown-item">My Profile</a>

@@ -14,7 +14,7 @@ import pcto.gruppo4.gestionenc.model.Azione;
 import pcto.gruppo4.gestionenc.service.AzioneService;
 
 @Controller
-@RequestMapping("azione")
+@RequestMapping("azioni")
 public class AzioneController {
 	@Autowired
 	private AzioneService azioneService;
@@ -40,7 +40,7 @@ public class AzioneController {
 	@GetMapping("visualizza")
 	public String getAzioniCorrettive(ModelMap model, HttpServletRequest request) {
 
-		//String user = request.getUserPrincipal().getName();
+		// String user = request.getUserPrincipal().getName();
 		List<Azione> azioni = azioneService.findAll();
 
 		model.addAttribute("azioni", azioni);

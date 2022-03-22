@@ -9,10 +9,10 @@ final class PageNames {
 	static final String ERROR = "error";
 
 	// Azioni Correttive
-	static final String ASS_AC = "azioniCorrettive/assegna";
-	static final String MOD_AC = "azioniCorrettive/modifica";
-	static final String VIS_AC = "azioniCorrettive/visualizza";
-	static final String VIS_AC_REP = "azioniCorrettive/visualizzaACRep";
+	static final String ASS_AC = "azioni/assegna";
+	static final String MOD_AC = "azioni/modifica";
+	static final String VIS_AC = "azioni/visualizza";
+	static final String VIS_AC_REP = "azioni/visualizzaACRep";
 
 	// Non Conformita
 	static final String ESE_NC = "nonConformita/esegui";

@@ -12,20 +12,20 @@ import pcto.gruppo4.gestionenc.model.Utente;
 import pcto.gruppo4.gestionenc.service.UtenteService;
 
 @Controller
-@RequestMapping("utente")
+@RequestMapping("utenti")
 public class UtentiController {
     @Autowired
     private UtenteService utenteService;
-    
+
     @GetMapping("")
     public String getIndex() {
         return "redirect:/visualizzaUtenti";
     }
 
     @GetMapping("visualizzaUtenti")
-	public String getVisualizzaUtenti(ModelMap model) {
-		List<Utente> utenti = utenteService.findAll();
-		model.addAttribute("ut", utenti);
-		return PageNames.VIS_UTE;
-	}
+    public String getVisualizzaUtenti(ModelMap model) {
+        List<Utente> utenti = utenteService.findAll();
+        model.addAttribute("ut", utenti);
+        return PageNames.VIS_UTE;
+    }
 }

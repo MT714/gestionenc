@@ -59,7 +59,7 @@
                 <div class="navbar-nav w-100">
                     <a href="../menu" class="nav-item nav-link"><i class="fa fa-tachometer-alt me-2"></i>Dashboard</a>
                     <div class="nav-item dropdown">
-                        <a href="#" class="nav-link dropdown-toggle" active data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Azioni <br/>Correttive</a>
+                        <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" ><i class="fa fa-th me-2"></i>Azioni Correttive</a>
                         <div class="dropdown-menu bg-transparent border-0">
                             <a href="assegnaAzioniCorrettive" class="dropdown-item">Assegna</a>
                             <a href="modificaAzioniCorrettive" class="dropdown-item">modica</a>

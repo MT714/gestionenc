@@ -60,10 +60,10 @@
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Azioni Correttive</a>
                         <div class="dropdown-menu bg-transparent border-0">
-                            <a href="azioniCorrettive/assegnaAzioniCorrettive" class="dropdown-item">Assegna</a>
-                            <a href="azioniCorrettive/modificaAzioniCorrettive" class="dropdown-item">modica</a>
-                            <a href="azioniCorrettive/visualizza" class="dropdown-item">visualizza</a>
-                            <a href="azioniCorrettive/visualizzaAzioniCorrettiveRep" class="dropdown-item">visualizza AC Reparto</a>
+                            <a href="azioni/assegnaAzioniCorrettive" class="dropdown-item">Assegna</a>
+                            <a href="azioni/modificaAzioniCorrettive" class="dropdown-item">modica</a>
+                            <a href="azioni/visualizza" class="dropdown-item">visualizza</a>
+                            <a href="azioni/visualizzaAzioniCorrettiveRep" class="dropdown-item">visualizza AC Reparto</a>
                         </div>
                     </div>
                     <div class="nav-item dropdown">
@@ -92,7 +92,7 @@
         <div class="content">
             <!-- Navbar Start -->
             <nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0">
-                <a href="index.html" class="navbar-brand d-flex d-lg-none me-4">
+                <a href="menu" class="navbar-brand d-flex d-lg-none me-4">
                     <h2 class="text-primary mb-0"><i class="fa fa-hashtag"></i></h2>
                 </a>
                 <a href="#" class="sidebar-toggler flex-shrink-0">
@@ -102,7 +102,7 @@
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
                             <img class="rounded-circle me-lg-2" src="/img/undraw_profile.svg" alt="" style="width: 40px; height: 40px;">
-                            <span class="d-none d-lg-inline-flex">Nome Utente</span>
+                            <span class="d-none d-lg-inline-flex">${user}</span>
                         </a>
                         <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
                             <a href="#" class="dropdown-item">My Profile</a>
