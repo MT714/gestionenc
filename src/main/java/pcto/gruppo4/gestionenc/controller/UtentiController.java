@@ -19,10 +19,10 @@ public class UtentiController {
 
     @GetMapping("")
     public String getIndex() {
-        return "redirect:/visualizzaUtenti";
+        return "redirect:/visualizza";
     }
 
-    @GetMapping("visualizzaUtenti")
+    @GetMapping("visualizza")
     public String getVisualizzaUtenti(ModelMap model) {
         List<Utente> utenti = utenteService.findAll();
         model.addAttribute("ut", utenti);

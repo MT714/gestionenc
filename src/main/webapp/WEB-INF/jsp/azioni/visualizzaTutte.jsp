@@ -123,12 +123,12 @@
                     <div class="col-12">
                         <div class="bg-light rounded h-100 p-4">
                             <h6 class="mb-4">Tabella Azioni Correttive</h6>
-                            <div class="table-responsive">
-                                <table class="table"  style="table-layout:fixed; width: 100%;">
+                            <div class="">
+                                <table class="table table-responsive"  >
                                     <thead>
                                         <tr>
-                                            <th>Codice Azione Correttiva</th>
-                                            <th>Codice Non Conformit&aacute</th>
+                                            <th>Codice</th>
+                                            <th>NC</th>
                                             <th>Data Inizio</th>
                                             <th>Data Fine</th>
                                             <th>Descrizione</th>
@@ -141,8 +141,8 @@
                                         <tr>
                                             <td>${a.codice}</td>
                                             <td>${a.nc}</td>
-                                            <td>${a.dataInizio}</td>
-                                            <td>${a.dataFine}</td>
+                                            <td style="min-width:100px;">${a.dataInizio}</td>
+                                            <td style="min-width:100px;">${a.dataFine}</td>
                                             <td>${a.descrizione}</td>
                                             <td>${a.risultato}</td>
                                             <td>${a.diControllo}</td>

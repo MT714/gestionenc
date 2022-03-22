@@ -114,15 +114,14 @@
 
     <!-- Table Start -->
     <div class="container-fluid pt-4 px-4">
-        <div class="row g-4">
+        <div class="row g-4 justify-content-center">
             <div class="col-12">
                 <div class="bg-light rounded h-100 p-4">
                     <h6 class="mb-4">Tabella Utenti</h6>
-                    <div class="table-responsive">
-                        <table class="table"  style="table-layout:fixed; width: 100%;">
+                    <div>
+                        <table class="table table-responsive">
                             <thead>
                                 <tr>
-                                    <caption>Tabella Utenti</caption>
                                     <th>User</th>
                                     <th>Email</th>
                                     <th>Nome</th>
@@ -139,7 +138,7 @@
                                     <td>${a.nome}</td>
                                     <td>${a.cognome}</td>
                                     <td>${a.cf}</td>
-                                    <td>${a.dataNascita}</td>
+                                    <td style="min-width:100px;">${a.dataNascita}</td>
                                 </tr>
                                 </c:forEach>
                             </tbody>

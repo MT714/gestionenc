@@ -11,11 +11,11 @@ final class PageNames {
 	// Azioni Correttive
 	static final String ASS_AC = "azioni/assegna";
 	static final String MOD_AC = "azioni/modifica";
-	static final String VIS_AC = "azioni/visualizza";
-	static final String VIS_AC_REP = "azioni/visualizzaACRep";
+	static final String VIS_AC = "azioni/visualizzaAssegnate";
+	static final String VIS_AC_REP = "azioni/visualizzaTutte";
 
 	// Non Conformita
-	static final String ESE_NC = "nonConformita/esegui";
+	static final String ESE_NC = "nonConformita/eseguiSegnalazione";
 	static final String VIS_NC = "nonConformita/visualizza";
 	static final String ESE_NC_REP = "nonConformita/eseguiNCRep";
 	static final String MOD_NC = "nonConformita/modifica";

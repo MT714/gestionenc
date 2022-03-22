@@ -119,11 +119,11 @@
                     <div class="col-12">
                         <div class="bg-light rounded h-100 p-4">
                             <h6 class="mb-4">Tabella Azioni Correttive</h6>
-                            <div class="table-responsive">
-                                <table class="table"  style="table-layout:fixed; width: 100%;">
+                            <div>
+                                <table class="table table-responsive">
                                     <thead>
                                         <tr>
-                                            <th>Codice Non Conformità</th>
+                                            <th>NC</th>
                                             <th>Descrizione</th>
                                             <th>Stato</th>
                                             <th>Data Segnalazione</th>
@@ -132,7 +132,7 @@
                                             <th>cliente</th>
                                             <th>utente</th>
                                             <th>reparto</th>
-                                            <th>azioniCorrettive</th>
+                                            <th>AC</th>
                                             <c:forEach items="${nc}" var="a">
                                         </tr>
                                     </thead>
@@ -141,8 +141,8 @@
                                             <td>${a.codice}</td>
                                             <td>${a.descrizione}</td>
                                             <td>${a.stato}</td>
-                                            <td>${a.dataSegnalazione}</td>
-                                            <td>${a.dataFineAnalisi}</td>
+                                            <td style="min-width:100px;">${a.dataSegnalazione}</td>
+                                            <td style="min-width:100px;">${a.dataFineAnalisi}</td>
                                             <td>${a.costoRilevato}</td>
                                             <td>${a.cliente}</td>
                                             <td>${a.utente}</td>

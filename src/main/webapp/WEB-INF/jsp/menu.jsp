@@ -60,16 +60,16 @@
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Azioni Correttive</a>
                         <div class="dropdown-menu bg-transparent border-0">
-                            <a href="azioni/assegnaAzioniCorrettive" class="dropdown-item">Assegna</a>
-                            <a href="azioni/modificaAzioniCorrettive" class="dropdown-item">modica</a>
-                            <a href="azioni/visualizza" class="dropdown-item">visualizza</a>
-                            <a href="azioni/visualizzaAzioniCorrettiveRep" class="dropdown-item">visualizza AC Reparto</a>
+                            <a href="azioni/assegna" class="dropdown-item">Assegna</a>
+                            <a href="azioni/modifica" class="dropdown-item">modica</a>
+                            <a href="azioni/visualizzaAssegnate" class="dropdown-item">visualizza</a>
+                            <a href="azioni/visualizzaTutte" class="dropdown-item">visualizza AC Reparto</a>
                         </div>
                     </div>
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Non Conformit&agrave;</a>
                         <div class="dropdown-menu bg-transparent border-0">
-                            <a href="nonConformita/eseguiSegnalazione" class="dropdown-item">esegui</a>
+                            <a href="nonConformita/esegui" class="dropdown-item">esegui</a>
                             <a href="nonConformita/eseguiSegnalazioneRep" class="dropdown-item">esegui NC Reparto</a>
                             <a href="nonConformita/modificaNonConformita" class="dropdown-item">modifica</a>
                             <a href="nonConformita/visualizzaSegnalazione" class="dropdown-item">visualizza</a>

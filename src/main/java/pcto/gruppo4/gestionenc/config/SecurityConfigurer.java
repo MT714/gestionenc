@@ -32,16 +32,21 @@ public class SecurityConfigurer extends WebSecurityConfigurerAdapter {
 		final String SUPERVISORE = "SUPERVISORE";
 		final String ADMIN = "ADMIN";
 		http.authorizeRequests()
-				.antMatchers("/azioni/visualizza").authenticated()
+				.antMatchers("/azioni/visualizzaAssegnate").authenticated()
 				.antMatchers("/nonConformita/esegui").authenticated()
 				.antMatchers("/nonConformita/visualizza").authenticated()
+
+				.antMatchers("/azioni/assegna").hasAnyAuthority(SUPERVISORE, ADMIN)
 				.antMatchers("/azioni/modifica").hasAnyAuthority(SUPERVISORE, ADMIN)
-				.antMatchers("/azioni/visualizzaACRep").hasAnyAuthority(SUPERVISORE, ADMIN)
+				.antMatchers("/azioni/visualizzaTutte").hasAnyAuthority(SUPERVISORE, ADMIN)
+
 				.antMatchers("/nonConformita/eseguiNCRep").hasAnyAuthority(SUPERVISORE, ADMIN)
 				.antMatchers("/nonConformita/modifica").hasAnyAuthority(SUPERVISORE, ADMIN)
 				.antMatchers("/nonConformita/visualizzaNCRep").hasAnyAuthority(SUPERVISORE, ADMIN)
-				.antMatchers("/azioni/assegna").hasAnyAuthority(SUPERVISORE, ADMIN)
+
 				.antMatchers("/utenti/visualizza").hasAnyAuthority(SUPERVISORE, ADMIN)
+
+				.antMatchers("/menu").authenticated()
 				.and().formLogin().permitAll()
 				.defaultSuccessUrl("/menu")
 				.and().logout().permitAll()
