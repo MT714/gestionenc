@@ -64,7 +64,8 @@
                         <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" ><i class="fa fa-th me-2"></i>Azioni Correttive</a>
                         <div class="dropdown-menu bg-transparent border-0">
                             <a href="visualizzaAssegnate" class="dropdown-item">Visualizza Azioni Assegnate</a>
-                            <a href="visualizzaTutte" class="dropdown-item">Visualizza Azioni Reparto</a>
+                            <a href="visualizzaTutte" class="dropdown-item active">Visualizza Azioni Reparto</a>
+                            <a href="azioni/assegnaAP" class="dropdown-item">Assegna Azione Preventiva</a>
                         </div>
                     </div>
                     <div class="nav-item dropdown">
@@ -130,7 +131,7 @@
                                             <th>Data Fine</th>
                                             <th>Descrizione</th>
                                             <th>Risultato</th>
-                                            <th>tipo</th>
+                                            <th>Tipo</th>
                                             <th></th>
                                             <th></th>
                                             <c:forEach items="${azioni}" var="a">
@@ -138,15 +139,15 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td>${a.codice}</td>
-                                            <td>${a.nc}</td>
+                                            <td class="text-center">${a.codice}</td>
+                                            <td class="text-center">${a.nc}</td>
                                             <td style="min-width:100px;">${a.dataInizio}</td>
                                             <td style="min-width:100px;">${a.dataFine}</td>
                                             <td>${a.descrizione}</td>
                                             <td>${a.risultato}</td>
                                             <td>${a.tipo}</td>
                                             <td><a href="assegna" class="dropdown-item">Assegna</a></td>
-                                            <td><a href="modifica" class="dropdown-item">modica</a></td>
+                                            <td><a href="modifica" class="dropdown-item">Modifica</a></td>
                                         </tr>
                                         </c:forEach>
                                     </tbody>

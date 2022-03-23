@@ -137,7 +137,7 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-											<td>${a.codice}</td>
+											<td class="text-center">${a.codice}</td>
 											<td>${a.descrizione}</td>
 											<td>${a.stato}</td>
 											<td style="min-width:100px;">${a.dataSegnalazione}</td>
@@ -146,7 +146,7 @@
 											<td>${a.cliente}</td>
 											<td>${a.utente}</td>
 											<td>${a.reparto}</td>
-											<td>${a.azioniCorrettive}</td>
+											<td class="text-center">${a.azioniCorrettive}</td>
 										</tr>
 										</c:forEach>
                                     </tbody>

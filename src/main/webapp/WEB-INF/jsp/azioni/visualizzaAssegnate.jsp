@@ -63,8 +63,9 @@
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" ><i class="fa fa-th me-2"></i>Azioni Correttive</a>
                         <div class="dropdown-menu bg-transparent border-0">
-                            <a href="visualizzaAssegnate" class="dropdown-item">Visualizza Azioni Assegnate</a>
-                            <a href="visualizzaTutte" class="dropdown-item active">Visualizza Azioni Reparto</a>
+                            <a href="visualizzaAssegnate" class="dropdown-item active">Visualizza Azioni Assegnate</a>
+                            <a href="visualizzaTutte" class="dropdown-item ">Visualizza Azioni Reparto</a>
+                            <a href="azioni/assegnaAP" class="dropdown-item">assegna Azione Preventiva</a>
                         </div>
                     </div>
                     <div class="nav-item dropdown">
@@ -138,8 +139,8 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td>${a.codice}</td>
-                                            <td>${a.nc}</td>
+                                            <td class="text-center">${a.codice}</td>
+                                            <td class="text-center">${a.nc}</td>
                                             <td style="min-width:100px;">${a.dataInizio}</td>
                                             <td style="min-width:100px;">${a.dataFine}</td>
                                             <td>${a.descrizione}</td>

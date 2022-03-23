@@ -115,34 +115,34 @@
                 </div>
             </nav>
             <!-- Navbar End -->
-            <div class="col-sm-12 col-xl-6">
+             <div class="col-sm-12 col-xl-6">
                 <div class="bg-light rounded h-100 p-4">
                     <h6 class="mb-4">Basic Form</h6>
-                    <form:form method="" action="visualizzaTutte">
+                    <form:form action="visualizzaTutte">
                         <div class="mb-3">
                             <form:label path="nc" class="form-label">Non Conformita</form:label>
-                            <form:input type="text" class="form-control" id="nc" path="nc">
+                            <form:input class="form-control" path="nc"/>
                         </div>
                         <div class="mb-3">
                             <form:label path="dataInizio" class="form-label">data inizio</form:label>
-                            <form:input type="date" class="form-control" id="dataInizio" path="dataInizio">
+                            <form:input type="date" class="form-control" path="dataInizio" />
                         </div>
                         <div class="mb-3">
                             <form:label path="descrizione" class="form-label">descrizione</form:label>
-                            <form:input type="text" class="form-control" id="descrizione" path="descrizione">
+                            <form:input class="form-control" path="descrizione"/>
                         </div>
                         <div class="mb-3">
                             <form:label path="tipo" class="form-label">tipo</form:label>
-                            <form:input type="text" class="form-control" id="tipo" path="tipo">
+                            <form:input class="form-control" path="tipo"/>
                         </div>
                         <div class="mb-3">
                             <form:label path="utenti" class="form-label">utenti</form:label>
-                            <form:select class="form-control" id="utenti" path="utenti" items="utenti">
+                            <form:select class="form-control" id="utenti" path="utenti" items="utenti"></form:select>
                         </div>
                         <button type="submit" class="btn btn-primary">invia Segnalazione</button>
-                    </form>
+                    </form:form>
                 </div>
-            </div>
+            </div> 
             <!-- Footer Start -->
             <div class="container-fluid pt-4 px-4">
                 <div class="bg-light rounded-top p-4">

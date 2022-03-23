@@ -29,6 +29,6 @@ public class UtenteService {
         var utente = utenteRepo.findById(user);
         if (!utente.isPresent())
             return Collections.emptyList();
-        return utenteRepo.findByReparto(utente.get().getReparto().getCodice());
+        return utenteRepo.findByReparto(utente.get().getReparto());
     }
 }
