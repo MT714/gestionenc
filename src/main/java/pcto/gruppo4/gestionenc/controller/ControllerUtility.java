@@ -57,12 +57,14 @@ public class ControllerUtility {
 		utenteService = service;
 	}
 
-	public static Utente manageAuthenticationInfo(ModelMap model, Authentication authentication) {
+	public static Utente managePageInfo(ModelMap model, Authentication authentication, String navSelect) {
 		String user = authentication.getName();
 		Utente utente = utenteService.findByUser(user);
 		String autorita = utente == null ? "INESISTENTE" : utente.getAutorita().name();
 		model.addAttribute("user", user);
 		model.addAttribute("autorita", autorita);
+			
+		model.put("selezionato", navSelect);
 
 		return utente;
 	}

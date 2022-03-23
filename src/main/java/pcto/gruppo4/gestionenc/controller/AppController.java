@@ -16,12 +16,13 @@ public class AppController implements ErrorController {
 
 	@GetMapping("menu")
 	public String getMenu(ModelMap model, Authentication authentication) {
-		ControllerUtility.manageAuthenticationInfo(model, authentication);
+		ControllerUtility.managePageInfo(model, authentication, "Dashboard");
 		return ControllerUtility.MENU;
 	}
 
 	@GetMapping("error")
-	public String getError() {
+	public String getError(ModelMap model, Authentication authentication) {
+		ControllerUtility.managePageInfo(model, authentication, "Dashboard");
 		return ControllerUtility.ERROR;
 	}
 

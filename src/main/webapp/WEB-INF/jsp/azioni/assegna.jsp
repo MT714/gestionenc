@@ -1,165 +1,165 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="" name="keywords">
-    <meta content="" name="description">
-    <title>Assegna Azione Correttiva</title>
+	<meta content="width=device-width, initial-scale=1.0" name="viewport">
+	<meta content="" name="keywords">
+	<meta content="" name="description">
+	<title>Assegna Azione Correttiva</title>
 	<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-    <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%>
+	<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 
-    <!-- Favicon -->
-    <link href="img/favicon.ico" rel="icon">
+	<!-- Favicon -->
+	<link href="img/favicon.ico" rel="icon">
 
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Icon Font Stylesheet -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+	<!-- Google Web Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+	
+	<!-- Icon Font Stylesheet -->
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
-    <link href="/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-    <link href="/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+	<!-- Libraries Stylesheet -->
+	<link href="/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+	<link href="/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
 
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="/css/bootstrap.min.css" rel="stylesheet">
+	<!-- Customized Bootstrap Stylesheet -->
+	<link href="/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Template Stylesheet -->
-    <link href="/css/style.css" rel="stylesheet">
+	<!-- Template Stylesheet -->
+	<link href="/css/style.css" rel="stylesheet">
 </head>
 
 <body>
-    <div class="container-xxl position-relative bg-white d-flex p-0">
-        <!-- Spinner Start -->
-        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
-                <span class="sr-only">Loading...</span>
-            </div>
-        </div>
-        <!-- Spinner End -->
+	<div class="container-xxl position-relative bg-white d-flex p-0">
+		<!-- Spinner Start -->
+		<div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+			<div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+				<span class="sr-only">Loading...</span>
+			</div>
+		</div>
+		<!-- Spinner End -->
 
 
-        <!-- Sidebar Start -->
-        <div class="sidebar pe-4 pb-3">
-            <nav class="navbar bg-light navbar-light">
-                <a href="../menu" class="navbar-brand mx-4 mb-3">
-                    <h3 class="text-primary">Gestione <br/>Non Conformit&agrave;</h3>
-                </a>
-                <div class="d-flex align-items-center ms-4 mb-4">
-                    <div class="position-relative">
-                        <img class="rounded-circle" src="/img/undraw_profile.svg" alt="" style="width: 40px; height: 40px;">
-                        <div class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"></div>
-                    </div>
-                    <div class="ms-3">
-                        <h6 class="mb-0">${user}</h6>
-                        <span>${autorita}</span>
-                    </div>
-                </div>
-                <div class="navbar-nav w-100">
-                    <a href="../menu" class="nav-item nav-link"><i class="fa fa-tachometer-alt me-2"></i>Dashboard</a>
-                    <div class="nav-item dropdown">
-                        <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" ><i class="fa fa-th me-2"></i>Azioni Correttive</a>
-                        <div class="dropdown-menu bg-transparent border-0">
-                            <a href="assegnaAzioniCorrettive" class="dropdown-item">Assegna</a>
-                            <a href="modificaAzioniCorrettive" class="dropdown-item">modica</a>
-                            <a href="visualizza" class="dropdown-item">visualizza</a>
-                            <a href="visualizzaAzioniCorrettiveRep" class="dropdown-item">visualizza AC Reparto</a>
-                        </div>
-                    </div>
-                    <div class="nav-item dropdown">
-                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Non Conformit&agrave;</a>
-                        <div class="dropdown-menu bg-transparent border-0">
-                            <a href="../nonConformita/eseguiSegnalazione" class="dropdown-item">esegui</a>
-                            <a href="../nonConformita/eseguiSegnalazioneRep" class="dropdown-item">esegui NC Reparto</a>
-                            <a href="../nonConformita/modificaNonConformita" class="dropdown-item">modifica</a>
-                            <a href="../nonConformita/visualizzaSegnalazione" class="dropdown-item">visualizza</a>
-                            <a href="../nonConformita/visualizzaSegnalazioneRep" class="dropdown-item">visualizza NC Reparto</a>
-                        </div>
-                    </div>
-                    <div class="nav-item dropdown" >
-                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Utenti</a>
-                        <div class="dropdown-menu bg-transparent border-0">
-                            <a href="../utenti/visualizzaUtenti" class="dropdown-item">visualizza</a>
-                        </div>
-                    </div>
-                </div>
-            </nav>
-        </div>
-        <!-- Sidebar End -->
+		<!-- Sidebar Start -->
+		<div class="sidebar pe-4 pb-3">
+			<nav class="navbar bg-light navbar-light">
+				<a href="../menu" class="navbar-brand mx-4 mb-3">
+					<h3 class="text-primary">Gestione <br/>Non Conformit&agrave;</h3>
+				</a>
+				<div class="d-flex align-items-center ms-4 mb-4">
+					<div class="position-relative">
+						<img class="rounded-circle" src="/img/undraw_profile.svg" alt="" style="width: 40px; height: 40px;">
+						<div class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"></div>
+					</div>
+					<div class="ms-3">
+						<h6 class="mb-0">${user}</h6>
+						<span>${autorita}</span>
+					</div>
+				</div>
+				<div class="navbar-nav w-100">
+					<a href="../menu" class="nav-item nav-link"><i class="fa fa-tachometer-alt me-2"></i>Dashboard</a>
+					<div class="nav-item dropdown">
+						<a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" ><i class="fa fa-th me-2"></i>Azioni Correttive</a>
+						<div class="dropdown-menu bg-transparent border-0">
+							<a href="assegnaAzioniCorrettive" class="dropdown-item">Assegna</a>
+							<a href="modificaAzioniCorrettive" class="dropdown-item">modica</a>
+							<a href="visualizza" class="dropdown-item">visualizza</a>
+							<a href="visualizzaAzioniCorrettiveRep" class="dropdown-item">visualizza AC Reparto</a>
+						</div>
+					</div>
+					<div class="nav-item dropdown">
+						<a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Non Conformit&agrave;</a>
+						<div class="dropdown-menu bg-transparent border-0">
+							<a href="../nonConformita/eseguiSegnalazione" class="dropdown-item">esegui</a>
+							<a href="../nonConformita/eseguiSegnalazioneRep" class="dropdown-item">esegui NC Reparto</a>
+							<a href="../nonConformita/modificaNonConformita" class="dropdown-item">modifica</a>
+							<a href="../nonConformita/visualizzaSegnalazione" class="dropdown-item">visualizza</a>
+							<a href="../nonConformita/visualizzaSegnalazioneRep" class="dropdown-item">visualizza NC Reparto</a>
+						</div>
+					</div>
+					<div class="nav-item dropdown" >
+						<a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Utenti</a>
+						<div class="dropdown-menu bg-transparent border-0">
+							<a href="../utenti/visualizzaUtenti" class="dropdown-item">visualizza</a>
+						</div>
+					</div>
+				</div>
+			</nav>
+		</div>
+		<!-- Sidebar End -->
 
 
-        <!-- Content Start -->
-        <div class="content">
-            <!-- Navbar Start -->
-            <nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0">
-                <a href="menu" class="navbar-brand d-flex d-lg-none me-4">
-                    <h2 class="text-primary mb-0"><i class="fa fa-hashtag"></i></h2>
-                </a>
-                <a href="#" class="sidebar-toggler flex-shrink-0">
-                    <i class="fa fa-bars"></i>
-                </a>
-                <div class="navbar-nav align-items-center ms-auto">
-                    <div class="nav-item dropdown">
-                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                            <img class="rounded-circle me-lg-2" src="/img/undraw_profile.svg" alt="" style="width: 40px; height: 40px;">
-                            <span class="d-none d-lg-inline-flex">${user}</span>
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
-                            <a href="#" class="dropdown-item">Profilo</a>
-                            <a href="#" class="dropdown-item">Log Out</a>
-                        </div>
-                    </div>
-                </div>
-            </nav>
-            <!-- Navbar End -->
-             <div class="col-sm-12 col-xl-6">
-                <div class="bg-light rounded h-100 p-4">
-                    <h6 class="mb-4">Basic Form</h6>
-                    <form:form action="visualizzaTutte">
-                        <div class="mb-3">
-                            <form:label path="nc" class="form-label">Non Conformita</form:label>
-                            <form:input class="form-control" path="nc"/>
-                        </div>
-                        <div class="mb-3">
-                            <form:label path="dataInizio" class="form-label">data inizio</form:label>
-                            <form:input type="date" class="form-control" path="dataInizio" />
-                        </div>
-                        <div class="mb-3">
-                            <form:label path="descrizione" class="form-label">descrizione</form:label>
-                            <form:input class="form-control" path="descrizione"/>
-                        </div>
-                        <div class="mb-3">
-                            <form:label path="tipo" class="form-label">tipo</form:label>
-                            <form:input class="form-control" path="tipo"/>
-                        </div>
-                        <div class="mb-3">
-                            <form:label path="utenti" class="form-label">utenti</form:label>
-                            <form:select class="form-control" id="utenti" path="utenti" items="utenti"></form:select>
-                        </div>
-                        <button type="submit" class="btn btn-primary">invia Segnalazione</button>
-                    </form:form>
-                </div>
-            </div> 
-            <!-- Footer Start -->
-            <div class="container-fluid pt-4 px-4">
-                <div class="bg-light rounded-top p-4">
-                    <div class="row">
-                        <div class="col-12 col-sm-6 text-center text-sm-start">
-                            &copy; <a href="#">Your Site Name</a>, All Right Reserved. 
-                        </div>
-                        <div class="col-12 col-sm-6 text-center text-sm-end">
-                            <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
-                            Designed By <a href="https://htmlcodex.com">HTML Codex</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Footer End -->
-            </div>
-            <!-- Content End -->
+		<!-- Content Start -->
+		<div class="content">
+			<!-- Navbar Start -->
+			<nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0">
+				<a href="menu" class="navbar-brand d-flex d-lg-none me-4">
+					<h2 class="text-primary mb-0"><i class="fa fa-hashtag"></i></h2>
+				</a>
+				<a href="#" class="sidebar-toggler flex-shrink-0">
+					<i class="fa fa-bars"></i>
+				</a>
+				<div class="navbar-nav align-items-center ms-auto">
+					<div class="nav-item dropdown">
+						<a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+							<img class="rounded-circle me-lg-2" src="/img/undraw_profile.svg" alt="" style="width: 40px; height: 40px;">
+							<span class="d-none d-lg-inline-flex">${user}</span>
+						</a>
+						<div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+							<a href="#" class="dropdown-item">Profilo</a>
+							<a href="#" class="dropdown-item">Log Out</a>
+						</div>
+					</div>
+				</div>
+			</nav>
+			<!-- Navbar End -->
+			 <div class="col-sm-12 col-xl-6">
+				<div class="bg-light rounded h-100 p-4">
+					<h6 class="mb-4">Basic Form</h6>
+					<form:form action="visualizzaTutte">
+						<div class="mb-3">
+							<form:label path="nc" class="form-label">Non Conformita</form:label>
+							<form:input class="form-control" path="nc"/>
+						</div>
+						<div class="mb-3">
+							<form:label path="dataInizio" class="form-label">data inizio</form:label>
+							<form:input type="date" class="form-control" path="dataInizio" />
+						</div>
+						<div class="mb-3">
+							<form:label path="descrizione" class="form-label">descrizione</form:label>
+							<form:input class="form-control" path="descrizione"/>
+						</div>
+						<div class="mb-3">
+							<form:label path="tipo" class="form-label">tipo</form:label>
+							<form:input class="form-control" path="tipo"/>
+						</div>
+						<div class="mb-3">
+							<form:label path="utenti" class="form-label">utenti</form:label>
+							<form:select class="form-control" id="utenti" path="utenti" items="utenti"></form:select>
+						</div>
+						<button type="submit" class="btn btn-primary">invia Segnalazione</button>
+					</form:form>
+				</div>
+			</div> 
+			<!-- Footer Start -->
+			<div class="container-fluid pt-4 px-4">
+				<div class="bg-light rounded-top p-4">
+					<div class="row">
+						<div class="col-12 col-sm-6 text-center text-sm-start">
+							&copy; <a href="#">Your Site Name</a>, All Right Reserved. 
+						</div>
+						<div class="col-12 col-sm-6 text-center text-sm-end">
+							<!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
+							Designed By <a href="https://htmlcodex.com">HTML Codex</a>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- Footer End -->
+			</div>
+			<!-- Content End -->
 
 
 <!-- Back to Top -->
