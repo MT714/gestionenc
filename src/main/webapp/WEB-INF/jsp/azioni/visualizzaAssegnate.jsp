@@ -63,8 +63,8 @@
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" ><i class="fa fa-th me-2"></i>Azioni Correttive</a>
                         <div class="dropdown-menu bg-transparent border-0">
-                            <a href="visualizza" class="dropdown-item">visualizza</a>
-                            <a href="visualizzaAzioniCorrettiveRep" class="dropdown-item">visualizza AC Reparto</a>
+                            <a href="visualizzaAssegnate" class="dropdown-item">Visualizza Azioni Assegnate</a>
+                            <a href="visualizzaTutte" class="dropdown-item active">Visualizza Azioni Reparto</a>
                         </div>
                     </div>
                     <div class="nav-item dropdown">
@@ -114,13 +114,14 @@
             </nav>
             <!-- Navbar End -->
 
+            
 
             <!-- Table Start -->
             <div class="container-fluid pt-4 px-4">
+                <h2>Tabella Azioni Assegnate</h2>
                 <div class="row g-4">
                     <div class="col-12">
                         <div class="bg-light rounded h-100 p-4">
-                            <h6 class="mb-4">Tabella Azioni </h6>
                             <div>
                                 <table class="table table-responsive" >
                                     <thead>
@@ -144,8 +145,7 @@
                                             <td>${a.descrizione}</td>
                                             <td>${a.risultato}</td>
                                             <td>${a.tipo}</td>
-                                            <td><a href="assegna" class="dropdown-item">Assegna</a></td>
-                                            <td><a href="modifica" class="dropdown-item">modica</a></td>
+
                                         </tr>
                                         </c:forEach>
                                     </tbody>
