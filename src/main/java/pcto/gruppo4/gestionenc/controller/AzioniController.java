@@ -40,11 +40,6 @@ public class AzioniController {
 		return ControllerUtility.ASS_AP;
 	}
 
-	@GetMapping("assegnaAContr")
-	public String getAssegnaAContr(ModelMap model, Authentication authentication) {
-		ControllerUtility.managePageInfo(model, authentication, "Azioni");
-		return ControllerUtility.ASS_ACONTR;
-	}
 
 	@GetMapping("assegna")
 	public String getAssegnaAzioniCorrettive(ModelMap model, Authentication authentication) {
@@ -64,7 +59,7 @@ public class AzioniController {
 
 	@GetMapping("visualizzaTutte")
 	public String getVisualizzaAzioniCorrettive(ModelMap model, Authentication authentication) {
-		ControllerUtility.managePageInfo(model, authentication, "Dashboard");
+		ControllerUtility.managePageInfo(model, authentication, "Azioni");
 
 		List<Azione> azioni = azioneService.findAll();
 		model.addAttribute("azioni", azioni);
@@ -74,7 +69,7 @@ public class AzioniController {
 
 	@GetMapping("visualizzaAssegnate")
 	public String getAzioniCorrettive(ModelMap model, Authentication authentication) {
-		ControllerUtility.managePageInfo(model, authentication, "Dashboard");
+		ControllerUtility.managePageInfo(model, authentication, "Azioni");
 
 		List<Azione> azioni = azioneService.findAll();
 

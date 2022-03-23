@@ -14,9 +14,9 @@
             </div>
         </div>
         <div class="navbar-nav w-100">
-            <a class="nav-item nav-link ${selezionato.equals('Dashboard') ? 'active' : ''}"><i class="fa fa-tachometer-alt me-2"></i>Dashboard</a>
+            <a href ="../menu" class="nav-item nav-link ${selezionato.equals('Dashboard') ? 'active' : ''}"><i class="fa fa-tachometer-alt me-2"></i>Dashboard</a>
             <div class="nav-item dropdown">
-                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" ><i class="fa fa-th me-2"></i>Azioni</a>
+                <a href="#" class="nav-link dropdown-toggle ${selezionato.equals('Azioni') ? 'active' : ''}" data-bs-toggle="dropdown" ><i class="fa fa-th me-2"></i>Azioni</a>
                 <div class="dropdown-menu bg-transparent border-0">
                     <a href="../azioni/visualizzaAssegnate" class="dropdown-item">Visualizza Azioni Assegnate</a>
                     <a href="../azioni/visualizzaTutte" class="dropdown-item">Visualizza Azioni Reparto</a>

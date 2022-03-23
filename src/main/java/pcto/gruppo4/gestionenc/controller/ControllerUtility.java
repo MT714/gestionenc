@@ -19,7 +19,6 @@ public class ControllerUtility {
 	// Azioni Correttive
 	static final String ASS_AC = "azioni/assegna";
 	static final String ASS_AP = "azioni/assegnaAP";
-	static final String ASS_ACONTR = "azioni/assegnaAContr";
 	static final String MOD_AC = "azioni/modifica";
 	static final String VIS_AC = "azioni/visualizzaAssegnate";
 	static final String VIS_AC_REP = "azioni/visualizzaTutte";
@@ -45,7 +44,6 @@ public class ControllerUtility {
 	 * NC - non conformita'
 	 * AC - azione correttiva
 	 * AP - azione preventiva
-	 * ACONTR - azione di controllo
 	 * 
 	 * REP - reparto
 	 */
