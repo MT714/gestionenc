@@ -94,7 +94,7 @@
                             <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                                 <div class="ms-3">
                                     <p class="mb-2">Azioni Da Svolgere</p>
-                                    <h5 class="mb-0">${assegnate}</h5>
+                                    <h5 class="mb-0">${aperteRep}</h5>
                                 </div>
                             </div>
                         </div>
@@ -102,7 +102,7 @@
                             <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                                 <div class="ms-3">
                                     <p class="mb-2">Azioni Chiuse</p>
-                                    <h5 class="mb-0">${chiuse}</h5>
+                                    <h5 class="mb-0">${chiuseRep}</h5>
                                 </div>
                             </div>
                         </div>

@@ -15,6 +15,7 @@ import pcto.gruppo4.gestionenc.model.Lotto;
 import pcto.gruppo4.gestionenc.model.NonConformita;
 import pcto.gruppo4.gestionenc.model.Utente;
 import pcto.gruppo4.gestionenc.service.NonConformitaService;
+import pcto.gruppo4.gestionenc.service.UtenteService;
 
 @Controller
 public class AppController implements ErrorController {
@@ -22,6 +23,8 @@ public class AppController implements ErrorController {
 
 	@Autowired
 	NonConformitaService ncService;
+	@Autowired
+	UtenteService utenteService;
 
 	@GetMapping({ "", "index" })
 	public String getIndex() {
@@ -85,6 +88,33 @@ public class AppController implements ErrorController {
 			model.addAttribute("ncAperte", ncAperte);
 			model.addAttribute("ncChiuse", ncChiuse);
 			model.addAttribute("ncVerifica", ncVerifica);
+
+			// Reparto
+
+			List<Utente> utenti = utenteService.findByStessoReparto(utente.getUser());
+			int aperteRep = 0;
+			int chiuseRep = 0;
+
+			for (Utente ute : utenti) {
+				List<Azione> azioniRep = ute.getAzioni();
+
+				for (Azione azioneRep : azioniRep) {
+					if (azioneRep.getTipo() == Azione.TipoAzione.PREVENTIVA) {
+						if (azioneRep.getDataFine().compareTo(LocalDate.now()) >= 0)
+							chiuseRep++;
+						else
+							aperteRep++;
+					} else {
+						if (azioneRep.getNc().getStato() == NonConformita.StatoNC.CHIUSA)
+							chiuseRep++;
+						else
+							aperteRep++;
+					}
+				}
+
+			}
+			model.addAttribute("aperteRep", aperteRep);
+			model.addAttribute("chiuseRep", chiuseRep);
 		}
 
 		return ControllerUtility.MENU;
