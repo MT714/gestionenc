@@ -61,7 +61,7 @@ CREATE TABLE Azione (
 	codice bigint UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	nc bigint UNSIGNED,
 	dataInizio date NOT NULL,
-	dataFine date,
+	dataFine date NOT NULL,
 	descrizione varchar(200) NOT NULL,
 	risultato varchar(200),
 	tipo enum('PREVENTIVA', 'CORRETTIVA', 'CONTROLLO') NOT NULL,

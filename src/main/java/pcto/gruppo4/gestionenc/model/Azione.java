@@ -32,13 +32,13 @@ public class Azione implements Serializable {
 	private long codice;
 
 	@Setter(AccessLevel.PRIVATE)
-	@NotNull
 	@ManyToOne @JoinColumn(name = "nc")
 	private NonConformita nc;
 
 	@NotNull
 	private LocalDate dataInizio;
 
+	@NotNull
 	private LocalDate dataFine;
 
 	@NotBlank @Size(max = 200)
@@ -58,18 +58,20 @@ public class Azione implements Serializable {
 
 	// Constructors
 	public Azione(@NotNull NonConformita nc, @NotNull LocalDate dataInizio, @NotNull LocalDate dataFine,
-			@NotBlank @Size(max = 200) String descrizione, boolean diControllo) {
+			@NotBlank @Size(max = 200) String descrizione, @NotNull TipoAzione tipo) {
 		this.nc = nc;
 		this.dataInizio = dataInizio;
 		this.dataFine = dataFine;
 		this.descrizione = descrizione;
-		this.tipo = diControllo ? TipoAzione.CONTROLLO : TipoAzione.CORRETTIVA;
-	}	
+		this.tipo = tipo;
+	}
 
-	public Azione(@NotNull LocalDate dataInizio, @NotBlank @Size(max = 200) String descrizione) {
+	public Azione(@NotNull LocalDate dataInizio, @NotNull LocalDate dataFine,
+			@NotBlank @Size(max = 200) String descrizione, @NotNull TipoAzione tipo) {
 		this.dataInizio = dataInizio;
+		this.dataFine = dataFine;
 		this.descrizione = descrizione;
-		this.tipo = TipoAzione.PREVENTIVA;
+		this.tipo = tipo;
 	}
 
 	// Methods
@@ -77,6 +79,7 @@ public class Azione implements Serializable {
 	public String toString() {
 		return Long.toString(codice);
 	}
+
 
 	@Override
 	public boolean equals(Object obj) {
