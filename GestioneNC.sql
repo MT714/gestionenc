@@ -64,7 +64,7 @@ CREATE TABLE Azioni (
 	dataFine date NOT NULL,
 	descrizione varchar(200) NOT NULL,
 	risultato varchar(200),
-	tipo enum('PREVENTIVA', 'CORRETTIVA', 'CONTROLLO') NOT NULL,
+	tipo enum('PREVENTIVA', 'CORRETTIVA', 'VERIFICA') NOT NULL,
 	FOREIGN KEY (nc) REFERENCES NonConformita(codice)
 );
 CREATE TABLE UtenteAzione (
@@ -635,7 +635,7 @@ VALUES (
 		'2022-01-10',
 		'2022-05-11',
 		'viti da cambiare',
-		'CONTROLLO'
+		'VERIFICA'
 	);
 INSERT INTO Azioni(nc, dataInizio, dataFine, descrizione, tipo)
 VALUES (

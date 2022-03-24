@@ -1,5 +1,6 @@
 package pcto.gruppo4.gestionenc.service;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -20,11 +21,9 @@ public class NonConformitaService {
 	}
 
 	public List<NonConformita> findByLotti(List<Lotto> lotti) {
-		List<NonConformita> nc = Collections.emptyList();
-		for (Lotto lotto : lotti) {
-			var aaa = ncRepo.findByLotto(lotto);
-			nc.addAll(aaa);
-		}
+		List<NonConformita> nc = new ArrayList<>();
+		for (Lotto lotto : lotti)
+			nc.addAll(lotto.getNonConformita());
 		return nc;
 	}
 }

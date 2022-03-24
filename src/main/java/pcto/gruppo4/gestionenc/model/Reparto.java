@@ -17,19 +17,24 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Getter @Setter
+@Getter
+@Setter
 @NoArgsConstructor(access = AccessLevel.PACKAGE)
-@Entity @Table(name = "Reparti")
+@Entity
+@Table(name = "Reparti")
 public class Reparto implements Serializable {
 	// Fields
 	@Setter(AccessLevel.PRIVATE)
-	@Id @GeneratedValue(strategy = GenerationType.SEQUENCE)
+	@Id
+	@GeneratedValue(strategy = GenerationType.SEQUENCE)
 	private long codice;
 
-	@NotBlank @Size(max = 30)
+	@NotBlank
+	@Size(max = 30)
 	private String nome;
 
-	@NotBlank @Size(max = 200)
+	@NotBlank
+	@Size(max = 200)
 	private String descrizione;
 
 	// Children
@@ -43,7 +48,7 @@ public class Reparto implements Serializable {
 
 	@Setter(AccessLevel.PRIVATE)
 	@OneToMany(mappedBy = "reparto")
-	private List<NonConformita> segnalazioni;
+	private List<NonConformita> reclami;
 
 	// Constructors
 	public Reparto(@NotBlank @Size(max = 30) String nome, @NotBlank @Size(max = 200) String descrizione) {

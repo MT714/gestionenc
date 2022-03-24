@@ -23,8 +23,8 @@ public class SecurityConfigurer extends WebSecurityConfigurerAdapter {
 	protected void configure(AuthenticationManagerBuilder auth) throws Exception {
 		auth.jdbcAuthentication().passwordEncoder(passwordEncoder())
 				.dataSource(dataSource)
-				.usersByUsernameQuery("SELECT user, psw, abilitato FROM Utente WHERE user = ?")
-				.authoritiesByUsernameQuery("SELECT user, autorita FROM Utente WHERE user = ?");
+				.usersByUsernameQuery("SELECT user, psw, abilitato FROM Utenti WHERE user = ?")
+				.authoritiesByUsernameQuery("SELECT user, autorita FROM Utenti WHERE user = ?");
 	}
 
 	@Override
@@ -39,10 +39,10 @@ public class SecurityConfigurer extends WebSecurityConfigurerAdapter {
 				.antMatchers("/azioni/visualizzaTutte").hasAnyAuthority(SUPERVISORE, ADMIN)
 
 				.antMatchers("/nonConformita/eseguiNCRep").hasAnyAuthority(SUPERVISORE,
-				ADMIN)
+						ADMIN)
 				.antMatchers("/nonConformita/modifica").hasAnyAuthority(SUPERVISORE, ADMIN)
 				.antMatchers("/nonConformita/visualizzaNCRep").hasAnyAuthority(SUPERVISORE,
-				ADMIN)
+						ADMIN)
 
 				.antMatchers("/utenti/visualizza").hasAnyAuthority(SUPERVISORE, ADMIN)
 

@@ -23,17 +23,21 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Getter @Setter
+@Getter
+@Setter
 @NoArgsConstructor(access = AccessLevel.PACKAGE)
-@Entity @Table(name = "Azioni")
+@Entity
+@Table(name = "Azioni")
 public class Azione implements Serializable {
 	// Fields
 	@Setter(AccessLevel.PRIVATE)
-	@Id @GeneratedValue(strategy = GenerationType.SEQUENCE)
+	@Id
+	@GeneratedValue(strategy = GenerationType.SEQUENCE)
 	private long codice;
 
 	@Setter(AccessLevel.PRIVATE)
-	@ManyToOne @JoinColumn(name = "nc")
+	@ManyToOne
+	@JoinColumn(name = "nc")
 	private NonConformita nc;
 
 	@NotNull
@@ -42,14 +46,16 @@ public class Azione implements Serializable {
 	@NotNull
 	private LocalDate dataFine;
 
-	@NotBlank @Size(max = 200)
+	@NotBlank
+	@Size(max = 200)
 	private String descrizione;
 
 	@Size(max = 200)
 	private String risultato;
 
 	@Setter(AccessLevel.PRIVATE)
-	@NotNull @Enumerated(EnumType.STRING)
+	@NotNull
+	@Enumerated(EnumType.STRING)
 	private TipoAzione tipo = TipoAzione.CORRETTIVA;
 
 	// Children
@@ -81,7 +87,6 @@ public class Azione implements Serializable {
 		return Long.toString(codice);
 	}
 
-
 	@Override
 	public boolean equals(Object obj) {
 		if (obj instanceof Azione o)
@@ -98,6 +103,6 @@ public class Azione implements Serializable {
 	public enum TipoAzione {
 		PREVENTIVA,
 		CORRETTIVA,
-		CONTROLLO
+		VERIFICA
 	}
 }

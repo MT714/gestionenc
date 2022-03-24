@@ -10,24 +10,24 @@
             <div class="col-sm-6 col-xl-3">
                 <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                     <div class="ms-3">
-                        <p class="mb-2">Segnalazioni Effettuate</p>
-                        <h5 class="mb-0">${effettuate}</h5>
+                        <p class="mb-2">Azioni Preventive</p>
+                        <h5 class="mb-0">${preventive}</h5>
                     </div>
                 </div>
             </div>
             <div class="col-sm-6 col-xl-3">
                 <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                     <div class="ms-3">
-                        <p class="mb-2">Azioni Da Svolgere</p>
-                        <h5 class="mb-0">${assegnate}</h5>
+                        <p class="mb-2">Azioni Correttive</p>
+                        <h5 class="mb-0">${correttive}</h5>
                     </div>
                 </div>
             </div>
             <div class="col-sm-6 col-xl-3">
                 <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                     <div class="ms-3">
-                        <p class="mb-2">Azioni Concluse</p>
-                        <h5 class="mb-0">${concluse}</h5>
+                        <p class="mb-2">Verifica Azioni</p>
+                        <h5 class="mb-0">${verifica}</h5>
                     </div>
                 </div>
             </div>
@@ -70,16 +70,16 @@
                 <div class="col-sm-6 col-xl-3">
                     <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                         <div class="ms-3">
-                            <p class="mb-2">Azioni Da Svolgere</p>
-                            <h5 class="mb-0">${azioniAperte}</h5>
+                            <p class="mb-2">Azioni In Svolgimento</p>
+                            <h5 class="mb-0">${azioniSvolgimento}</h5>
                         </div>
                     </div>
                 </div>
                 <div class="col-sm-6 col-xl-3">
                     <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                         <div class="ms-3">
-                            <p class="mb-2">Azioni Chiuse</p>
-                            <h5 class="mb-0">${azioniChiuse}</h5>
+                            <p class="mb-2">Azioni Concluse</p>
+                            <h5 class="mb-0">${azioniConcluse}</h5>
                         </div>
                     </div>
                 </div>
@@ -87,7 +87,7 @@
                     <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                         <div class="ms-3">
                             <p class="mb-2">Reclami Effettuati</p>
-                            <h5 class="mb-0">${segnalazioni}</h5>
+                            <h5 class="mb-0">${reclami}</h5>
                         </div>
                     </div>
                 </div>

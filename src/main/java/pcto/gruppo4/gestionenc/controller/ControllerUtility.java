@@ -32,6 +32,8 @@ public class ControllerUtility {
 
 	// Utenti
 	static final String VIS_UTE = "utenti/visualizza";
+	static final String PRO_UTE = "utenti/profilo";
+		
 
 	/**
 	 * Nomenclatura:
