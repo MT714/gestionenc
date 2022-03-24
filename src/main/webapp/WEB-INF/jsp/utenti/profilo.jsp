@@ -16,15 +16,15 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Data Nascita</label>
-                        <div>${utente.getDataNascita()}</div>
+                        <div>${utente.dataNascita}</div>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Codice Fiscale</label>
-                        <div>${utente.getCF()}</div>
+                        <div>${utente.cf}</div>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Email</label>
-                        <div>${utente.email()}</div>
+                        <div>${utente.email}</div>
                     </div>
             </form>
             </div>
