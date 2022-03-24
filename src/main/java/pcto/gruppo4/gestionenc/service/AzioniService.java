@@ -6,14 +6,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import pcto.gruppo4.gestionenc.model.Azione;
-import pcto.gruppo4.gestionenc.repository.AzioneRepository;
+import pcto.gruppo4.gestionenc.repository.AzioniRepository;
 
 @Service
-public class AzioneService {
+public class AzioniService {
 	@Autowired
-    private AzioneRepository azioneRepo;
+    private AzioniRepository azioniRepo;
 
     public List<Azione> findAll() {
-        return azioneRepo.findAll();
+        return azioniRepo.findAll();
     }
 }

@@ -9,13 +9,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import pcto.gruppo4.gestionenc.model.Utente;
-import pcto.gruppo4.gestionenc.service.UtenteService;
+import pcto.gruppo4.gestionenc.service.UtentiService;
 
 @Controller
 @RequestMapping("utenti")
 public class UtentiController {
     @Autowired
-    private UtenteService utenteService;
+    private UtentiService utentiService;
 
     @GetMapping("")
     public String getIndex() {
@@ -24,7 +24,7 @@ public class UtentiController {
 
     @GetMapping("visualizza")
     public String getVisualizzaUtenti(ModelMap model) {
-        List<Utente> utenti = utenteService.findAll();
+        List<Utente> utenti = utentiService.findAll();
         model.addAttribute("ut", utenti);
         return ControllerUtility.VIS_UTE;
     }

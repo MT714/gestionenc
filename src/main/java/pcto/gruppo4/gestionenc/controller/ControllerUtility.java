@@ -8,13 +8,13 @@ import org.springframework.ui.ModelMap;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import pcto.gruppo4.gestionenc.model.Utente;
-import pcto.gruppo4.gestionenc.service.UtenteService;
+import pcto.gruppo4.gestionenc.service.UtentiService;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 @Configuration
 public class ControllerUtility {
 	static final String MENU = "menu";
-	static final String ERROR = "error";
+	static final String ERRORE = "errore";
 
 	// Azioni Correttive
 	static final String ASS_AC = "azioni/assegna";
@@ -48,21 +48,21 @@ public class ControllerUtility {
 	 * REP - reparto
 	 */
 
-	private static UtenteService utenteService;
+	private static UtentiService utenteService;
 
 	@Autowired
-	public ControllerUtility(UtenteService service) {
+	public ControllerUtility(UtentiService service) {
 		utenteService = service;
 	}
 
-	public static Utente managePageInfo(ModelMap model, Authentication authentication, String navSelect) {
+	public static Utente managePageInfo(ModelMap model, Authentication authentication, String sideSelect) {
 		String user = authentication.getName();
 		Utente utente = utenteService.findByUser(user);
 		String autorita = utente == null ? "INESISTENTE" : utente.getAutorita().name();
 		model.addAttribute("user", user);
 		model.addAttribute("autorita", autorita);
 			
-		model.put("selezionato", navSelect);
+		model.put("selezionato", sideSelect);
 
 		return utente;
 	}

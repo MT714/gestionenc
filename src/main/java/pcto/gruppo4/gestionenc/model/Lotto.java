@@ -11,6 +11,7 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
+import javax.persistence.Table;
 import javax.validation.constraints.DecimalMin;
 import javax.validation.constraints.Digits;
 import javax.validation.constraints.Min;
@@ -23,7 +24,7 @@ import lombok.Setter;
 
 @Getter @Setter
 @NoArgsConstructor(access = AccessLevel.PACKAGE)
-@Entity
+@Entity @Table(name = "Lotti")
 public class Lotto implements Serializable {
 	// Fields
 	@Setter(AccessLevel.PRIVATE)

@@ -7,28 +7,28 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import pcto.gruppo4.gestionenc.model.Utente;
-import pcto.gruppo4.gestionenc.repository.UtenteRepository;
+import pcto.gruppo4.gestionenc.repository.UtentiRepository;
 
 @Service
-public class UtenteService {
+public class UtentiService {
     @Autowired
-    private UtenteRepository utenteRepo;
+    private UtentiRepository utentiRepo;
 
     public List<Utente> findAll() {
-        return utenteRepo.findAll();
+        return utentiRepo.findAll();
     }
 
     public Utente findByUser(String user) {
-        var utente = utenteRepo.findById(user);
+        var utente = utentiRepo.findById(user);
         if (utente.isPresent())
             return utente.get();
         return null;
     }
 
     public List<Utente> findByStessoReparto(String user) {
-        var utente = utenteRepo.findById(user);
+        var utente = utentiRepo.findById(user);
         if (!utente.isPresent())
             return Collections.emptyList();
-        return utenteRepo.findByReparto(utente.get().getReparto());
+        return utentiRepo.findByReparto(utente.get().getReparto());
     }
 }

@@ -4,4 +4,4 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import pcto.gruppo4.gestionenc.model.Lotto;
 
-public interface LottoRepository extends JpaRepository<Lotto, Long> { }
+public interface LottiRepository extends JpaRepository<Lotto, Long> { }

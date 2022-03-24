@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.List;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
@@ -14,6 +15,7 @@ import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
+import javax.persistence.Table;
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
@@ -26,7 +28,7 @@ import lombok.Setter;
 
 @Getter @Setter
 @NoArgsConstructor(access = AccessLevel.PACKAGE)
-@Entity
+@Entity @Table(name = "Utenti")
 public class Utente implements Serializable {
 	// Fields
 	@Id @Size(min = 5, max = 30)
@@ -63,11 +65,11 @@ public class Utente implements Serializable {
 
 	// Children
 	@Setter(AccessLevel.PRIVATE)
-	@OneToMany(mappedBy = "utente")
+	@OneToMany(mappedBy = "utente", cascade = CascadeType.ALL)
 	private List<NonConformita> segnalazioni;
 
 	@Setter(AccessLevel.PRIVATE)
-	@ManyToMany @JoinTable(
+	@ManyToMany(cascade = CascadeType.ALL) @JoinTable(
 		name = "UtenteAzione",
 		joinColumns = @JoinColumn(name = "utente"),
 		inverseJoinColumns = @JoinColumn(name = "azione")

@@ -1,23 +1,23 @@
 -- ELIMINAZIONE
--- DROP TABLE EsecuzioneAC, AzioneCorrettiva, NonConformita, Lotto, Utente, Reparto, Cliente, Fornitore, Prodotto;
+DROP TABLE IF EXISTS UtenteAzione, Azioni, NonConformita, Lotti, Utenti, Reparti, Esterni, Prodotti;
 -- CREAZIONE
 -- CREATE DATABASE GestioneNC;
-CREATE TABLE Prodotto (
+CREATE TABLE Prodotti (
 	codice bigint UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	nome varchar(50) NOT NULL,
 	descrizione varchar(200) NOT NULL
 );
-CREATE TABLE Esterno (
+CREATE TABLE Esterni (
 	piva char(11) PRIMARY KEY,
 	nome varchar(100) NOT NULL,
 	telefono char(10) NOT NULL UNIQUE
 );
-CREATE TABLE Reparto (
+CREATE TABLE Reparti (
 	codice bigint UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	nome varchar(30) NOT NULL,
 	descrizione varchar(200) NOT NULL
 );
-CREATE TABLE Utente (
+CREATE TABLE Utenti (
 	user varchar(30) PRIMARY KEY,
 	psw char(60) NOT NULL,
 	autorita enum('UTENTE', 'SUPERVISORE', 'ADMIN') NOT NULL DEFAULT 'UTENTE',
@@ -28,18 +28,18 @@ CREATE TABLE Utente (
 	cf char(16) NOT NULL UNIQUE,
 	dataNascita date NOT NULL,
 	reparto bigint UNSIGNED,
-	FOREIGN KEY (reparto) REFERENCES Reparto(codice)
+	FOREIGN KEY (reparto) REFERENCES Reparti(codice)
 );
-CREATE TABLE Lotto (
+CREATE TABLE Lotti (
 	codice bigint UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	prodotto bigint UNSIGNED NOT NULL,
 	quantita int UNSIGNED NOT NULL DEFAULT 1,
 	prezzo decimal(18, 2) UNSIGNED NOT NULL,
 	produttore bigint UNSIGNED,
 	fornitore char(11),
-	FOREIGN KEY (prodotto) REFERENCES Prodotto(codice),
-	FOREIGN KEY (produttore) REFERENCES Reparto(codice),
-	FOREIGN KEY (fornitore) REFERENCES Esterno(piva)
+	FOREIGN KEY (prodotto) REFERENCES Prodotti(codice),
+	FOREIGN KEY (produttore) REFERENCES Reparti(codice),
+	FOREIGN KEY (fornitore) REFERENCES Esterni(piva)
 );
 CREATE TABLE NonConformita (
 	codice bigint UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -52,12 +52,12 @@ CREATE TABLE NonConformita (
 	cliente char(11),
 	utente varchar(30),
 	reparto bigint UNSIGNED,
-	FOREIGN KEY (lotto) REFERENCES Lotto(codice),
-	FOREIGN KEY (cliente) REFERENCES Esterno(piva),
-	FOREIGN KEY (utente) REFERENCES Utente(user) ON UPDATE CASCADE,
-	FOREIGN KEY (reparto) REFERENCES Reparto(codice)
+	FOREIGN KEY (lotto) REFERENCES Lotti(codice),
+	FOREIGN KEY (cliente) REFERENCES Esterni(piva),
+	FOREIGN KEY (utente) REFERENCES Utenti(user) ON UPDATE CASCADE,
+	FOREIGN KEY (reparto) REFERENCES Reparti(codice)
 );
-CREATE TABLE Azione (
+CREATE TABLE Azioni (
 	codice bigint UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	nc bigint UNSIGNED,
 	dataInizio date NOT NULL,
@@ -71,12 +71,12 @@ CREATE TABLE UtenteAzione (
 	utente varchar(30),
 	azione bigint UNSIGNED,
 	PRIMARY KEY (utente, azione),
-	FOREIGN KEY (utente) REFERENCES Utente(user) ON UPDATE CASCADE,
-	FOREIGN KEY (azione) REFERENCES Azione(codice)
+	FOREIGN KEY (utente) REFERENCES Utenti(user) ON UPDATE CASCADE,
+	FOREIGN KEY (azione) REFERENCES Azioni(codice)
 );
 -- POPOLAMENTO
 -- Esterni
-INSERT INTO Esterno
+INSERT INTO Esterni
 VALUES ('16220770438', 'Banco Chilada', '6510056446'),
 	('16220770788', 'Cain College', '9159708833'),
 	('16220771058', 'La Grande Banter', '1167804030'),
@@ -98,7 +98,7 @@ VALUES ('16220770438', 'Banco Chilada', '6510056446'),
 	('33370111438', 'Metal Fondi', '3321236698'),
 	('19000008438', 'Stanley srl', '3943716698');
 -- Reparti
-INSERT INTO Reparto(nome, descrizione)
+INSERT INTO Reparti(nome, descrizione)
 VALUES ('imballaggio', 'imballaggio della merce'),
 	('lavorazioneLegno', 'lavorazione del legno'),
 	('lavorazioneMetallo', 'lavorazione del metallo'),
@@ -107,8 +107,49 @@ VALUES ('imballaggio', 'imballaggio della merce'),
 	('qualita', 'reparto della qualita'),
 	('verniciatura', 'verniciatura della merce');
 -- Utenti
-INSERT INTO Utente
-VALUES -- psw: aaa
+INSERT INTO Utenti
+VALUES
+	-- psw: user
+	(
+		'user',
+		'$2a$12$Y4.a8QPRg0HA2/41QHFha.rowbus195fUPrbMaDlb9YGtAm.O4LnS',
+		'UTENTE',
+		true,
+		'user@test.com',
+		'nomeUser',
+		'cognomeUser',
+		'CFCFCFCFCFCFCFCF',
+		'2000-01-01',
+		1
+	),
+	-- psw: super
+	(
+		'super',
+		'$2a$12$OoB70fsrJqTYhZXpaybBCOdYQ4MT7wdU.jbsSTGICtivy.8V8sCOG',
+		'SUPERVISORE',
+		true,
+		'super@test.com',
+		'nomeSuper',
+		'cognomeSuper',
+		'CCFFCCFFCCFFCCFF',
+		'2000-01-01',
+		2
+	),
+	-- psw: admin
+	(
+		'admin',
+		'$2a$12$CxJlX2HnLJsMNQRxFfhRD.va5oi1W8AaoguUvXK1bSAl9N7v2xULe',
+		'ADMIN',
+		true,
+		'admin@test.com',
+		'nomeAdmin',
+		'cognomeAdmin',
+		'CCCCFFFFCCCCFFFF',
+		'2000-01-01',
+		3
+	),
+
+	-- psw: aaa
 	(
 		'alessandro1000',
 		'$2a$12$VRvMpVMVZDnJDd4vM/ujlObiFj0YQWHS4xEyQXbCi/SA5ewllmMQu',
@@ -356,7 +397,7 @@ VALUES -- psw: aaa
 		1
 	);
 -- INSERT Prodotti
-INSERT INTO Prodotto(nome, descrizione)
+INSERT INTO Prodotti(nome, descrizione)
 VALUES ('legno01', 'quercia'),
 	('legno02', 'noce'),
 	(
@@ -378,7 +419,7 @@ VALUES ('legno01', 'quercia'),
 		'scrivania per ufficio, materiale quercia'
 	);
 -- Lotti
-INSERT INTO Lotto(prodotto, quantita, prezzo, fornitore)
+INSERT INTO Lotti(prodotto, quantita, prezzo, fornitore)
 VALUES (1, 50, 96.5, '19980470438'),
 	(1, 50, 96.5, '19980470438'),
 	(1, 50, 96.5, '19980470438'),
@@ -397,7 +438,7 @@ VALUES (1, 50, 96.5, '19980470438'),
 	(6, 400, 180, '19000008438'),
 	(6, 400, 180, '19000008438'),
 	(6, 400, 180, '19000008438');
-INSERT INTO Lotto(prodotto, quantita, prezzo, produttore)
+INSERT INTO Lotti(prodotto, quantita, prezzo, produttore)
 VALUES (7, 30, 90.7, 1),
 	(7, 30, 90.7, 1),
 	(7, 30, 90.7, 1),
@@ -530,7 +571,7 @@ VALUES (
 		'cristian1011'
 	);
 -- AzioniCorrettive
-INSERT INTO Azione(
+INSERT INTO Azioni(
 		nc,
 		dataInizio,
 		dataFine,
@@ -587,19 +628,20 @@ VALUES (
 		'cambio della merce al cliente PIVA:16189208828',
 		'CORRETTIVA'
 	);
-INSERT INTO Azione(nc, dataInizio, descrizione, tipo)
+INSERT INTO Azioni(nc, dataInizio, dataFine, descrizione, tipo)
 
 VALUES (
 		3,
 		'2022-01-10',
+		'2022-05-11',
 		'viti da cambiare',
 		'CONTROLLO'
 	);
-INSERT INTO Azione(nc, dataInizio, descrizione, tipo)
-
+INSERT INTO Azioni(nc, dataInizio, dataFine, descrizione, tipo)
 VALUES (
 		5,
-		'2020-09-20',
+		'2021-09-20',
+		'2022-04-15',
 		'cambiato il metro dell operaio',
 		'PREVENTIVA'
 	);

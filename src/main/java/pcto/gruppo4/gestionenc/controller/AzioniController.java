@@ -1,6 +1,5 @@
 package pcto.gruppo4.gestionenc.controller;
 
-import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,10 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import pcto.gruppo4.gestionenc.model.Azione;
 import pcto.gruppo4.gestionenc.model.NonConformita;
-import pcto.gruppo4.gestionenc.model.Utente;
-import pcto.gruppo4.gestionenc.service.AzioneService;
+import pcto.gruppo4.gestionenc.service.AzioniService;
 import pcto.gruppo4.gestionenc.service.NonConformitaService;
-import pcto.gruppo4.gestionenc.service.UtenteService;
 
 @Controller
 @RequestMapping("azioni")
@@ -25,9 +22,7 @@ public class AzioniController {
 	private static final String AZIONI = "Azioni";
 
 	@Autowired
-	private AzioneService azioneService;
-	@Autowired
-	private UtenteService utenteService;
+	private AzioniService azioniService;
 	@Autowired
 	private NonConformitaService nonConformitaService;
 
@@ -38,9 +33,7 @@ public class AzioniController {
 
 	@GetMapping("visualizzaAssegnate")
 	public String getAzioniCorrettive(ModelMap model, Authentication authentication) {
-		Utente utente = ControllerUtility.managePageInfo(model, authentication, AZIONI);
-
-		
+		ControllerUtility.managePageInfo(model, authentication, AZIONI);
 
 		return ControllerUtility.VIS_AC;
 	}
@@ -71,7 +64,7 @@ public class AzioniController {
 	public String getVisualizzaAzioniCorrettive(ModelMap model, Authentication authentication) {
 		ControllerUtility.managePageInfo(model, authentication, AZIONI);
 
-		List<Azione> azioni = azioneService.findAll();
+		List<Azione> azioni = azioniService.findAll();
 		model.addAttribute("azioni", azioni);
 
 		return ControllerUtility.VIS_AC_REP;

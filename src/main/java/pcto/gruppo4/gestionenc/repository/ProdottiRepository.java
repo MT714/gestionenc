@@ -4,4 +4,4 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import pcto.gruppo4.gestionenc.model.Prodotto;
 
-public interface ProdottoRepository extends JpaRepository<Prodotto, Long> { }
+public interface ProdottiRepository extends JpaRepository<Prodotto, Long> { }
