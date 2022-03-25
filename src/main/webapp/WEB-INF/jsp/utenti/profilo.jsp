@@ -4,30 +4,93 @@
     <title>Profilo</title>
     <jsp:include page="../layout/pre-content.jsp;" />
     <!-- Form Start-->
-    <div class="col-sm-12 col-xl-6">
-        <div class="bg-light rounded h-100 p-4">
-            <form>
-                <div class="mb-3">
-                    <label class="form-label">Nome</label>
-                    <div>${utente.nome}</div>
-                    <div class="mb-3">
-                        <label class="form-label">Cognome</label>
-                        <div>${utente.cognome}</div>
+    <div class="container-fluid pt-4 px-4">
+        <div class="row g-4">
+            <!--DIV VUOTI PER LA GRAFICA-->
+            <div class="col-sm-6 col-xl-3">
+                <div>
+                    <div>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">Data Nascita</label>
-                        <div>${utente.dataNascita}</div>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Codice Fiscale</label>
-                        <div>${utente.cf}</div>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Email</label>
-                        <div>${utente.email}</div>
-                    </div>
-            </form>
+                </div>
             </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                    <div class="ms-3">
+                        <p class="mb-2">Nome</p>
+                        <h6 class="mb-0">${utente.nome}</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                    <div class="ms-3">
+                        <p class="mb-2">Cognome</p>
+                        <h6 class="mb-0">${utente.cognome}</h6>
+                    </div>
+                </div>
+            </div>
+             <!--DIV VUOTI PER LA GRAFICA-->
+             <div class="col-sm-6 col-xl-3">
+                <div>
+                    <div>
+                    </div>
+                </div>
+            </div>
+            <!--DIV VUOTI PER LA GRAFICA-->
+            <div class="col-sm-6 col-xl-3">
+                <div>
+                    <div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                    <div class="ms-3">
+                        <p class="mb-2">Data Nascita</p>
+                        <h6 class="mb-0">${utente.dataNascita}</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                    <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                        <div class="ms-3">
+                            <p class="mb-2">CF</p>
+                            <h6 class="mb-0">${utente.cf}</h6>
+                        </div>
+                    </div>
+                </div>
+            <!--DIV VUOTI PER LA GRAFICA-->
+            <div class="col-sm-6 col-xl-3">
+                <div>
+                    <div>
+                    </div>
+                </div>
+            </div>
+        <!--DIV VUOTI PER LA GRAFICA-->
+            <div class="col-sm-6 col-xl-3">
+                <div>
+                    <div>
+                    </div>
+                </div>
+            </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                        <div class="ms-3">
+                            <p class="mb-2">email</p>
+                            <h6 class="mb-0">${utente.email}</h6>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-xl-3">
+                    <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                        <div class="ms-3">
+                            <p class="mb-2">reparto</p>
+                            <h6 class="mb-0">${utente.reparto.nome}</h6>
+                        </div>
+                    </div>
+                </div>
         </div>
+    </div>
         <!-- Form End -->
-        <jsp:include page="../layout/post-content.jsp;" />
+    <jsp:include page="../layout/post-content.jsp;" />

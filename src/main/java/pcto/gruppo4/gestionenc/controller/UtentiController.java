@@ -35,6 +35,7 @@ public class UtentiController {
         Utente utente = ControllerUtility.managePageInfo(model, authentication, "none");
 
         model.addAttribute("utente", utente);
+
         return ControllerUtility.PRO_UTE;
     }
 }

@@ -31,6 +31,15 @@
                     </div>
                 </div>
             </div>
+            <div class="col-sm-6 col-xl-3">
+                <div>
+                    <div class="ms-3">
+                        <button class="btn btn-primary m-2" >Nuova NC</button>
+                        <button class="btn btn-primary m-2" >Nuova NC</button>
+                    </div>
+                </div>
+            </div>
+            
             <c:if test="${autorita eq 'SUPERVISORE' or autorita eq 'ADMIN'}">
                 <h2>Reparto</h2>
 
