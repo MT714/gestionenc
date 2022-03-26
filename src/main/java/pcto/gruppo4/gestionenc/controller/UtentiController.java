@@ -16,13 +16,24 @@ import pcto.gruppo4.gestionenc.service.UtentiService;
 @RequestMapping("utenti")
 public class UtentiController {
     @Autowired
+	private ControllerUtility utility;
+    @Autowired
     private UtentiService utentiService;
 
     @GetMapping("")
     public String getIndex() {
         return "redirect:/visualizza";
     }
+    
+    @GetMapping("profilo")
+    public String getProfiloUtente(ModelMap model, Authentication authentication) {
+        Utente utente = utility.managePageInfo(model, authentication, "none");
 
+        model.addAttribute("utente", utente);
+
+        return ControllerUtility.PRO_UTE;
+    }
+    
     @GetMapping("visualizza")
     public String getVisualizzaUtenti(ModelMap model) {
         List<Utente> utenti = utentiService.findAll();
@@ -30,12 +41,4 @@ public class UtentiController {
         return ControllerUtility.VIS_UTE;
     }
 
-    @GetMapping("profilo")
-    public String getProfiloUtente(ModelMap model, Authentication authentication) {
-        Utente utente = ControllerUtility.managePageInfo(model, authentication, "none");
-
-        model.addAttribute("utente", utente);
-
-        return ControllerUtility.PRO_UTE;
-    }
 }

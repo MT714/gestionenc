@@ -1,8 +1,8 @@
 package pcto.gruppo4.gestionenc.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.security.core.Authentication;
+import org.springframework.stereotype.Component;
 import org.springframework.ui.ModelMap;
 
 import lombok.AccessLevel;
@@ -11,7 +11,7 @@ import pcto.gruppo4.gestionenc.model.Utente;
 import pcto.gruppo4.gestionenc.service.UtentiService;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-@Configuration
+@Component
 public class ControllerUtility {
 	static final String MENU = "menu";
 	static final String ERRORE = "errore";
@@ -50,17 +50,13 @@ public class ControllerUtility {
 	 * REP - reparto
 	 */
 
-	private static UtentiService utenteService;
-
 	@Autowired
-	public ControllerUtility(UtentiService service) {
-		utenteService = service;
-	}
+	private UtentiService utenteService;
 
-	public static Utente managePageInfo(ModelMap model, Authentication authentication, String sideSelect) {
+	public Utente managePageInfo(ModelMap model, Authentication authentication, String sideSelect) {
 		String user = authentication.getName();
 		Utente utente = utenteService.findByUser(user);
-		String autorita = utente == null ? "INESISTENTE" : utente.getAutorita().name();
+		String autorita = utente.getAutorita().name();
 		model.addAttribute("user", user);
 		model.addAttribute("autorita", autorita);
 			

@@ -13,7 +13,16 @@ public class AzioniService {
 	@Autowired
     private AzioniRepository azioniRepo;
 
-    public List<Azione> findAll() {
-        return azioniRepo.findAll();
+    public List<Azione> findAllNonConcluse() {
+        var azioni = azioniRepo.findAll();
+
+        int i = 0;
+        while(i < azioni.size()) {
+            if(azioni.get(i).isConclusa()) azioni.remove(i);
+            else i++;
+        }
+
+        return azioni;
     }
+
 }

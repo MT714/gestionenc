@@ -18,6 +18,9 @@ import pcto.gruppo4.gestionenc.service.NonConformitaService;
 @Controller
 @RequestMapping("azioni")
 public class AzioniController {
+	@Autowired
+	private ControllerUtility utility;
+
 	private static final String REDIRECT_VISUALIZZA_ASSEGNATE = "redirect:/visualizzaAssegnate";
 	private static final String AZIONI = "Azioni";
 
@@ -33,20 +36,20 @@ public class AzioniController {
 
 	@GetMapping("visualizzaAssegnate")
 	public String getAzioniCorrettive(ModelMap model, Authentication authentication) {
-		ControllerUtility.managePageInfo(model, authentication, AZIONI);
+		utility.managePageInfo(model, authentication, AZIONI);
 
 		return ControllerUtility.VIS_AC;
 	}
 
 	@GetMapping("assegnaAP")
 	public String getAssegnaAP(ModelMap model, Authentication authentication) {
-		ControllerUtility.managePageInfo(model, authentication, AZIONI);
+		utility.managePageInfo(model, authentication, AZIONI);
 		return ControllerUtility.ASS_AP;
 	}
 
 	@GetMapping("assegna")
 	public String getAssegnaAzioniCorrettive(ModelMap model, Authentication authentication) {
-		ControllerUtility.managePageInfo(model, authentication, AZIONI);
+		utility.managePageInfo(model, authentication, AZIONI);
 
 		List<NonConformita> nc = nonConformitaService.findAll();
 		model.addAttribute("nc", nc);
@@ -56,13 +59,13 @@ public class AzioniController {
 
 	@GetMapping("modifica")
 	public String getModificaAzioniCorrettive(ModelMap model, Authentication authentication) {
-		ControllerUtility.managePageInfo(model, authentication, AZIONI);
+		utility.managePageInfo(model, authentication, AZIONI);
 		return ControllerUtility.MOD_AC;
 	}
 
 	@GetMapping("visualizzaTutte")
 	public String getVisualizzaAzioniCorrettive(ModelMap model, Authentication authentication) {
-		ControllerUtility.managePageInfo(model, authentication, AZIONI);
+		utility.managePageInfo(model, authentication, AZIONI);
 
 		List<Azione> azioni = azioniService.findAll();
 		model.addAttribute("azioni", azioni);
@@ -72,7 +75,7 @@ public class AzioniController {
 
 	@PostMapping("visualizzaTutte")
 	public String postVisualizzaAzioni(ModelMap model, Authentication authentication) {
-		ControllerUtility.managePageInfo(model, authentication, AZIONI);
+		utility.managePageInfo(model, authentication, AZIONI);
 
 		return ControllerUtility.VIS_AC_REP;
 	}

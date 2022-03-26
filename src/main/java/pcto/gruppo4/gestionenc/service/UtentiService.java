@@ -1,6 +1,5 @@
 package pcto.gruppo4.gestionenc.service;
 
-import java.util.Collections;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,11 +12,7 @@ import pcto.gruppo4.gestionenc.repository.UtentiRepository;
 public class UtentiService {
     @Autowired
     private UtentiRepository utentiRepo;
-
-    public List<Utente> findAll() {
-        return utentiRepo.findAll();
-    }
-
+    
     public Utente findByUser(String user) {
         var utente = utentiRepo.findById(user);
         if (utente.isPresent())
@@ -25,10 +20,15 @@ public class UtentiService {
         return null;
     }
 
-    public List<Utente> findByStessoReparto(String user) {
-        var utente = utentiRepo.findById(user);
-        if (!utente.isPresent())
-            return Collections.emptyList();
-        return utentiRepo.findByReparto(utente.get().getReparto());
+    public List<Utente> findAllAbilitati() {
+        var utenti = utentiRepo.findAll();
+
+        int i = 0;
+        while(i < utenti.size()) {
+            if(utenti.get(i).isAbilitato()) i++;
+            else utenti.remove(i);
+        }
+
+        return utenti;
     }
 }

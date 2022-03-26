@@ -1,7 +1,6 @@
 package pcto.gruppo4.gestionenc.controller;
 
 import java.time.LocalDate;
-import java.util.HashSet;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,12 +14,20 @@ import pcto.gruppo4.gestionenc.model.Azione;
 import pcto.gruppo4.gestionenc.model.NonConformita;
 import pcto.gruppo4.gestionenc.model.Reparto;
 import pcto.gruppo4.gestionenc.model.Utente;
+import pcto.gruppo4.gestionenc.service.AzioniService;
 import pcto.gruppo4.gestionenc.service.NonConformitaService;
+import pcto.gruppo4.gestionenc.service.UtentiService;
 
 @Controller
 public class AppController implements ErrorController {
 	@Autowired
+	private ControllerUtility utility;
+	@Autowired
+	private UtentiService utentiService;
+	@Autowired
 	private NonConformitaService ncService;
+	@Autowired
+	private AzioniService azioniService;
 
 	@GetMapping({ "", "index" })
 	public String getIndex() {
@@ -29,16 +36,20 @@ public class AppController implements ErrorController {
 
 	@GetMapping("menu")
 	public String getMenu(ModelMap model, Authentication authentication) {
-		Utente utente = ControllerUtility.managePageInfo(model, authentication, "Dashboard");
+		Utente utente = utility.managePageInfo(model, authentication, "Dashboard");
 
-		gestisciCruscottoUtente(model, utente);
+		boolean hasReparto = utente.getReparto() != null;
+		model.addAttribute("reparto", hasReparto);
 
-		if (utente.getAutorita() != Utente.AutoritaUtente.UTENTE) {
-			Reparto reparto = utente.getReparto();
-			gestisciNCReparto(model, reparto);
-			gestisciAzioniReparto(model, reparto);
-			model.addAttribute("reclami", reparto.getReclami().size());
+		if (hasReparto) {
+			gestisciCruscottoUtente(model, utente);
+
+			if (utente.getAutorita() != Utente.AutoritaUtente.UTENTE)
+				gestisciCruscottoReparto(model, utente.getReparto());
 		}
+
+		if(utente.getAutorita() == Utente.AutoritaUtente.ADMIN)
+			gestisciCruscottoAdmin(model);
 
 		return ControllerUtility.MENU;
 	}
@@ -52,14 +63,17 @@ public class AppController implements ErrorController {
 		for (Azione azione : azioni) {
 			if (azione.getDataFine().compareTo(LocalDate.now()) <= 0)
 				continue;
-			var tipo = azione.getTipo();
-			if (tipo == Azione.TipoAzione.PREVENTIVA)
-				preventive++;
-			else if (azione.getNc().getStato() != NonConformita.StatoNC.CHIUSA) {
-				if (tipo == Azione.TipoAzione.CORRETTIVA)
-					correttive++;
-				else
+			
+			switch (azione.getTipo()) {
+				case PREVENTIVA:
+					preventive++;
+					break;
+				case CORRETTIVA:
 					verifica++;
+					break;
+				case VERIFICA:
+					correttive++;
+					break;
 			}
 		}
 
@@ -68,65 +82,69 @@ public class AppController implements ErrorController {
 		model.addAttribute("verifica", verifica);
 	}
 
-	private void gestisciNCReparto(ModelMap model, Reparto reparto) {
-		List<NonConformita> nonConf = ncService.findByLotti(reparto.getLottiProdotti());
+	private void gestisciCruscottoReparto(ModelMap model, Reparto reparto) {
+		List<NonConformita> nonConf = ncService.findByReparto(reparto);
 
 		int segnalazioni = 0;
 		int aperte = 0;
 		int verifica = 0;
-		int chiuse = 0;
+		int svolgimento = 0;
 
 		for (NonConformita nc : nonConf) {
-			var stato = nc.getStato();
-			if (stato == NonConformita.StatoNC.SEGNALAZIONE)
-				segnalazioni++;
-			else if (stato == NonConformita.StatoNC.APERTA) {
-				if (controllaSeInVerifica(nc))
-					verifica++;
-				else
-					aperte++;
-			} else if (stato == NonConformita.StatoNC.CHIUSA)
-				chiuse++;
+			switch(nc.getStato()) {
+				case SEGNALAZIONE:
+					segnalazioni++;
+					break;
+				case APERTA:
+					if(controllaSeInVerifica(nc)) verifica++;
+					else aperte++;
+					break;
+				default:
+					continue;
+			}
+
+			for (Azione azione : nc.getAzioni())
+				if(!azione.isConclusa())
+					svolgimento++;
 		}
 
 		model.addAttribute("segnalazioni", segnalazioni);
 		model.addAttribute("ncAperte", aperte);
 		model.addAttribute("ncVerifica", verifica);
-		model.addAttribute("ncChiuse", chiuse);
+		model.addAttribute("svolgimento", svolgimento);
 	}
 
 	private boolean controllaSeInVerifica(NonConformita nc) {
 		for (var azione : nc.getAzioni())
-			if (azione.getTipo() == Azione.TipoAzione.VERIFICA &&
-					azione.getDataFine().compareTo(LocalDate.now()) < 0)
+			if (azione.getTipo() == Azione.TipoAzione.VERIFICA && !azione.isConclusa())
 				return true;
 		return false;
 	}
 
-	private void gestisciAzioniReparto(ModelMap model, Reparto reparto) {
-		List<Utente> utenti = reparto.getUtenti();
-		int svolgimento = 0;
-		int concluse = 0;
-
-		var azioni = new HashSet<Azione>();
-		for (var utente : utenti)
-			azioni.addAll(utente.getAzioni());
-
-		for (Azione azione : azioni) {
-			if (azione.getDataFine().compareTo(LocalDate.now()) <= 0 ||
-					(azione.getTipo() != Azione.TipoAzione.PREVENTIVA &&
-							azione.getNc().getStato() == NonConformita.StatoNC.CHIUSA))
-				concluse++;
-			else
-				svolgimento++;
+	private void gestisciCruscottoAdmin(ModelMap model) {
+		int utenti = utentiService.findAllAbilitati().size();
+		var nonConf = ncService.findAll();
+		int segnalazioni = 0;
+		int aperte = 0;
+		for(NonConformita nc : nonConf) {
+			var stato = nc.getStato();
+			if(stato == NonConformita.StatoNC.SEGNALAZIONE) {
+				if(nc.getLotto().getFornitore() == null) segnalazioni++;
+			} else if (stato == NonConformita.StatoNC.APERTA) 
+				aperte++;
 		}
-		model.addAttribute("azioniSvolgimento", svolgimento);
-		model.addAttribute("azioniConcluse", concluse);
+
+		var azioni = azioniService.findAllNonConcluse();
+
+		model.addAttribute("utentiTot", utenti);
+		model.addAttribute("segnalazioniTot", segnalazioni);
+		model.addAttribute("ncAperteTot", aperte);
+		model.addAttribute("azioniTot", azioni.size());
 	}
 
 	@GetMapping("error")
 	public String getError(ModelMap model, Authentication authentication) {
-		ControllerUtility.managePageInfo(model, authentication, "NONE");
+		utility.managePageInfo(model, authentication, "NONE");
 
 		return ControllerUtility.ERRORE;
 	}

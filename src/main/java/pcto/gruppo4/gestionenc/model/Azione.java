@@ -82,6 +82,10 @@ public class Azione implements Serializable {
 	}
 
 	// Methods
+	public boolean isConclusa() {
+		return dataFine.compareTo(LocalDate.now()) >= 0;
+	}
+
 	@Override
 	public String toString() {
 		return Long.toString(codice);

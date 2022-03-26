@@ -499,6 +499,77 @@ VALUES (
 		'Necessità di cambiare locazione deposito tubi di ferro, costo rilevato: 250',
 		3,
 		3
+	), -- insert aggiuntivi
+	(
+		'nc1',
+		'CHIUSA',
+		'2021-08-07',
+		'2021-09-16',
+		'Costo per il ricambio: 95',
+		4,
+		3
+	),
+	(
+		'nc2',
+		'CHIUSA',
+		'2021-01-12',
+		'2021-02-19',
+		'Costo rilevato: 125',
+		5,
+		3
+	),
+	(
+		'nc3',
+		'CHIUSA','2021-09-09',
+		'2021-10-23',
+		'Costo rilevato: 75',
+		6,
+		3
+	),
+	(
+		'nc3',
+		'CHIUSA',
+		'2021-09-03',
+		'2021-10-28',
+		'Costo per il ricambio: 130',
+		8,
+		3
+	),
+	(
+		'nc4',
+		'CHIUSA',
+		'2021-07-01',
+		'2021-08-11',
+		'Costo rilevato: 220',
+		1,
+		3
+	),
+	(
+		'nc5',
+		'CHIUSA',
+		'2021-04-05',
+		'2021-05-28',
+		'Costo per il ricambio: 170',
+		2,
+		3
+	),
+	(
+		'nc6',
+		'CHIUSA',
+		'2021-04-24',
+		'2021-05-14',
+		'Costo rilevato: 115',
+		22,
+		6
+	),
+    (
+		'nc7',
+		'CHIUSA',
+		'2021-03-02',
+		'2021-05-14',
+		'Costo rilevato: 68',
+		19,
+		5
 	);
 INSERT INTO NonConformita(
 		descrizione,
@@ -526,7 +597,62 @@ VALUES (
 		'Componente colore troppo secco, costo: 50',
 		25,
 		'andrea1012'
+	), -- insert aggiuntivi || non funzionanti
+	(
+		'n8',
+		'CHIUSA',
+		'2021-02-19',
+		'2021-03-06',
+		'Problema col la superficie del piano, costo: 80',
+		21,
+		'mattia1018'
+	),
+	(
+		'n9',
+		'CHIUSA',
+		'2022-06-10',
+		'2022-07-11',
+		'Legno rovinato, costo: 80',
+		25,
+		'andrea1012'
+	),
+	(
+		'n10',
+		'CHIUSA',
+		'2021-09-14',
+		'2021-10-03',
+		'Costo rilevato: 85',
+		19,
+		'massimo1013'
+	),
+	(
+		'n11',
+		'CHIUSA',
+		'2022-05-13',
+		'2022-06-24',
+		'Colore errato, costo riverniciatura: 100',
+		21,
+		'riccardo1017'
+	),
+	(
+		'n12',
+		'CHIUSA',
+		'2021-04-11',
+		'2021-05-24',
+		'Componente colore errato, costo: 90',
+		22,
+		'walid1009'
+	),
+	(
+		'n13',
+		'CHIUSA',
+		'2020-09-13',
+		'2020-10-28',
+		'Costo rilevato: 180',
+		25,
+		'valentina1006'
 	);
+
 INSERT INTO NonConformita(
 		descrizione,
 		stato,
@@ -553,7 +679,26 @@ VALUES (
 		'Costo: 300',
 		27,
 		'16189208828'
+	),/*insert aggiuntivi*/
+	(
+		'nc14',
+		'CHIUSA',
+		'2021-04-01',
+		'2021-05-01',
+		'costo: 320',
+		33,
+		'19000008438'
+	),
+	(
+		'nc15',
+		'CHIUSA',
+		'2022-03-15',
+		'2022-02-10',
+		'Costo: 195',
+		27,
+		'70088570438'
 	);
+
 INSERT INTO NonConformita(descrizione, stato, dataSegnalazione, lotto, cliente)
 VALUES (
 		'tavolo02 arrivato graffiato',
@@ -561,7 +706,15 @@ VALUES (
 		'2021-12-29',
 		31,
 		'16220770788'
+	),
+	(
+		'nc16',
+		'APERTA',
+		'2022-05-14',
+		14,
+		'16425570438'
 	);
+
 INSERT INTO NonConformita(descrizione, stato, dataSegnalazione, lotto, utente)
 VALUES (
 		'usate viti troppo corte per la scrivania01',
@@ -569,7 +722,32 @@ VALUES (
 		'2022-01-15',
 		32,
 		'cristian1011'
+	),
+	(
+		'nc17',
+		'APERTA',
+		'2021-03-07',
+		18,
+		'silvia1008'
+	),
+	(
+		'nc18',
+		'APERTA',
+		'2022-01-17',
+		6,
+		'davide1002'
+	),
+	(
+		'nc19',
+		'APERTA',
+		'2021-10-10',
+		3,
+		'francesco1014'
 	);
+
+
+
+
 -- AzioniCorrettive
 INSERT INTO Azioni(
 		nc,
