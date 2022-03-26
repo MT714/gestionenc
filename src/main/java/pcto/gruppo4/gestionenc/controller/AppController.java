@@ -123,6 +123,7 @@ public class AppController implements ErrorController {
 
 	private void gestisciCruscottoAdmin(ModelMap model) {
 		int utenti = utentiService.findAllAbilitati().size();
+		
 		var nonConf = ncService.findAll();
 		int segnalazioni = 0;
 		int aperte = 0;
