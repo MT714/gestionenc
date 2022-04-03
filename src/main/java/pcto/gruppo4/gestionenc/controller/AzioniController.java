@@ -7,11 +7,14 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import pcto.gruppo4.gestionenc.model.Azione;
 import pcto.gruppo4.gestionenc.model.NonConformita;
+import pcto.gruppo4.gestionenc.model.Utente;
 import pcto.gruppo4.gestionenc.service.AzioniService;
 import pcto.gruppo4.gestionenc.service.NonConformitaService;
 
@@ -36,7 +39,10 @@ public class AzioniController {
 
 	@GetMapping("visualizzaAssegnate")
 	public String getAzioniCorrettive(ModelMap model, Authentication authentication) {
-		utility.managePageInfo(model, authentication, AZIONI);
+		Utente ute = utility.managePageInfo(model, authentication, AZIONI);
+
+		List<Azione> azioni = ute.getAzioni();
+		model.addAttribute("azioni", azioni);
 
 		return ControllerUtility.VIS_AC;
 	}
@@ -48,11 +54,11 @@ public class AzioniController {
 	}
 
 	@GetMapping("assegna")
-	public String getAssegnaAzioniCorrettive(ModelMap model, Authentication authentication) {
-		utility.managePageInfo(model, authentication, AZIONI);
+	public String getAssegnaAzioniCorrettive(ModelMap model, Authentication authentication,
+			@ModelAttribute("azione") Azione a) {
 
-		List<NonConformita> nc = nonConformitaService.findAll();
-		model.addAttribute("nc", nc);
+		if (a.getCodice() == 0)
+			azioniService.saveAzione(a);
 
 		return ControllerUtility.ASS_AC;
 	}
@@ -65,10 +71,10 @@ public class AzioniController {
 
 	@GetMapping("visualizzaTutte")
 	public String getVisualizzaAzioniCorrettive(ModelMap model, Authentication authentication) {
-		utility.managePageInfo(model, authentication, AZIONI);
+		Utente sup = utility.managePageInfo(model, authentication, AZIONI);
 
-		//List<Azione> azioni = azioniService.findAll();
-		//model.addAttribute("azioni", azioni);
+		List<Azione> azioni = azioniService.findAzioniByReparto(sup);
+		model.addAttribute("azioni", azioni);
 
 		return ControllerUtility.VIS_AC_REP;
 	}
@@ -77,9 +83,15 @@ public class AzioniController {
 	public String postVisualizzaAzioni(ModelMap model, Authentication authentication) {
 		utility.managePageInfo(model, authentication, AZIONI);
 
-		//
-
 		return ControllerUtility.VIS_AC_REP;
 	}
 
+	@GetMapping("infoAzioni")
+	public String getInfoAzioni(ModelMap model, Authentication authentication, @RequestParam("codice") long codice) {
+
+		Azione azione = azioniService.findAzioniByID(codice);
+		model.addAttribute("azione", azione);
+
+		return ControllerUtility.INFO_A;
+	}
 }

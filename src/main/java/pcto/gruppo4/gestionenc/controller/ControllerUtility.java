@@ -22,6 +22,7 @@ public class ControllerUtility {
 	static final String MOD_AC = "azioni/modifica";
 	static final String VIS_AC = "azioni/visualizzaAssegnate";
 	static final String VIS_AC_REP = "azioni/visualizzaTutte";
+	static final String INFO_A = "azioni/infoAzioni";
 
 	// Non Conformita
 	static final String ESE_NC = "nonConformita/eseguiSegnalazione";

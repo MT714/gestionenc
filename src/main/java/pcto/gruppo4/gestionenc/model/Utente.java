@@ -71,8 +71,10 @@ public class Utente implements Serializable {
 	@Setter(AccessLevel.PRIVATE)
 	@ManyToMany(cascade = CascadeType.ALL) @JoinTable(
 		name = "UtenteAzione",
-		joinColumns = @JoinColumn(name = "utente"),
-		inverseJoinColumns = @JoinColumn(name = "azione")
+		joinColumns = 
+			{@JoinColumn(name = "utente")},
+		inverseJoinColumns = {@JoinColumn(name = "azione")}
+		
 	)
 	private List<Azione> azioni;
 

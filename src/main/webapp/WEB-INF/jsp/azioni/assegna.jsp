@@ -6,29 +6,38 @@
         <!-- Form Start-->
         <div class="col-sm-12 col-xl-6">
             <div class="bg-light rounded h-100 p-4">
-                <h6 class="mb-4">Basic Form</h6>
-                <form:form method="post" action="visualizzaTutte">
-                    <div class="mb-3">
-                        <form:label path="nc" class="form-label">Non Conformita</form:label>
-                        <form:input class="form-control" path="nc" />
-                    </div>
-                    <div class="mb-3">
-                        <form:label path="dataInizio" class="form-label">data inizio</form:label>
-                        <form:input type="date" class="form-control" path="dataInizio" />
-                    </div>
-                    <div class="mb-3">
-                        <form:label path="descrizione" class="form-label">descrizione</form:label>
-                        <form:input class="form-control" path="descrizione" />
-                    </div>
-                    <div class="mb-3">
-                        <form:label path="tipo" class="form-label">tipo</form:label>
-                        <form:input class="form-control" path="tipo" />
-                    </div>
-                    <div class="mb-3">
-                        <form:label path="utenti" class="form-label">utenti</form:label>
-                        <form:select class="form-control" id="utenti" path="utenti" items="utenti"></form:select>
-                    </div>
-                    <button type="submit" class="btn btn-primary">invia Segnalazione</button>
+                <form:form method="POST" modelAttribute="azione">
+                    <form:input type="hidden" path="id" id="id"/>
+                    <table>
+                        <tr>
+                            <td><label for="nc">Non Conformita: </label> </td>
+                            <td><form:input path="nc" id="nc"/></td>
+                        </tr>
+                    
+                
+                        <tr>
+                            <td><label for="dataInizio">data inizio: </label> </td>
+                            <td><form:input path="dataInizio" id="dataInizio"/></td>
+                        </tr>
+                        <tr>
+                            <td><label for="descrizione">descrizione: </label> </td>
+                            <td><form:input path="descrizione" id="descrizione"/></td>
+                        </tr>
+                        <tr>
+                            <td><label for="tipo">tipo: </label> </td>
+                            <td><form:input path="tipo" id="tipo"/></td>
+                        </tr>
+                        <tr>
+                            <td><label for="utenti">utenti: </label> </td>
+                            <td><form:input path="utenti" id="utenti"/></td>
+                        </tr>
+                
+                        <tr>
+                            <td colspan="2">
+                                <input type="submit" value="Register"/>
+                            </td>
+                        </tr>
+                    </table>
                 </form:form>
             </div>
         </div>

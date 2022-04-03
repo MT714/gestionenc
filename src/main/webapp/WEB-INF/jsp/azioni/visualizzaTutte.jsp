@@ -14,28 +14,24 @@
                             <thead>
                                 <tr>
                                     <th>Codice</th>
-                                    <th>NC</th>
                                     <th>Data Inizio</th>
                                     <th>Data Fine</th>
-                                    <th>Descrizione</th>
-                                    <th>Risultato</th>
                                     <th>Tipo</th>
-                                    <th></th>
                                     <th></th>
                                     <c:forEach items="${azioni}" var="a">
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="text-center">${a.codice}</td>
-                                    <td class="text-center">${a.nc}</td>
+                                    <td value="">${a.codice}</td>
                                     <td style="min-width:100px;">${a.dataInizio}</td>
                                     <td style="min-width:100px;">${a.dataFine}</td>
-                                    <td>${a.descrizione}</td>
-                                    <td>${a.risultato}</td>
                                     <td>${a.tipo}</td>
-                                    <td><a href="assegna" class="dropdown-item">Assegna</a></td>
-                                    <td><a href="modifica" class="dropdown-item">Modifica</a></td>
+                                    <form method="GET" action="infoAzioni"> 
+                                        <td>
+                                            <button name="codice" id="codice" value=${a.codice} class="btn btn-info m-2">INFO</button>
+                                        </td>
+                                    </form>
                                 </tr>
                                 </c:forEach>
                             </tbody>

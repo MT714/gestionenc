@@ -40,7 +40,7 @@
                     </div>
                 </a>
 
-                <c:if test="${utente.autorita eq 'SUPERVISORE' or utente.autorita eq 'ADMIN'}">
+                <c:if test="${utente.autorita eq 'SUPERVISORE'}">
                     <h2>Reparto</h2>
 
                     <div class="col-sm-6 col-xl-3">
