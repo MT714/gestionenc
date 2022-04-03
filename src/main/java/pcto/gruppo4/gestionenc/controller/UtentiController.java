@@ -36,8 +36,8 @@ public class UtentiController {
     
     @GetMapping("visualizza")
     public String getVisualizzaUtenti(ModelMap model) {
-        List<Utente> utenti = utentiService.findAll();
-        model.addAttribute("ut", utenti);
+        //List<Utente> utenti = utentiService.findAll();
+        //model.addAttribute("ut", utenti);
         return ControllerUtility.VIS_UTE;
     }
 

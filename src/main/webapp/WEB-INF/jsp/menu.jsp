@@ -40,7 +40,7 @@
                     </div>
                 </a>
 
-                <c:if test="${autorita eq 'SUPERVISORE' or autorita eq 'ADMIN'}">
+                <c:if test="${utente.autorita eq 'SUPERVISORE' or utente.autorita eq 'ADMIN'}">
                     <h2>Reparto</h2>
 
                     <div class="col-sm-6 col-xl-3">
@@ -80,10 +80,10 @@
             </div>
         </div>
     </c:if>
-    <c:if test="${!reparto}">
+    <c:if test="${!reparto and not (utente.autorita eq 'ADMIN')}">
         <div>Utente non assegnato a nessun reparto, contatta un amministratore</div>
     </c:if>
-    <c:if test="${autorita eq 'ADMIN'}">
+    <c:if test="${utente.autorita eq 'ADMIN'}">
         <div class="container-fluid pt-4 px-4">
             <div class="row g-4">
                 <h2>Amministrazione</h2>

@@ -33,19 +33,19 @@ public class SecurityConfigurer extends WebSecurityConfigurerAdapter {
 		final String SUPERVISORE = "SUPERVISORE";
 		final String ADMIN = "ADMIN";
 		http.authorizeRequests()
-				.antMatchers("/azioni/assegna").hasAnyAuthority(SUPERVISORE, ADMIN)
-				.antMatchers("/azioni/assegnaAP").hasAnyAuthority(SUPERVISORE, ADMIN)
-				.antMatchers("/azioni/assegnaAContr").hasAnyAuthority(SUPERVISORE, ADMIN)
-				.antMatchers("/azioni/modifica").hasAnyAuthority(SUPERVISORE, ADMIN)
-				.antMatchers("/azioni/visualizzaTutte").hasAnyAuthority(SUPERVISORE, ADMIN)
+				// .antMatchers("/azioni/assegna").hasAnyAuthority(SUPERVISORE, ADMIN)
+				// .antMatchers("/azioni/assegnaAP").hasAnyAuthority(SUPERVISORE, ADMIN)
+				// .antMatchers("/azioni/assegnaAContr").hasAnyAuthority(SUPERVISORE, ADMIN)
+				// .antMatchers("/azioni/modifica").hasAnyAuthority(SUPERVISORE, ADMIN)
+				// .antMatchers("/azioni/visualizzaTutte").hasAnyAuthority(SUPERVISORE, ADMIN)
 
-				.antMatchers("/nonConformita/eseguiNCRep").hasAnyAuthority(SUPERVISORE,
-						ADMIN)
-				.antMatchers("/nonConformita/modifica").hasAnyAuthority(SUPERVISORE, ADMIN)
-				.antMatchers("/nonConformita/visualizzaNCRep").hasAnyAuthority(SUPERVISORE,
-						ADMIN)
+				// .antMatchers("/nonConformita/eseguiNCRep").hasAnyAuthority(SUPERVISORE,
+				// 		ADMIN)
+				// .antMatchers("/nonConformita/modifica").hasAnyAuthority(SUPERVISORE, ADMIN)
+				// .antMatchers("/nonConformita/visualizzaNCRep").hasAnyAuthority(SUPERVISORE,
+				// 		ADMIN)
 
-				.antMatchers("/utenti/visualizza").hasAnyAuthority(SUPERVISORE, ADMIN)
+				// .antMatchers("/utenti/visualizza").hasAnyAuthority(SUPERVISORE, ADMIN)
 
 				.anyRequest().authenticated()
 
@@ -58,7 +58,7 @@ public class SecurityConfigurer extends WebSecurityConfigurerAdapter {
 
 	@Override
     public void configure(WebSecurity web) throws Exception {
-        web.ignoring().antMatchers("/static/**");
+      //  web.ignoring().antMatchers("/**");
     }
 
 	@Bean

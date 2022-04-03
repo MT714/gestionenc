@@ -56,9 +56,7 @@ public class ControllerUtility {
 	public Utente managePageInfo(ModelMap model, Authentication authentication, String sideSelect) {
 		String user = authentication.getName();
 		Utente utente = utenteService.findByUser(user);
-		String autorita = utente.getAutorita().name();
-		model.addAttribute("user", user);
-		model.addAttribute("autorita", autorita);
+		model.addAttribute("utente", utente);
 			
 		model.put("selezionato", sideSelect);
 

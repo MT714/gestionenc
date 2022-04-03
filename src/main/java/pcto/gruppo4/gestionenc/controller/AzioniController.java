@@ -67,8 +67,8 @@ public class AzioniController {
 	public String getVisualizzaAzioniCorrettive(ModelMap model, Authentication authentication) {
 		utility.managePageInfo(model, authentication, AZIONI);
 
-		List<Azione> azioni = azioniService.findAll();
-		model.addAttribute("azioni", azioni);
+		//List<Azione> azioni = azioniService.findAll();
+		//model.addAttribute("azioni", azioni);
 
 		return ControllerUtility.VIS_AC_REP;
 	}
@@ -76,6 +76,8 @@ public class AzioniController {
 	@PostMapping("visualizzaTutte")
 	public String postVisualizzaAzioni(ModelMap model, Authentication authentication) {
 		utility.managePageInfo(model, authentication, AZIONI);
+
+		//
 
 		return ControllerUtility.VIS_AC_REP;
 	}

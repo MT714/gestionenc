@@ -499,7 +499,7 @@ VALUES (
 		'Necessità di cambiare locazione deposito tubi di ferro, costo rilevato: 250',
 		3,
 		3
-	), -- insert aggiuntivi
+	),
 	(
 		'nc1',
 		'CHIUSA',
@@ -597,7 +597,7 @@ VALUES (
 		'Componente colore troppo secco, costo: 50',
 		25,
 		'andrea1012'
-	), -- insert aggiuntivi || non funzionanti
+	),
 	(
 		'n8',
 		'CHIUSA',
@@ -679,7 +679,7 @@ VALUES (
 		'Costo: 300',
 		27,
 		'16189208828'
-	),/*insert aggiuntivi*/
+	),
 	(
 		'nc14',
 		'CHIUSA',
@@ -749,88 +749,80 @@ VALUES (
 
 
 -- AzioniCorrettive
-INSERT INTO Azioni(
-		nc,
-		dataInizio,
-		dataFine,
-		descrizione,
-		risultato,
-		tipo
-	)
-VALUES (
-		1,
-		'2020-09-19',
-		'2020-09-27',
-		'aggiunto diluente per rendere meno densa la vernice01',
-		'vernice01 più liquida',
-		'CORRETTIVA'
-	),
-	(
-		7,
-		'2021-01-17',
-		'2021-01-20',
-		'fatto reclamo a PIVA:19980470438',
-		'reso e cambio della merce',
-		'CORRETTIVA'
-	),
-	(
-		8,
-		'2021-03-30',
-		'2021-04-05',
-		'fatto reclamo a PIVA:70088570438',
-		'reso e cambio della merce',
-		'CORRETTIVA'
-	),
-	(
-		9,
-		'2021-05-21',
-		'2021-05-28',
-		'fatto reclamo a PIVA:33370111438',
-		'reso e cambio della merce',
-		'CORRETTIVA'
-	),
+INSERT INTO Azioni(nc,dataInizio,dataFine,descrizione,risultato,tipo)VALUES
+	(1,'2020-09-19','2020-09-27','aggiunto diluente per rendere meno densa la vernice01','vernice01 più liquida','CORRETTIVA'),
+	(3,'2021-01-17','2021-01-20','fatto reclamo a PIVA:19980470438','reso e cambio della merce','CORRETTIVA'),
+	(4,'2021-03-30','2021-04-05','fatto reclamo a PIVA:70088570438','reso e cambio della merce','CORRETTIVA'),
+	(2,'2021-05-21','2021-05-28','fatto reclamo a PIVA:33370111438','reso e cambio della merce','CORRETTIVA'),
+	(20,'2020-10-03','2020-10-06','ritirato lotto n°33 non conforme','fatto reso al cliente PIVA:16559370438','CORRETTIVA'),
+	(21,'2021-01-30','2021-02-03','ritirato lotto n°27 non conforme','cambio della merce al cliente PIVA:16189208828','CORRETTIVA'),
+    (24,'2021-01-30','2021-01-03','descrizione','risulatato','CORRETTIVA'),
+	(26,'2021-02-30','2021-02-04','descrizione','risulatato','CORRETTIVA'),
+	(15,'2021-03-30','2021-03-03','descrizione','risulatato','CORRETTIVA'),
+	(22,'2021-04-30','2021-04-03','descrizione','risulatato','CORRETTIVA'),
+	(25,'2021-05-30','2021-05-03','descrizione','risulatato','CORRETTIVA'),
+	(10,'2021-06-30','2021-06-03','descrizione','risulatato','CORRETTIVA'),
+	(14,'2021-07-30','2021-07-03','descrizione','risulatato','CORRETTIVA'),
+	(11,'2021-07-30','2021-07-04','descrizione','risulatato','CORRETTIVA'),
+	(12,'2021-07-30','2021-07-05','descrizione','risulatato','CORRETTIVA'),
+	(13,'2021-07-30','2021-07-06','descrizione','risulatato','CORRETTIVA'),
+	(16,'2021-07-30','2021-07-07','descrizione','risulatato','CORRETTIVA'),
+	(17,'2021-07-30','2021-07-08','descrizione','risulatato','CORRETTIVA'),
+	(28,'2021-07-30','2021-07-08','descrizione','risulatato','CORRETTIVA'),
+	(29,'2021-07-30','2021-07-08','descrizione','risulatato','CORRETTIVA'),
+	(27,'2021-10-30','2021-11-08','descrizione','risulatato','CORRETTIVA');
+INSERT INTO Azioni(nc, dataInizio, dataFine, descrizione, tipo)VALUES 
+    (5,'2022-08-10','2022-08-11','descrizione','VERIFICA'),
+	(6,'2022-09-10','2022-09-11','descrizione','VERIFICA'),
+	(7,'2022-10-10','2022-10-11','descrizione','VERIFICA'),
+	(8,'2022-11-10','2022-11-11','descrizione','VERIFICA'),
+	(9,'2022-12-10','2022-12-11','descrizione','VERIFICA'),
+	(10,'2022-01-12','2022-01-12','descrizione','VERIFICA'),
+	(18,'2022-01-12','2022-01-13','descrizione','VERIFICA'),
+	(19,'2022-01-12','2022-01-14','descrizione','VERIFICA'),
+	(20,'2022-01-12','2022-01-15','descrizione','VERIFICA'),
+	(21,'2022-01-12','2022-01-16','descrizione','VERIFICA'),
+	(23,'2022-01-12','2022-01-17','descrizione','VERIFICA');
+INSERT INTO Azioni(dataInizio, dataFine, descrizione, tipo)VALUES 
+    ('2021-09-20','2022-04-15','descriozne','PREVENTIVA'),	
+	('2021-01-20','2022-04-15','descriozne','PREVENTIVA'),	
+	('2021-02-20','2022-04-15','descriozne','PREVENTIVA'),	
+	('2021-03-20','2022-04-15','descriozne','PREVENTIVA'),	
+	('2021-04-20','2022-04-15','descriozne','PREVENTIVA'),	
+	('2021-05-20','2022-04-15','descriozne','PREVENTIVA'),	
+	('2021-06-20','2022-04-15','descriozne','PREVENTIVA'),	
+	('2021-07-20','2022-04-15','descriozne','PREVENTIVA'),	
+	('2021-08-20','2022-04-15','descriozne','PREVENTIVA');
 
-	(
-		2,
-		'2020-10-03',
-		'2020-10-06',
-		'ritirato lotto n°33 non conforme',
-		'fatto reso al cliente PIVA:16559370438',
-		'CORRETTIVA'
-	),
-	(
-		4,
-		'2021-01-30',
-		'2021-02-03',
-		'ritirato lotto n°27 non conforme',
-		'cambio della merce al cliente PIVA:16189208828',
-		'CORRETTIVA'
-	);
-INSERT INTO Azioni(nc, dataInizio, dataFine, descrizione, tipo)
-
-VALUES (
-		3,
-		'2022-01-10',
-		'2022-05-11',
-		'viti da cambiare',
-		'VERIFICA'
-	);
-INSERT INTO Azioni(nc, dataInizio, dataFine, descrizione, tipo)
-VALUES (
-		5,
-		'2021-09-20',
-		'2022-04-15',
-		'cambiato il metro dell operaio',
-		'PREVENTIVA'
-	);
 
 -- UtenteAzione
 INSERT INTO UtenteAzione
-VALUES ('alessandro1000', 1),
-	('mattia1018', 2),
-	('alessandro1000', 3),
-	('mattia1018', 4),
-	('mattia1018', 5),
-	('silvia1008', 6),
-	('alessandro1000', 7),
-	('silvia1008', 8);
+VALUES 
+	('alessandro1000', 1),
+    ('marco1001', 2),
+    ('marco1001', 3),
+    ('mattia1018', 4),
+    ('giovanni1016', 5),
+    ('marco1001', 6),
+    ('alessandro1000', 7),
+    ('marco1001', 8),
+	('massimo1013', 9),
+    ('mattia1018', 10),
+    ('massimo1013', 11),
+    ('mattia1018', 12),
+    ('anna1003', 13),
+    ('davide1002', 14),
+    ('alessandro1000', 15),
+    ('silvia1008', 16),
+	('davide1002', 17),
+    ('mattia1018', 18),
+    ('giovanni1016', 19),
+    ('mattia1018', 20),
+    ('anna1003', 21),
+    ('silvia1008', 22),
+    ('giovanni1016', 23),
+    ('silvia1008', 24),	
+	('alessandro1000', 25),
+    ('davide1002', 26),
+    ('massimo1013', 27),
+    ('anna1003', 28);

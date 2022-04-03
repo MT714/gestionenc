@@ -97,7 +97,7 @@ public class AppController implements ErrorController {
 					break;
 				case APERTA:
 					if(controllaSeInVerifica(nc)) verifica++;
-					else aperte++;
+					aperte++;
 					break;
 				default:
 					continue;
