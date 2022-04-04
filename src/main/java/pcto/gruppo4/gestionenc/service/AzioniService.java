@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import pcto.gruppo4.gestionenc.model.Azione;
+import pcto.gruppo4.gestionenc.model.Reparto;
 import pcto.gruppo4.gestionenc.model.Utente;
 import pcto.gruppo4.gestionenc.repository.AzioniRepository;
 
@@ -16,7 +17,7 @@ public class AzioniService {
     private AzioniRepository azioniRepo;
 
     public List<Azione> findAllNonConcluse() {
-        var azioni = azioniRepo.findAll();
+        List<Azione> azioni = azioniRepo.findAll();
 
         int i = 0;
         while (i < azioni.size()) {
@@ -29,11 +30,9 @@ public class AzioniService {
         return azioni;
     }
 
-    public List<Azione> findAzioniByReparto(Utente sup) {
-        var reparto = sup.getReparto();
+    public List<Azione> findAzioniByReparto(Reparto reparto) {
         var utentiRep = reparto.getUtenti();
-
-        List<Azione> azioni = new ArrayList<Azione>();
+        List<Azione> azioni = new ArrayList<>();
         for (Utente ute : utentiRep)
             azioni.addAll(ute.getAzioni());
 
@@ -47,8 +46,8 @@ public class AzioniService {
         return azioneID;
     }
 
-    public void saveAzione(Azione a) {
-        azioniRepo.save(a);
-    }
+    // public void saveAzione(Azione a) {
+    // azioniRepo.save(a);
+    // }
 
 }

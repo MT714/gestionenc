@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import pcto.gruppo4.gestionenc.model.Reparto;
 import pcto.gruppo4.gestionenc.model.Utente;
 import pcto.gruppo4.gestionenc.repository.UtentiRepository;
 
@@ -30,5 +31,12 @@ public class UtentiService {
         }
 
         return utenti;
+    }
+
+
+    public List<Utente> findUtentiByReparto(Reparto reparto){
+        var utentiRep = reparto.getUtenti();
+
+        return utentiRep;
     }
 }

@@ -32,7 +32,7 @@ public class Azione implements Serializable {
 	// Fields
 	@Setter(AccessLevel.PRIVATE)
 	@Id
-	@GeneratedValue(strategy = GenerationType.SEQUENCE)
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long codice;
 
 	@Setter(AccessLevel.PRIVATE)

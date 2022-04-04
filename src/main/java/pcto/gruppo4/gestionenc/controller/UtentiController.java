@@ -1,5 +1,6 @@
 package pcto.gruppo4.gestionenc.controller;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +21,9 @@ public class UtentiController {
     @Autowired
     private UtentiService utentiService;
 
+
+    private static final String UTENTI = "utente";
+
     @GetMapping("")
     public String getIndex() {
         return "redirect:/visualizza";
@@ -27,7 +31,7 @@ public class UtentiController {
     
     @GetMapping("profilo")
     public String getProfiloUtente(ModelMap model, Authentication authentication) {
-        Utente utente = utility.managePageInfo(model, authentication, "none");
+        Utente utente = utility.managePageInfo(model, authentication, UTENTI);
 
         model.addAttribute("utente", utente);
 
@@ -35,9 +39,20 @@ public class UtentiController {
     }
     
     @GetMapping("visualizza")
-    public String getVisualizzaUtenti(ModelMap model) {
-        //List<Utente> utenti = utentiService.findAll();
-        //model.addAttribute("ut", utenti);
+    public String getVisualizzaUtenti(ModelMap model, Authentication authentication) {
+        Utente utente = utility.managePageInfo(model, authentication, UTENTI);
+
+        List<Utente> utenti = new ArrayList<>();
+        if (utente.getAutorita() == Utente.AutoritaUtente.SUPERVISORE){
+            utenti = utentiService.findUtentiByReparto(utente.getReparto());
+            model.addAttribute("utenti", utenti);
+        }
+        else if(utente.getAutorita() == Utente.AutoritaUtente.ADMIN){
+            utenti = utentiService.findAllAbilitati();
+            model.addAttribute("utenti", utenti);
+        }
+			
+
         return ControllerUtility.VIS_UTE;
     }
 

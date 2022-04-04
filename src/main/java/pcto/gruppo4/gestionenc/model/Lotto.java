@@ -22,32 +22,39 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Getter @Setter
+@Getter
+@Setter
 @NoArgsConstructor(access = AccessLevel.PACKAGE)
-@Entity @Table(name = "Lotti")
+@Entity
+@Table(name = "Lotti")
 public class Lotto implements Serializable {
 	// Fields
 	@Setter(AccessLevel.PRIVATE)
-	@Id @GeneratedValue(strategy = GenerationType.SEQUENCE)
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long codice;
 
 	@NotNull
-	@ManyToOne @JoinColumn(name = "prodotto")
+	@ManyToOne
+	@JoinColumn(name = "prodotto")
 	private Prodotto prodotto;
 
 	@Min(1)
 	private int quantita = 1;
 
-	@NotNull @DecimalMin("0")
+	@NotNull
+	@DecimalMin("0")
 	@Digits(integer = 18, fraction = 2)
 	private BigDecimal prezzo;
 
 	@Setter(AccessLevel.PRIVATE)
-	@ManyToOne @JoinColumn(name = "produttore")
+	@ManyToOne
+	@JoinColumn(name = "produttore")
 	private Reparto produttore;
 
 	@Setter(AccessLevel.PRIVATE)
-	@ManyToOne @JoinColumn(name = "fornitore")
+	@ManyToOne
+	@JoinColumn(name = "fornitore")
 	private Esterno fornitore;
 
 	// Children

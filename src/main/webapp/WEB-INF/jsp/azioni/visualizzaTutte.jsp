@@ -27,7 +27,7 @@
                                     <td style="min-width:100px;">${a.dataInizio}</td>
                                     <td style="min-width:100px;">${a.dataFine}</td>
                                     <td>${a.tipo}</td>
-                                    <form method="GET" action="infoAzioni"> 
+                                    <form method="GET" action="infoAzione">
                                         <td>
                                             <button name="codice" id="codice" value=${a.codice} class="btn btn-info m-2">INFO</button>
                                         </td>

@@ -757,7 +757,7 @@ INSERT INTO Azioni(nc,dataInizio,dataFine,descrizione,risultato,tipo)VALUES
 	(20,'2020-10-03','2020-10-06','ritirato lotto n°33 non conforme','fatto reso al cliente PIVA:16559370438','CORRETTIVA'),
 	(21,'2021-01-30','2021-02-03','ritirato lotto n°27 non conforme','cambio della merce al cliente PIVA:16189208828','CORRETTIVA'),
     (24,'2021-01-30','2021-01-03','descrizione','risulatato','CORRETTIVA'),
-	(26,'2021-02-30','2021-02-04','descrizione','risulatato','CORRETTIVA'),
+	(26,'2021-02-27','2021-02-04','descrizione','risulatato','CORRETTIVA'),
 	(15,'2021-03-30','2021-03-03','descrizione','risulatato','CORRETTIVA'),
 	(22,'2021-04-30','2021-04-03','descrizione','risulatato','CORRETTIVA'),
 	(25,'2021-05-30','2021-05-03','descrizione','risulatato','CORRETTIVA'),

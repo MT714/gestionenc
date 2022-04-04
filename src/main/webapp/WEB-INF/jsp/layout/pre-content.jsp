@@ -18,7 +18,7 @@
             <div class="sidebar pe-4 pb-3">
 
                 <nav class="navbar bg-light navbar-light" aria-label="sidebar">
-                    <a href="menu" class="navbar-brand mx-4 mb-3">
+                    <a href="../menu" class="navbar-brand mx-4 mb-3">
                         <h3 class="text-primary">Gestione <br/>Non Conformit&agrave;</h3>
                     </a>
                     <div class="d-flex align-items-center ms-4 mb-4">
@@ -38,26 +38,26 @@
                             <div class="dropdown-menu bg-transparent border-0">
                                 <a href="../azioni/visualizzaAssegnate" class="dropdown-item">Visualizza Azioni Assegnate</a>
                                 <c:if test="${utente.autorita eq 'SUPERVISORE' or utente.autorita eq 'ADMIN'}">
-                                    <a href="../azioni/visualizzaTutte" class="dropdown-item">Visualizza Azioni Reparto</a>
+                                    <a href="../azioni/visualizzaReparto" class="dropdown-item">Visualizza Azioni Reparto</a>
                                 </c:if>
                             </div>
                         </div>
                         <div class="nav-item dropdown">
-                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Non Conformit&agrave;</a>
+                            <a href="#" class="nav-link dropdown-toggle ${selezionato eq 'NonConformita' ? 'active' : ''}" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Non Conformit&agrave;</a>
                             <div class="dropdown-menu bg-transparent border-0">
-                                <a href="../nonConformita/esegui" class="dropdown-item">Segnala</a>
-                                <a href="../nonConformita/visualizzaSegnalazione" class="dropdown-item">Visualizza</a>
+                                <a href="../nonConformita/eseguiSegnalazione" class="dropdown-item">Esegui Segnalazione</a>
+                                <a href="../nonConformita/visualizzaSegnalazioni" class="dropdown-item">Visualizza Segnalazione</a>
                                 <c:if test="${utente.autorita eq 'SUPERVISORE' or utente.autorita eq 'ADMIN'}">
                                     <a href="../nonConformita/eseguiSegnalazioneRep" class="dropdown-item">Esegui NC Reparto</a>
-                                    <a href="../nonConformita/visualizzaSegnalazioneRep" class="dropdown-item">Visualizza NC Reparto</a>
+                                    <a href="../nonConformita/visualizzaNCRep" class="dropdown-item">Visualizza NC Reparto</a>
                                 </c:if>
                             </div>
                         </div>
                         <c:if test="${utente.autorita eq 'SUPERVISORE' or utente.autorita eq 'ADMIN'}">
                             <div class="nav-item dropdown">
-                                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Utenti</a>
+                                <a href="#" class="nav-link dropdown-toggle ${selezionato eq 'utente' ? 'active' : ''}" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Utenti</a>
                                 <div class="dropdown-menu bg-transparent border-0">
-                                    <a href="../utenti/visualizzaUtenti" class="dropdown-item">Visualizza</a>
+                                    <a href="../utenti/visualizza" class="dropdown-item">Visualizza</a>
                                 </div>
                             </div>
                         </c:if>

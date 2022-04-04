@@ -31,7 +31,7 @@
                         </div>
                     </div>
                 </div>
-                <a href="#" class="col-sm-6 col-xl-3">
+                <a href="../nonConformita/eseguiSegnalazione" class="col-sm-6 col-xl-3">
                     <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                         <div class="ms-3">
                             <div class="mb-2">Nuova</div>

@@ -24,7 +24,7 @@ import lombok.Setter;
 public class Prodotto implements Serializable {
 	// Fields
 	@Setter(AccessLevel.PRIVATE)
-	@Id @GeneratedValue(strategy = GenerationType.SEQUENCE)
+	@Id @GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long codice;
 
 	@NotBlank @Size(max = 50)

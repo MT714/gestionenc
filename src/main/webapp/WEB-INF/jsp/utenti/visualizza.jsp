@@ -4,9 +4,6 @@
         <jsp:include page="../layout/pre-title.jsp;" />
         <title>Visualizza Utenti</title>
         <jsp:include page="../layout/pre-content.jsp;" />
-        <!--FORM UTENTE-->
-
-        <jsp:include page="../layout/post-content.jsp;" />
 
         <!-- Table Start -->
         <div class="container-fluid pt-4 px-4">
@@ -24,7 +21,7 @@
                                         <th>Cognome</th>
                                         <th>Codice Fiscale</th>
                                         <th>Data Nascita</th>
-                                        <c:forEach items="${ut}" var="a">
+                                        <c:forEach items="${utenti}" var="a">
                                     </tr>
                                 </thead>
                                 <tbody>

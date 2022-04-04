@@ -6,39 +6,15 @@
         <!-- Form Start-->
         <div class="col-sm-12 col-xl-6">
             <div class="bg-light rounded h-100 p-4">
-                <form:form method="POST" modelAttribute="azione">
-                    <form:input type="hidden" path="id" id="id"/>
-                    <table>
-                        <tr>
-                            <td><label for="nc">Non Conformita: </label> </td>
-                            <td><form:input path="nc" id="nc"/></td>
-                        </tr>
-                    
-                
-                        <tr>
-                            <td><label for="dataInizio">data inizio: </label> </td>
-                            <td><form:input path="dataInizio" id="dataInizio"/></td>
-                        </tr>
-                        <tr>
-                            <td><label for="descrizione">descrizione: </label> </td>
-                            <td><form:input path="descrizione" id="descrizione"/></td>
-                        </tr>
-                        <tr>
-                            <td><label for="tipo">tipo: </label> </td>
-                            <td><form:input path="tipo" id="tipo"/></td>
-                        </tr>
-                        <tr>
-                            <td><label for="utenti">utenti: </label> </td>
-                            <td><form:input path="utenti" id="utenti"/></td>
-                        </tr>
-                
-                        <tr>
-                            <td colspan="2">
-                                <input type="submit" value="Register"/>
-                            </td>
-                        </tr>
-                    </table>
-                </form:form>
+                <div class="form-floating mb-3">
+                    <form method="post" action="infoAzione">
+
+                        <label for="utenti">utente: </label>
+                        <input type="text" path="utenti" id="utenti" />
+
+                        <input type="submit" value="invia" />
+                    </form>
+                </div>
             </div>
         </div>
         <!-- Form End -->

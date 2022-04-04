@@ -13,10 +13,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import pcto.gruppo4.gestionenc.model.Azione;
-import pcto.gruppo4.gestionenc.model.NonConformita;
 import pcto.gruppo4.gestionenc.model.Utente;
 import pcto.gruppo4.gestionenc.service.AzioniService;
-import pcto.gruppo4.gestionenc.service.NonConformitaService;
+import pcto.gruppo4.gestionenc.service.UtentiService;
 
 @Controller
 @RequestMapping("azioni")
@@ -30,7 +29,7 @@ public class AzioniController {
 	@Autowired
 	private AzioniService azioniService;
 	@Autowired
-	private NonConformitaService nonConformitaService;
+	private UtentiService utentiService;
 
 	@GetMapping("")
 	public String getIndex() {
@@ -55,10 +54,10 @@ public class AzioniController {
 
 	@GetMapping("assegna")
 	public String getAssegnaAzioniCorrettive(ModelMap model, Authentication authentication,
-			@ModelAttribute("azione") Azione a) {
+			@RequestParam("codice") long codice) {
+		utility.managePageInfo(model, authentication, AZIONI);
 
-		if (a.getCodice() == 0)
-			azioniService.saveAzione(a);
+		model.addAttribute("codice", codice);
 
 		return ControllerUtility.ASS_AC;
 	}
@@ -66,31 +65,49 @@ public class AzioniController {
 	@GetMapping("modifica")
 	public String getModificaAzioniCorrettive(ModelMap model, Authentication authentication) {
 		utility.managePageInfo(model, authentication, AZIONI);
+
 		return ControllerUtility.MOD_AC;
 	}
 
-	@GetMapping("visualizzaTutte")
+	@GetMapping("visualizzaReparto")
 	public String getVisualizzaAzioniCorrettive(ModelMap model, Authentication authentication) {
 		Utente sup = utility.managePageInfo(model, authentication, AZIONI);
 
-		List<Azione> azioni = azioniService.findAzioniByReparto(sup);
+		List<Azione> azioni = azioniService.findAzioniByReparto(sup.getReparto());
 		model.addAttribute("azioni", azioni);
 
 		return ControllerUtility.VIS_AC_REP;
 	}
 
-	@PostMapping("visualizzaTutte")
+	@PostMapping("visualizzaReparto")
 	public String postVisualizzaAzioni(ModelMap model, Authentication authentication) {
 		utility.managePageInfo(model, authentication, AZIONI);
 
 		return ControllerUtility.VIS_AC_REP;
 	}
 
-	@GetMapping("infoAzioni")
-	public String getInfoAzioni(ModelMap model, Authentication authentication, @RequestParam("codice") long codice) {
+	@PostMapping("infoAzione")
+	public String postInfoAzione(ModelMap model, Authentication authentication, @RequestParam("codice") long codice,
+			@RequestParam("user") String user) {
+		utility.managePageInfo(model, authentication, AZIONI);
+
+		Azione azione = azioniService.findAzioniByID(codice);
+		Utente utente = utentiService.findByUser(user);
+		List<Utente> utenti = azione.getUtenti();
+		utenti.add(utente);
+		model.addAttribute("azione", azione);
+		model.addAttribute("utenti", utenti);
+
+		return ControllerUtility.INFO_A;
+	}
+
+	@GetMapping("infoAzione")
+	public String getInfoAzione(ModelMap model, Authentication authentication, @RequestParam("codice") long codice) {
+		utility.managePageInfo(model, authentication, AZIONI);
 
 		Azione azione = azioniService.findAzioniByID(codice);
 		model.addAttribute("azione", azione);
+		model.addAttribute("utenti", azione.getUtenti());
 
 		return ControllerUtility.INFO_A;
 	}

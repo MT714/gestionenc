@@ -26,7 +26,7 @@ public class Reparto implements Serializable {
 	// Fields
 	@Setter(AccessLevel.PRIVATE)
 	@Id
-	@GeneratedValue(strategy = GenerationType.SEQUENCE)
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long codice;
 
 	@NotBlank

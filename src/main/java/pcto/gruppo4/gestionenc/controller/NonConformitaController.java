@@ -23,10 +23,12 @@ public class NonConformitaController {
 	@Autowired
 	private NonConformitaService ncService;
 
-	private static final String NON_CONFORMITA = "nonConformita";
+	private static final String NON_CONFORMITA = "NonConformita";
 
 	@GetMapping("eseguiSegnalazione")
-	public String getSegnalazione(ModelMap model) {
+	public String getSegnalazione(ModelMap model, Authentication authentication) {
+		utility.managePageInfo(model, authentication, NON_CONFORMITA);
+
 		// if (result.hasErrors())
 		// return ControllerUtility.ERROR;
 		// model.addAttribute("codice", nc.getCodice());
@@ -43,47 +45,37 @@ public class NonConformitaController {
 		return ControllerUtility.ESE_NC;
 	}
 
-	@GetMapping("visualizza")
-	public String getVisualizzaSegnalazione(ModelMap model) {
-		List<NonConformita> nc = ncService.findAll();
+	@GetMapping("visualizzaSegnalazioni")
+	public String getVisualizzaSegnalazione(ModelMap model, Authentication authentication) {
+		Utente ute = utility.managePageInfo(model, authentication, NON_CONFORMITA);
+
+		List<NonConformita> nc = ute.getSegnalazioni();
 		model.addAttribute("nc", nc);
+
 		return ControllerUtility.VIS_NC;
 	}
 
-	@GetMapping("eseguiRep")
-	public String getSegnalazioneRep(ModelMap model) {
+	@GetMapping("visualizzaNCRep")
+	public String getVisualizzaSegnalazioni(ModelMap model, Authentication authentication) {
+
+		Utente sup = utility.managePageInfo(model, authentication, NON_CONFORMITA);
+
+		List<NonConformita> nc = ncService.findByReparto(sup.getReparto());
+		model.addAttribute("nc", nc);
+		return ControllerUtility.VIS_NC_REP;
+	}
+
+	@GetMapping("eseguiSegnalazioneRep")
+	public String getSegnalazioneRep(ModelMap model, Authentication authentication) {
+		utility.managePageInfo(model, authentication, NON_CONFORMITA);
+
 		return ControllerUtility.ESE_NC_REP;
 	}
 
 	@GetMapping("modifica")
-	public String getModificaNonConformita(ModelMap model) {
+	public String getModificaNonConformita(ModelMap model, Authentication authentication) {
+		utility.managePageInfo(model, authentication, NON_CONFORMITA);
+
 		return ControllerUtility.MOD_NC;
-	}
-
-	@GetMapping("visualizzaa")
-	public String getVisualizzaNonConformita(ModelMap model) {
-		List<NonConformita> nonConformita = ncService.findAll();
-		model.addAttribute("nc", nonConformita);
-		return ControllerUtility.VIS_NC;
-	}
-
-	@GetMapping("visualizzaRep")
-	public String getVisualizzaSegnalazioni(ModelMap model, Authentication authentication) {
-		Utente sup = utility.managePageInfo(model, authentication, NON_CONFORMITA);
-		//List<NonConformita> nc = ncService.findBySupervisore(sup);
-		//model.addAttribute("nc", nc);
-		return ControllerUtility.VIS_NC_REP;
-	}
-
-	@PostMapping("visualizzaRep")
-	public String setVisualizzaSegnalazioni(ModelMap model, Authentication authentication) {
-		Utente sup = utility.managePageInfo(model, authentication, NON_CONFORMITA);
-
-		//Azione az = .....
-		//azioniService.save(az);
-		
-		//List<NonConformita> nc = ncService.findBySupervisore(sup);
-		//model.addAttribute("nc", nc);
-		return ControllerUtility.VIS_NC_REP;
 	}
 }
