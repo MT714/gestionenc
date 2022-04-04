@@ -1,6 +1,5 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-    <jsp:include page="../layout/pre-title.jsp;" />
-    <title>Visualliza AC</title>
+
     <jsp:include page="../layout/pre-content.jsp;" />
 
     <!-- Table Start -->
@@ -20,20 +19,55 @@
                                     <th>Descrizione</th>
                                     <th>Risultato</th>
                                     <th>Tipo</th>
-                                    <c:forEach items="${azioni}" var="a">
                                 </tr>
                             </thead>
                             <tbody>
+                                <c:forEach items="${azioniSvolgimento}" var="a">
+                                    <tr>
+                                        <td class="text-center">${a.codice}</td>
+                                        <td class="text-center">${a.nc}</td>
+                                        <td style="min-width:100px;">${a.dataInizio}</td>
+                                        <td style="min-width:100px;">${a.dataFine}</td>
+                                        <td>${a.descrizione}</td>
+                                        <td>${a.risultato}</td>
+                                        <td>${a.tipo}</td>
+                                    </tr>
+                                </c:forEach>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br/>
+        <h2>Tabella Azioni Concluse</h2>
+        <div class="row g-4">
+            <div class="col-12">
+                <div class="bg-light rounded h-100 p-4">
+                    <div>
+                        <table class="table table-responsive">
+                            <thead>
                                 <tr>
-                                    <td class="text-center">${a.codice}</td>
-                                    <td class="text-center">${a.nc}</td>
-                                    <td style="min-width:100px;">${a.dataInizio}</td>
-                                    <td style="min-width:100px;">${a.dataFine}</td>
-                                    <td>${a.descrizione}</td>
-                                    <td>${a.risultato}</td>
-                                    <td>${a.tipo}</td>
-
+                                    <th>Codice</th>
+                                    <th>NC</th>
+                                    <th>Data Inizio</th>
+                                    <th>Data Fine</th>
+                                    <th>Descrizione</th>
+                                    <th>Risultato</th>
+                                    <th>Tipo</th>
                                 </tr>
+                            </thead>
+                            <tbody>
+                                <c:forEach items="${azioniConcluse}" var="a">
+                                    <tr>
+                                        <td class="text-center">${a.codice}</td>
+                                        <td class="text-center">${a.nc}</td>
+                                        <td style="min-width:100px;">${a.dataInizio}</td>
+                                        <td style="min-width:100px;">${a.dataFine}</td>
+                                        <td>${a.descrizione}</td>
+                                        <td>${a.risultato}</td>
+                                        <td>${a.tipo}</td>
+                                    </tr>
                                 </c:forEach>
                             </tbody>
                         </table>

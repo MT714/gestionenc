@@ -12,6 +12,10 @@ import pcto.gruppo4.gestionenc.repository.UtentiRepository;
 public class UtentiService {
     @Autowired
     private UtentiRepository utentiRepo;
+
+    public List<Utente> findAll() {
+        return utentiRepo.findAll();
+    }
     
     public Utente findByUser(String user) {
         var utente = utentiRepo.findById(user);

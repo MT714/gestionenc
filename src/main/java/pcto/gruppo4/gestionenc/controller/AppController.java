@@ -36,7 +36,7 @@ public class AppController implements ErrorController {
 
 	@GetMapping("menu")
 	public String getMenu(ModelMap model, Authentication authentication) {
-		Utente utente = utility.managePageInfo(model, authentication, "Dashboard");
+		Utente utente = utility.managePageInfo(model, authentication, "Dashboard", "Menu");
 
 		boolean hasReparto = utente.getReparto() != null;
 		model.addAttribute("reparto", hasReparto);
@@ -145,7 +145,7 @@ public class AppController implements ErrorController {
 
 	@GetMapping("error")
 	public String getError(ModelMap model, Authentication authentication) {
-		utility.managePageInfo(model, authentication, "NONE");
+		utility.managePageInfo(model, authentication, "NONE", "Errore");
 
 		return ControllerUtility.ERRORE;
 	}

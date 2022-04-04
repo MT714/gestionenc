@@ -16,10 +16,6 @@ import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
-import javax.validation.constraints.Email;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -31,33 +27,28 @@ import lombok.Setter;
 @Entity @Table(name = "Utenti")
 public class Utente implements Serializable {
 	// Fields
-	@Id @Size(min = 5, max = 30)
+	@Id
 	private String user;
 
-	@NotNull @Size(min = 60, max = 60)
 	private String psw;
 
-	@NotNull @Enumerated(EnumType.STRING)
+	@Enumerated(EnumType.STRING)
 	private AutoritaUtente autorita = AutoritaUtente.UTENTE;
 
 	private boolean abilitato = true;
 
-	@NotBlank @Email @Size(max = 50)
 	private String email;
 
-	@NotBlank @Size(max = 30)
 	private String nome;
 
-	@NotBlank @Size(max = 30)
 	private String cognome;
 
 	@Setter(AccessLevel.PRIVATE)
 	@Column(unique = true)
-	@NotNull @Size(min = 16, max = 16)
 	private String cf;
 
 	@Setter(AccessLevel.PRIVATE)
-	@NotNull
+	
 	private LocalDate dataNascita;
 
 	@ManyToOne @JoinColumn(name = "reparto")
@@ -77,9 +68,7 @@ public class Utente implements Serializable {
 	private List<Azione> azioni;
 
 	// Constructors
-	public Utente(@Size(min = 5, max = 30) String user, @NotNull @Size(min = 60, max = 60) String psw,
-			@NotBlank @Size(max = 30) String nome, @NotBlank @Size(max = 30) String cognome,
-			@NotNull @Size(min = 16, max = 16) String cf, @NotNull LocalDate dataNascita) {
+	public Utente(String user,  String psw, String nome, String cognome, String cf, LocalDate dataNascita) {
 		this.user = user;
 		this.psw = psw;
 		this.nome = nome;

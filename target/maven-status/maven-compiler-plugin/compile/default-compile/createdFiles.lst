@@ -23,6 +23,7 @@ pcto\gruppo4\gestionenc\repository\LottiRepository.class
 pcto\gruppo4\gestionenc\controller\AzioniController.class
 pcto\gruppo4\gestionenc\model\Utente$AutoritaUtente.class
 pcto\gruppo4\gestionenc\service\AzioniService.class
+pcto\gruppo4\gestionenc\controller\AppController$1.class
 pcto\gruppo4\gestionenc\repository\RepartiRepository.class
 pcto\gruppo4\gestionenc\model\Utente.class
 pcto\gruppo4\gestionenc\model\Lotto.class

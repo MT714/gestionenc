@@ -1,6 +1,4 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-    <jsp:include page="../layout/pre-title.jsp;" />
-    <title>Visualliza Tutte</title>
     <jsp:include page="../layout/pre-content.jsp;" />
 
     <!-- Table Start -->

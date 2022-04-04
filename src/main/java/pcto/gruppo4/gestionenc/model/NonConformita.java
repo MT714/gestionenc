@@ -13,9 +13,6 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -31,23 +28,19 @@ public class NonConformita implements Serializable {
 	@Id @GeneratedValue(strategy = GenerationType.SEQUENCE)
 	private long codice;
 
-	@NotBlank @Size(max = 200)
 	private String descrizione;
 
-	@NotNull @Enumerated(EnumType.STRING)
+	@Enumerated(EnumType.STRING)
 	private StatoNC stato = StatoNC.SEGNALAZIONE;
 
 	@Setter(AccessLevel.PRIVATE)
-	@NotNull
 	private LocalDate dataSegnalazione = LocalDate.now();
 
 	private LocalDate dataFineAnalisi;
 
-	@Size(max = 200)
 	private String risultatoAnalisi;
 
 	@Setter(AccessLevel.PRIVATE)
-	@NotNull
 	@ManyToOne @JoinColumn(name = "lotto")
 	private Lotto lotto;
 
@@ -69,13 +62,13 @@ public class NonConformita implements Serializable {
 	private List<Azione> azioni;
 
 	// Constructors
-	public NonConformita(@NotBlank @Size(max = 200) String descrizione, @NotNull Lotto lotto, @NotNull Utente utente) {
+	public NonConformita(String descrizione,  Lotto lotto,  Utente utente) {
 		this.descrizione = descrizione;
 		this.lotto = lotto;
 		this.utente = utente;
 	}
 
-	public NonConformita(@NotBlank @Size(max = 200) String descrizione, @NotNull Lotto lotto, @NotNull Reparto reparto) {
+	public NonConformita(String descrizione,  Lotto lotto,  Reparto reparto) {
 		this.descrizione = descrizione;
 		this.lotto = lotto;
 		this.reparto = reparto;

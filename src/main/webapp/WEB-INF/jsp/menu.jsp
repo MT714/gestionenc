@@ -1,7 +1,4 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-
-    <jsp:include page="layout/pre-title.jsp;" />
-    <title>Menu</title>
     <jsp:include page="layout/pre-content.jsp;" />
     <c:if test="${reparto}">
         <div class="container-fluid pt-4 px-4">

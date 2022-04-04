@@ -31,7 +31,8 @@ public class ControllerUtility {
 	static final String VIS_NC_REP = "nonConformita/visualizzaNCRep";
 
 	// Utenti
-	static final String VIS_UTE = "utenti/visualizza";
+	static final String VIS_UTE_REP = "utenti/visualizzaRep";
+	static final String VIS_UTE_AZ = "utenti/visualizzaAzienda";
 	static final String PRO_UTE = "utenti/profilo";
 		
 
@@ -53,12 +54,13 @@ public class ControllerUtility {
 	@Autowired
 	private UtentiService utenteService;
 
-	public Utente managePageInfo(ModelMap model, Authentication authentication, String sideSelect) {
+	public Utente managePageInfo(ModelMap model, Authentication authentication, String sideSelected, String pageTitle) {
 		String user = authentication.getName();
 		Utente utente = utenteService.findByUser(user);
+
 		model.addAttribute("utente", utente);
-			
-		model.put("selezionato", sideSelect);
+		model.addAttribute("selezionato", sideSelected);
+		model.addAttribute("titoloPagina", pageTitle);
 
 		return utente;
 	}

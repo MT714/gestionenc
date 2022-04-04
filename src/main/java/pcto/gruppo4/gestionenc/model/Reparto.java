@@ -9,8 +9,6 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.Size;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -29,12 +27,8 @@ public class Reparto implements Serializable {
 	@GeneratedValue(strategy = GenerationType.SEQUENCE)
 	private long codice;
 
-	@NotBlank
-	@Size(max = 30)
 	private String nome;
 
-	@NotBlank
-	@Size(max = 200)
 	private String descrizione;
 
 	// Children
@@ -51,7 +45,7 @@ public class Reparto implements Serializable {
 	private List<NonConformita> reclami;
 
 	// Constructors
-	public Reparto(@NotBlank @Size(max = 30) String nome, @NotBlank @Size(max = 200) String descrizione) {
+	public Reparto(String nome, String descrizione) {
 		this.nome = nome;
 		this.descrizione = descrizione;
 	}

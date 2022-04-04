@@ -7,9 +7,6 @@ import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -22,13 +19,11 @@ import lombok.Setter;
 public class Esterno implements Serializable {
 	// Fields
 	@Setter(AccessLevel.PRIVATE)
-	@Id @Size(min = 11, max = 11)
+	@Id
 	private String piva;
 
-	@NotBlank @Size(max = 100)
 	private String nome;
 
-	@NotNull @Size(min = 10, max = 10)
 	private String telefono;
 
 	// Children
@@ -41,8 +36,7 @@ public class Esterno implements Serializable {
 	private List<NonConformita> reclami;
 
 	// Constructors
-	public Esterno(@Size(min = 11, max = 11) String piva, @NotBlank @Size(max = 100) String nome,
-			@NotNull @Size(min = 10, max = 10) String telefono) {
+	public Esterno(String piva, String nome, String telefono) {
 		this.piva = piva;
 		this.nome = nome;
 		this.telefono = telefono;

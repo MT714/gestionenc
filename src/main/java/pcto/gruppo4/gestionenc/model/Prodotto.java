@@ -9,9 +9,6 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -27,10 +24,8 @@ public class Prodotto implements Serializable {
 	@Id @GeneratedValue(strategy = GenerationType.SEQUENCE)
 	private long codice;
 
-	@NotBlank @Size(max = 50)
 	private String nome;
-
-	@NotNull @Size(max = 200)
+	
 	private String descrizione;
 
 	// Children
@@ -39,7 +34,7 @@ public class Prodotto implements Serializable {
 	private List<Lotto> lotti;
 
 	// Constructors
-	public Prodotto(@NotBlank @Size(max = 50) String nome, @NotNull @Size(max = 200) String descrizione) {
+	public Prodotto(String nome, String descrizione) {
 		this.nome = nome;
 		this.descrizione = descrizione;
 	}

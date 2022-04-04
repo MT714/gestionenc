@@ -14,9 +14,6 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -40,21 +37,15 @@ public class Azione implements Serializable {
 	@JoinColumn(name = "nc")
 	private NonConformita nc;
 
-	@NotNull
 	private LocalDate dataInizio;
 
-	@NotNull
 	private LocalDate dataFine;
 
-	@NotBlank
-	@Size(max = 200)
 	private String descrizione;
 
-	@Size(max = 200)
 	private String risultato;
 
 	@Setter(AccessLevel.PRIVATE)
-	@NotNull
 	@Enumerated(EnumType.STRING)
 	private TipoAzione tipo = TipoAzione.CORRETTIVA;
 
@@ -64,8 +55,7 @@ public class Azione implements Serializable {
 	private List<Utente> utenti;
 
 	// Constructors
-	public Azione(@NotNull NonConformita nc, @NotNull LocalDate dataInizio, @NotNull LocalDate dataFine,
-			@NotBlank @Size(max = 200) String descrizione, @NotNull TipoAzione tipo) {
+	public Azione(NonConformita nc, LocalDate dataInizio, LocalDate dataFine, String descrizione, TipoAzione tipo) {
 		this.nc = nc;
 		this.dataInizio = dataInizio;
 		this.dataFine = dataFine;
@@ -73,8 +63,7 @@ public class Azione implements Serializable {
 		this.tipo = tipo;
 	}
 
-	public Azione(@NotNull LocalDate dataInizio, @NotNull LocalDate dataFine,
-			@NotBlank @Size(max = 200) String descrizione, @NotNull TipoAzione tipo) {
+	public Azione(LocalDate dataInizio, LocalDate dataFine, String descrizione, TipoAzione tipo) {
 		this.dataInizio = dataInizio;
 		this.dataFine = dataFine;
 		this.descrizione = descrizione;
@@ -83,7 +72,7 @@ public class Azione implements Serializable {
 
 	// Methods
 	public boolean isConclusa() {
-		return dataFine.compareTo(LocalDate.now()) >= 0;
+		return dataFine.compareTo(LocalDate.now()) < 0;
 	}
 
 	@Override

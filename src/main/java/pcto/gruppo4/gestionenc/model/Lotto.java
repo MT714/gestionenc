@@ -12,10 +12,6 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
-import javax.validation.constraints.DecimalMin;
-import javax.validation.constraints.Digits;
-import javax.validation.constraints.Min;
-import javax.validation.constraints.NotNull;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -31,15 +27,12 @@ public class Lotto implements Serializable {
 	@Id @GeneratedValue(strategy = GenerationType.SEQUENCE)
 	private long codice;
 
-	@NotNull
+	
 	@ManyToOne @JoinColumn(name = "prodotto")
 	private Prodotto prodotto;
 
-	@Min(1)
 	private int quantita = 1;
 
-	@NotNull @DecimalMin("0")
-	@Digits(integer = 18, fraction = 2)
 	private BigDecimal prezzo;
 
 	@Setter(AccessLevel.PRIVATE)
@@ -56,18 +49,15 @@ public class Lotto implements Serializable {
 	private List<NonConformita> nonConformita;
 
 	// Constructors
-	public Lotto(@NotNull Prodotto prodotto, @Min(1) int quantita,
-			@NotNull @DecimalMin("0") @Digits(integer = 18, fraction = 2) BigDecimal prezzo,
-			@NotNull Esterno fornitore) {
+	public Lotto(Prodotto prodotto, int quantita, BigDecimal prezzo, Esterno fornitore) {
 		this.prodotto = prodotto;
 		this.quantita = quantita;
 		this.prezzo = prezzo;
 		this.fornitore = fornitore;
 	}
 
-	public Lotto(@NotNull Prodotto prodotto, @Min(1) int quantita,
-			@NotNull @DecimalMin("0") @Digits(integer = 18, fraction = 2) BigDecimal prezzo,
-			@NotNull Reparto produttore) {
+	public Lotto(Prodotto prodotto, int quantita, BigDecimal prezzo,
+			 Reparto produttore) {
 		this.prodotto = prodotto;
 		this.quantita = quantita;
 		this.prezzo = prezzo;
