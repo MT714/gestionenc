@@ -33,7 +33,6 @@ public class AzioniController {
 	private AzioniService azioniService;
 
 	@GetMapping("")
-
 	public String getIndex(Authentication authentication) {
 		Utente utente = utentiService.findByUser(authentication.getName());
 
@@ -53,7 +52,6 @@ public class AzioniController {
 	}
 
 	@GetMapping("listaAssegnate")
-
 	public String getListaAssegnate(ModelMap model, Authentication authentication) {
 		Utente utente = utility.managePageInfo(model, authentication, AZIONI, "Lista azioni assegnate");
 
@@ -70,6 +68,8 @@ public class AzioniController {
 
 		model.addAttribute("azioniSvolgimento", svolgimento);
 		model.addAttribute("azioniConcluse", concluse);
+
+		return ControllerUtility.VIS_ASS;
 	}
 
 	// @GetMapping("listaReparto")
@@ -89,17 +89,18 @@ public class AzioniController {
 	// svolgimento.add(azione);
 	// }
 
-	@GetMapping("assegna")
-	public String getAssegnaAzioniCorrettive(ModelMap model, Authentication authentication,
-			@RequestParam("codice") long codice) {
-		utility.managePageInfo(model, authentication, AZIONI);
+	// @GetMapping("assegna")
+	// public String getAssegnaAzioniCorrettive(ModelMap model, Authentication
+	// authentication,
+	// @RequestParam("codice") long codice) {
+	// utility.managePageInfo(model, authentication, AZIONI);
 
-		model.addAttribute("codice", codice);
+	// model.addAttribute("codice", codice);
 
-	// model.addAttribute("azioniSvolgimento", svolgimento);
-	// model.addAttribute("azioniConcluse", concluse);
+	// // model.addAttribute("azioniSvolgimento", svolgimento);
+	// // model.addAttribute("azioniConcluse", concluse);
 
-	// return ControllerUtility.VIS_AC_REP;
+	// // return ControllerUtility.VIS_AC_REP;
 	// }
 
 	// @GetMapping("info/{codice}")
@@ -113,7 +114,6 @@ public class AzioniController {
 
 	// return ControllerUtility.VIS_INFO_AZ;
 	// }
-
 
 	// @GetMapping("assegna")
 	// public String getAssegnaAzione(ModelMap model, Authentication authentication,
@@ -177,35 +177,38 @@ public class AzioniController {
 	// }
 
 	// @PostMapping("visualizzaReparto")
-	// public String postVisualizzaAzioni(ModelMap model, Authentication authentication) {
-	// 	utility.managePageInfo(model, authentication, AZIONI);
+	// public String postVisualizzaAzioni(ModelMap model, Authentication
+	// authentication) {
+	// utility.managePageInfo(model, authentication, AZIONI);
 
-	// 	return ControllerUtility.VIS_AC_REP;
+	// return ControllerUtility.VIS_AC_REP;
 	// }
 
 	// @PostMapping("infoAzione")
-	// public String postInfoAzione(ModelMap model, Authentication authentication, @RequestParam("codice") long codice,
-	// 		@RequestParam("user") String user) {
-	// 	utility.managePageInfo(model, authentication, AZIONI);
+	// public String postInfoAzione(ModelMap model, Authentication authentication,
+	// @RequestParam("codice") long codice,
+	// @RequestParam("user") String user) {
+	// utility.managePageInfo(model, authentication, AZIONI);
 
-	// 	Azione azione = azioniService.findAzioniByID(codice);
-	// 	Utente utente = utentiService.findByUser(user);
-	// 	List<Utente> utenti = azione.getUtenti();
-	// 	utenti.add(utente);
-	// 	model.addAttribute("azione", azione);
-	// 	model.addAttribute("utenti", utenti);
+	// Azione azione = azioniService.findAzioniByID(codice);
+	// Utente utente = utentiService.findByUser(user);
+	// List<Utente> utenti = azione.getUtenti();
+	// utenti.add(utente);
+	// model.addAttribute("azione", azione);
+	// model.addAttribute("utenti", utenti);
 
-	// 	return ControllerUtility.INFO_A;
+	// return ControllerUtility.INFO_A;
 	// }
 
 	// @GetMapping("infoAzione")
-	// public String getInfoAzione(ModelMap model, Authentication authentication, @RequestParam("codice") long codice) {
-	// 	utility.managePageInfo(model, authentication, AZIONI);
+	// public String getInfoAzione(ModelMap model, Authentication authentication,
+	// @RequestParam("codice") long codice) {
+	// utility.managePageInfo(model, authentication, AZIONI);
 
-	// 	Azione azione = azioniService.findAzioniByID(codice);
-	// 	model.addAttribute("azione", azione);
-	// 	model.addAttribute("utenti", azione.getUtenti());
+	// Azione azione = azioniService.findAzioniByID(codice);
+	// model.addAttribute("azione", azione);
+	// model.addAttribute("utenti", azione.getUtenti());
 
-	// 	return ControllerUtility.INFO_A;
+	// return ControllerUtility.INFO_A;
 	// }
 }

@@ -1,15 +1,12 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-
     <jsp:include page="../layout/pre-content.jsp;" />
 
-
-    <jsp:include page="../layout/post-content.jsp;" />
     <!-- Table Start -->
     <div class="container-fluid pt-4 px-4">
         <div class="row g-4">
             <div class="col-12">
                 <div class="bg-light rounded h-100 p-4">
-                    <h6 class="mb-4">Tabella Azioni Correttive</h6>
+                    <h6 class="mb-4">Tabella Non Conformita Reparto</h6>
                     <div>
                         <table class="table table-responsive">
                             <thead>
@@ -19,11 +16,11 @@
                                     <th>Stato</th>
                                     <th>Data Segnalazione</th>
                                     <th>Data Fine Analisi</th>
-                                    <th>Costo Rilevato</th>
+                                    <th>risultatoAnalisi</th>
                                     <th>cliente</th>
                                     <th>utente</th>
                                     <th>reparto</th>
-                                    <th>AC</th>
+                                    <th>azioni</th>
                                     <c:forEach items="${nc}" var="a">
                                 </tr>
                             </thead>
@@ -34,11 +31,11 @@
                                     <td>${a.stato}</td>
                                     <td style="min-width:100px;">${a.dataSegnalazione}</td>
                                     <td style="min-width:100px;">${a.dataFineAnalisi}</td>
-                                    <td>${a.costoRilevato}</td>
+                                    <td>${a.risultatoAnalisi}</td>
                                     <td>${a.cliente}</td>
                                     <td>${a.utente}</td>
                                     <td>${a.reparto}</td>
-                                    <td class="text-center">${a.azioniCorrettive}</td>
+                                    <td class="text-center">${a.azioni}</td>
                                 </tr>
                                 </c:forEach>
                             </tbody>
@@ -49,4 +46,5 @@
         </div>
     </div>
     <!-- Table End -->
+
     <jsp:include page="../layout/post-content.jsp;" />

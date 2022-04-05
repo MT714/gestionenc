@@ -3,6 +3,7 @@ pcto\gruppo4\gestionenc\model\NonConformita.class
 pcto\gruppo4\gestionenc\model\NonConformita$StatoNC.class
 pcto\gruppo4\gestionenc\model\Esterno.class
 pcto\gruppo4\gestionenc\repository\ProdottiRepository.class
+pcto\gruppo4\gestionenc\controller\AzioniController$1.class
 pcto\gruppo4\gestionenc\service\RepartiService.class
 pcto\gruppo4\gestionenc\service\EsterniService.class
 pcto\gruppo4\gestionenc\model\Prodotto.class
@@ -26,6 +27,7 @@ pcto\gruppo4\gestionenc\service\AzioniService.class
 pcto\gruppo4\gestionenc\controller\AppController$1.class
 pcto\gruppo4\gestionenc\repository\RepartiRepository.class
 pcto\gruppo4\gestionenc\model\Utente.class
+pcto\gruppo4\gestionenc\controller\NonConformitaController$1.class
 pcto\gruppo4\gestionenc\model\Lotto.class
 pcto\gruppo4\gestionenc\Application.class
 pcto\gruppo4\gestionenc\service\NonConformitaService.class

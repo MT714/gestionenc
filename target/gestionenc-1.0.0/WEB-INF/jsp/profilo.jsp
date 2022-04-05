@@ -1,5 +1,5 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-    <jsp:include page="../layout/pre-content.jsp;" />
+    <jsp:include page="layout/pre-content.jsp;" />
     <!-- Form Start-->
     <div class="container-fluid pt-4 px-4">
         <div class="row g-4">
@@ -90,4 +90,4 @@
         </div>
     </div>
     <!-- Form End -->
-    <jsp:include page="../layout/post-content.jsp;" />
+    <jsp:include page="layout/post-content.jsp;" />

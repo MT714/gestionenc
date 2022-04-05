@@ -86,7 +86,7 @@
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Non Conformit&agrave;</a>
                         <div class="dropdown-menu bg-transparent border-0">
                             <a href="/nonConformita/segnala" class="dropdown-item">Segnala</a>
-                            <a href="/nonConformita/visualizzaSegnalazione" class="dropdown-item">Segnalazioni Effettuate</a>
+                            <a href="/nonConformita/visualizzaSegnalazioni" class="dropdown-item">Segnalazioni Effettuate</a>
                             <c:if test="${utente.autorita eq 'SUPERVISORE' or utente.autorita eq 'ADMIN'}">
                                 <a href="/nonConformita/eseguiSegnalazioneRep" class="dropdown-item">Esegui NC Reparto</a>
                                 <a href="/nonConformita/modificaNonConformita" class="dropdown-item">Modifica</a>
