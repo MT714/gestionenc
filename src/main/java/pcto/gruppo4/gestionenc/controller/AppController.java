@@ -44,7 +44,7 @@ public class AppController implements ErrorController {
 		if (hasReparto) {
 			gestisciCruscottoUtente(model, utente);
 
-			if (utente.getAutorita() != Utente.AutoritaUtente.UTENTE)
+			if (utente.getAutorita() == Utente.AutoritaUtente.SUPERVISORE)
 				gestisciCruscottoReparto(model, utente.getReparto());
 		}
 
@@ -92,14 +92,14 @@ public class AppController implements ErrorController {
 
 		for (NonConformita nc : nonConf) {
 			switch (nc.getStato()) {
-				case SEGNALAZIONE:
-					segnalazioni++;
-					break;
 				case APERTA:
 					if (controllaSeInVerifica(nc))
 						verifica++;
 					aperte++;
 					break;
+				case SEGNALAZIONE:
+					segnalazioni++;
+					continue;
 				default:
 					continue;
 			}

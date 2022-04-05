@@ -42,7 +42,6 @@ public class NonConformita implements Serializable {
 
 	private String risultatoAnalisi;
 
-	@Setter(AccessLevel.PRIVATE)
 	@ManyToOne
 	@JoinColumn(name = "lotto")
 	private Lotto lotto;

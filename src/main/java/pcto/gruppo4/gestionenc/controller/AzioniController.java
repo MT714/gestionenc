@@ -72,22 +72,34 @@ public class AzioniController {
 		return ControllerUtility.VIS_ASS;
 	}
 
-	// @GetMapping("listaReparto")
-	// public String getListaReparto(ModelMap model, Authentication authentication)
-	// {
-	// Utente utente = utility.managePageInfo(model, authentication, AZIONI,
-	// "Visualizza tutte le azioni");
+	@GetMapping("listaReparto")
+	public String getListaReparto(ModelMap model, Authentication authentication) {
+		Utente utente = utility.managePageInfo(model, authentication, AZIONI, "Visualizza Azioni Reparto");
 
-	// List<Azione> azioni = azioniService.findByReparto(utente.getReparto());
-	// List<Azione> svolgimento = new ArrayList<>();
-	// List<Azione> concluse = new ArrayList<>();
+		List<Azione> azioni = azioniService.findByReparto(utente.getReparto());
+		List<Azione> svolgimento = new ArrayList<>();
+		List<Azione> concluse = new ArrayList<>();
 
-	// for (Azione azione : azioni) {
-	// if (azione.isConclusa())
-	// concluse.add(azione);
-	// else
-	// svolgimento.add(azione);
-	// }
+		for (Azione azione : azioni)
+			if (azione.isConclusa())
+				concluse.add(azione);
+			else
+				svolgimento.add(azione);
+
+		model.addAttribute("azioniSvolgimento", svolgimento);
+		model.addAttribute("azioniConcluse", concluse);
+
+		return ControllerUtility.VIS_AZ_REP;
+	}
+
+	@GetMapping("info/{codice}")
+	public String getInfo(ModelMap model, Authentication authentication, @PathVariable long codice) {
+		utility.managePageInfo(model, authentication, AZIONI, "Visualizza Azioni Reparto");
+
+		model.addAttribute("azione", azioniService.findByCodice(codice));
+
+		return ControllerUtility.VIS_INFO_AZ;
+	}
 
 	// @GetMapping("assegna")
 	// public String getAssegnaAzioniCorrettive(ModelMap model, Authentication

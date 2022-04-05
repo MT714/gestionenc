@@ -56,7 +56,7 @@ public class Azione implements Serializable {
 
 	// Methods
 	public boolean isConclusa() {
-		return dataFine.compareTo(LocalDate.now()) < 0;
+		return dataFine.isBefore(LocalDate.now());
 	}
 
 	@Override

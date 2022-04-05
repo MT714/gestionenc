@@ -27,12 +27,12 @@ public class Lotto implements Serializable {
 	// Fields
 	@Setter(AccessLevel.PRIVATE)
 
-	@Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long codice;
 
-	
-	@ManyToOne @JoinColumn(name = "prodotto")
-
+	@ManyToOne
+	@JoinColumn(name = "prodotto")
 	private Prodotto prodotto;
 
 	private int quantita = 1;
@@ -53,7 +53,6 @@ public class Lotto implements Serializable {
 	@Setter(AccessLevel.PRIVATE)
 	@OneToMany(mappedBy = "lotto")
 	private List<NonConformita> nonConformita;
-
 
 	// Methods
 	@Override

@@ -54,12 +54,16 @@ public class NonConformitaController {
 		Utente utente = utility.managePageInfo(model, authentication, NON_CONFORMITA, "Segnala");
 
 		model.addAttribute("nc", new NonConformita(utente));
+		model.addAttribute("lotti", utente.getReparto().getLottiProdotti());
 
 		return ControllerUtility.ESE_SEG;
 	}
 
 	@PostMapping("salvaNC")
 	public String postSalvaNC(@ModelAttribute("nc") NonConformita nc) {
+		if (nc.getLotto() == null)
+			return "redirect:/nonConformita";
+
 		if (nc.getCodice() == 0)
 			ncService.save(nc);
 		else

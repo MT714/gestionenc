@@ -1,24 +1,32 @@
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-    <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
-        <jsp:include page="../layout/pre-content.jsp;" />
-        <!-- Form Start-->
-        <div class="col-sm-12 col-xl-6">
-            <div class="bg-light rounded h-100 p-4">
-                <div class="form-floating mb-3">
-                    <form method="POST" action="visualliza">
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+    <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%>
+        <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+            <jsp:include page="../layout/pre-content.jsp;" />
+            <!-- Form Start-->
+            <form:form method="POST" modelAttribute="nc" action="salvaNC">
 
-                        <label for="lotto">codice lotto: </label>
-                        <input type="text" path="lotto" id="lotto" />
-                        <label for="descrizione">descrizione: </label>
-                        <input type="text" path="descrizione" id="descrizione" />
-                        <label for="reparto">reparto: </label>
-                        <input type="text" path="reparto" id="reparto" />
-                        <label for="fornitore">fornitore: </label>
-                        <input type="text" path="fornitore" id="fornitore" />
-                        <button name="codice" id="codice" value=${codice} class="btn btn-info m-2">Invia</button>
-                    </form>
+                <form:input type="hidden" value="0" path="codice" id="codice" />
+                <form:input type="hidden" value="${nc.utente}" path="utente" id="utente" />
+                <br/>
+
+                <div class="col-sm-12 col-xl-6">
+                    <div class="bg-light rounded h-100 p-4">
+                        <div class="form-floating mb-3">
+
+                            <h3>Descrizione</h3>
+                            <form:input path="descrizione" id="descrizione" placeholder="descrizione" width="48" height="48" />
+                            <br/>
+
+                            <select name="lotto" id="lotto">
+                                <option value="0">INSERISCI</option>
+                                    <c:forEach items="${lotti}" var="o">
+                                        <option value="${o.codice}"> Codice: ${o.codice}, Prodotto: ${o.prodotto.nome}</option>
+                                    </c:forEach>  
+                            </select>
+                            <button type=" submit " class="btn btn-info m-2 ">Invia</button>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <!-- Form End -->
-        <jsp:include page="../layout/post-content.jsp;" />
+            </form:form>
+            <!-- Form End -->
+            <jsp:include page="../layout/post-content.jsp; " />

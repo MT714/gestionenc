@@ -39,6 +39,7 @@ public class NonConformitaService {
 			nn.setRisultatoAnalisi(nc.getRisultatoAnalisi());
 			nn.setDataFineAnalisi(nc.getDataFineAnalisi());
 			nn.setStato(nc.getStato());
+			ncRepo.save(nn);
 		}
 	}
 }

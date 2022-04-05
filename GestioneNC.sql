@@ -748,7 +748,7 @@ VALUES (
 
 
 
--- AzioniCorrettive
+-- Azioni
 INSERT INTO Azioni(nc,dataInizio,dataFine,descrizione,risultato,tipo)VALUES
 	(1,'2020-09-19','2020-09-27','aggiunto diluente per rendere meno densa la vernice01','vernice01 più liquida','CORRETTIVA'),
 	(3,'2021-01-17','2021-01-20','fatto reclamo a PIVA:19980470438','reso e cambio della merce','CORRETTIVA'),

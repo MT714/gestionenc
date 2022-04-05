@@ -12,6 +12,7 @@
                             <thead>
                                 <tr>
                                     <th>Codice</th>
+                                    <th>NC</th>
                                     <th>Data Inizio</th>
                                     <th>Data Fine</th>
                                     <th>Descrizione</th>
@@ -25,15 +26,15 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td class="text-center">${a.codice}</td>
-                                            <td class="text-center">${a.nc}</td>
+                                            <td>${a.codice}</td>
+                                            <td>${a.nc}</td>
                                             <td style="min-width:100px;">${a.dataInizio}</td>
                                             <td style="min-width:100px;">${a.dataFine}</td>
                                             <td>${a.descrizione}</td>
                                             <td>${a.tipo}</td>
                                             <form method="GET" action="info">
                                                 <td>
-                                                    <a href="<c:url value='/info/${a.codice}' />" class="btn btn-info m-2">INFO</a>
+                                                    <a href="info/${a.codice}" class="btn btn-info m-2">INFO</a>
                                                 </td>
                                             </form>
                                         </tr>
@@ -65,15 +66,15 @@
                             <tbody>
                                 <c:forEach items="${azioniConcluse}" var="a">
                                     <tr>
-                                        <td class="text-center">${a.codice}</td>
-                                        <td class="text-center">${a.nc}</td>
+                                        <td>${a.codice}</td>
+                                        <td>${a.nc}</td>
                                         <td style="min-width:100px;">${a.dataInizio}</td>
                                         <td style="min-width:100px;">${a.dataFine}</td>
                                         <td>${a.descrizione}</td>
                                         <td>${a.tipo}</td>
                                         <form method="GET" action="info">
                                             <td>
-                                                <button name="codice" id="codice" value=${a.codice} class="btn btn-info m-2">INFO</button>
+                                                <a href="info/${a.codice}" class="btn btn-info m-2">INFO</a>
                                             </td>
                                         </form>
                                     </tr>
