@@ -48,7 +48,7 @@ public class AppController implements ErrorController {
 				gestisciCruscottoReparto(model, utente.getReparto());
 		}
 
-		if(utente.getAutorita() == Utente.AutoritaUtente.ADMIN)
+		if (utente.getAutorita() == Utente.AutoritaUtente.ADMIN)
 			gestisciCruscottoAdmin(model);
 
 		return ControllerUtility.MENU;
@@ -63,7 +63,7 @@ public class AppController implements ErrorController {
 		for (Azione azione : azioni) {
 			if (azione.getDataFine().compareTo(LocalDate.now()) <= 0)
 				continue;
-			
+
 			switch (azione.getTipo()) {
 				case PREVENTIVA:
 					preventive++;
@@ -91,12 +91,13 @@ public class AppController implements ErrorController {
 		int svolgimento = 0;
 
 		for (NonConformita nc : nonConf) {
-			switch(nc.getStato()) {
+			switch (nc.getStato()) {
 				case SEGNALAZIONE:
 					segnalazioni++;
 					break;
 				case APERTA:
-					if(controllaSeInVerifica(nc)) verifica++;
+					if (controllaSeInVerifica(nc))
+						verifica++;
 					aperte++;
 					break;
 				default:
@@ -104,7 +105,7 @@ public class AppController implements ErrorController {
 			}
 
 			for (Azione azione : nc.getAzioni())
-				if(!azione.isConclusa())
+				if (!azione.isConclusa())
 					svolgimento++;
 		}
 
@@ -123,15 +124,16 @@ public class AppController implements ErrorController {
 
 	private void gestisciCruscottoAdmin(ModelMap model) {
 		int utenti = utentiService.findAllAbilitati().size();
-		
+
 		var nonConf = ncService.findAll();
 		int segnalazioni = 0;
 		int aperte = 0;
-		for(NonConformita nc : nonConf) {
+		for (NonConformita nc : nonConf) {
 			var stato = nc.getStato();
-			if(stato == NonConformita.StatoNC.SEGNALAZIONE) {
-				if(nc.getLotto().getFornitore() == null) segnalazioni++;
-			} else if (stato == NonConformita.StatoNC.APERTA) 
+			if (stato == NonConformita.StatoNC.SEGNALAZIONE) {
+				if (nc.getLotto().getFornitore() == null)
+					segnalazioni++;
+			} else if (stato == NonConformita.StatoNC.APERTA)
 				aperte++;
 		}
 
@@ -141,6 +143,13 @@ public class AppController implements ErrorController {
 		model.addAttribute("segnalazioniTot", segnalazioni);
 		model.addAttribute("ncAperteTot", aperte);
 		model.addAttribute("azioniTot", azioni.size());
+	}
+
+	@GetMapping("profilo")
+	public String getProfilo(ModelMap model, Authentication authentication) {
+		utility.managePageInfo(model, authentication, "", "Profilo utente");
+
+		return ControllerUtility.PROFILO;
 	}
 
 	@GetMapping("error")

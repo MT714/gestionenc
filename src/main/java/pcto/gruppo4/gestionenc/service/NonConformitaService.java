@@ -26,4 +26,19 @@ public class NonConformitaService {
 			nc.addAll(lotto.getNonConformita());
 		return nc;
 	}
+
+	public void save(NonConformita nc) {
+		ncRepo.save(nc);
+	}
+
+	public void update(NonConformita nc) {
+		var nonConf = ncRepo.findById(nc.getCodice());
+		if (nonConf.isPresent()) {
+			NonConformita nn = nonConf.get();
+			nn.setDescrizione(nc.getDescrizione());
+			nn.setRisultatoAnalisi(nc.getRisultatoAnalisi());
+			nn.setDataFineAnalisi(nc.getDataFineAnalisi());
+			nn.setStato(nc.getStato());
+		}
+	}
 }

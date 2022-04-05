@@ -19,13 +19,15 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Getter @Setter
+@Getter
+@Setter
 @NoArgsConstructor(access = AccessLevel.PACKAGE)
 @Entity
 public class NonConformita implements Serializable {
 	// Fields
 	@Setter(AccessLevel.PRIVATE)
-	@Id @GeneratedValue(strategy = GenerationType.SEQUENCE)
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long codice;
 
 	private String descrizione;
@@ -41,19 +43,23 @@ public class NonConformita implements Serializable {
 	private String risultatoAnalisi;
 
 	@Setter(AccessLevel.PRIVATE)
-	@ManyToOne @JoinColumn(name = "lotto")
+	@ManyToOne
+	@JoinColumn(name = "lotto")
 	private Lotto lotto;
 
 	@Setter(AccessLevel.PRIVATE)
-	@ManyToOne @JoinColumn(name = "cliente")
+	@ManyToOne
+	@JoinColumn(name = "cliente")
 	private Esterno cliente;
 
 	@Setter(AccessLevel.PRIVATE)
-	@ManyToOne @JoinColumn(name = "utente")
+	@ManyToOne
+	@JoinColumn(name = "utente")
 	private Utente utente;
 
 	@Setter(AccessLevel.PRIVATE)
-	@ManyToOne @JoinColumn(name = "reparto")
+	@ManyToOne
+	@JoinColumn(name = "reparto")
 	private Reparto reparto;
 
 	// Children
@@ -62,16 +68,8 @@ public class NonConformita implements Serializable {
 	private List<Azione> azioni;
 
 	// Constructors
-	public NonConformita(String descrizione,  Lotto lotto,  Utente utente) {
-		this.descrizione = descrizione;
-		this.lotto = lotto;
+	public NonConformita(Utente utente) {
 		this.utente = utente;
-	}
-
-	public NonConformita(String descrizione,  Lotto lotto,  Reparto reparto) {
-		this.descrizione = descrizione;
-		this.lotto = lotto;
-		this.reparto = reparto;
 	}
 
 	// Methods

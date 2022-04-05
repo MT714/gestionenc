@@ -14,6 +14,7 @@ import pcto.gruppo4.gestionenc.service.UtentiService;
 @Component
 public class ControllerUtility {
 	static final String MENU = "menu";
+	static final String PROFILO = "profilo";
 	static final String ERRORE = "errore";
 
 	// Azioni Correttive
@@ -22,10 +23,11 @@ public class ControllerUtility {
 	static final String MOD_AC = "azioni/modifica";
 	static final String VIS_AC = "azioni/visualizzaAssegnate";
 	static final String VIS_AC_REP = "azioni/visualizzaTutte";
+	static final String VIS_INFO_AZ = "azioni/info";
 
 	// Non Conformita
-	static final String ESE_NC = "nonConformita/eseguiSegnalazione";
-	static final String VIS_NC = "nonConformita/visualizza";
+	static final String ESE_SEG = "nonConformita/eseguiSegnalazione";
+	static final String VIS_SEG = "nonConformita/visualizza";
 	static final String ESE_NC_REP = "nonConformita/eseguiNCRep";
 	static final String MOD_NC = "nonConformita/modifica";
 	static final String VIS_NC_REP = "nonConformita/visualizzaNCRep";
@@ -33,8 +35,6 @@ public class ControllerUtility {
 	// Utenti
 	static final String VIS_UTE_REP = "utenti/visualizzaRep";
 	static final String VIS_UTE_AZ = "utenti/visualizzaAzienda";
-	static final String PRO_UTE = "utenti/profilo";
-		
 
 	/**
 	 * Nomenclatura:
@@ -43,7 +43,7 @@ public class ControllerUtility {
 	 * MOD - modifica
 	 * ASS - assegna
 	 * 
-	 * 
+	 * SEG - segnalazione
 	 * NC - non conformita'
 	 * AC - azione correttiva
 	 * AP - azione preventiva

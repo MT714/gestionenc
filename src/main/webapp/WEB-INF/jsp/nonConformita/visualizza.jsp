@@ -1,8 +1,6 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
     <jsp:include page="../layout/pre-content.jsp;" />
 
-
-    <jsp:include page="../layout/post-content.jsp;" />
     <!-- Table Start -->
     <div class="container-fluid pt-4 px-4">
         <div class="row g-4">
@@ -18,27 +16,19 @@
                                     <th>Stato</th>
                                     <th>Data Segnalazione</th>
                                     <th>Data Fine Analisi</th>
-                                    <th>Costo Rilevato</th>
-                                    <th>cliente</th>
-                                    <th>utente</th>
-                                    <th>reparto</th>
-                                    <th>AC</th>
-                                    <c:forEach items="${nc}" var="a">
+                                    <th>risultato Analisi</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td class="text-center">${a.codice}</td>
-                                    <td>${a.descrizione}</td>
-                                    <td>${a.stato}</td>
-                                    <td style="min-width:100px;">${a.dataSegnalazione}</td>
-                                    <td style="min-width:100px;">${a.dataFineAnalisi}</td>
-                                    <td>${a.costoRilevato}</td>
-                                    <td>${a.cliente}</td>
-                                    <td>${a.utente}</td>
-                                    <td>${a.reparto}</td>
-                                    <td class="text-center">${a.azioniCorrettive}</td>
-                                </tr>
+                                <c:forEach items="${nc}" var="a">
+                                    <tr>
+                                        <td>${a.codice}</td>
+                                        <td>${a.descrizione}</td>
+                                        <td>${a.stato}</td>
+                                        <td style="min-width:100px;">${a.dataSegnalazione}</td>
+                                        <td style="min-width:100px;">${a.dataFineAnalisi}</td>
+                                        <td>${a.risultatoAnalisi}</td>
+                                    </tr>
                                 </c:forEach>
                             </tbody>
                         </table>

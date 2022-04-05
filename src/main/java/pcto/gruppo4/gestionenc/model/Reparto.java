@@ -24,7 +24,7 @@ public class Reparto implements Serializable {
 	// Fields
 	@Setter(AccessLevel.PRIVATE)
 	@Id
-	@GeneratedValue(strategy = GenerationType.SEQUENCE)
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long codice;
 
 	private String nome;
@@ -44,11 +44,6 @@ public class Reparto implements Serializable {
 	@OneToMany(mappedBy = "reparto")
 	private List<NonConformita> reclami;
 
-	// Constructors
-	public Reparto(String nome, String descrizione) {
-		this.nome = nome;
-		this.descrizione = descrizione;
-	}
 
 	// Methods
 	@Override

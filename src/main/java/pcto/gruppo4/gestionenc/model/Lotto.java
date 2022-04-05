@@ -24,7 +24,7 @@ import lombok.Setter;
 public class Lotto implements Serializable {
 	// Fields
 	@Setter(AccessLevel.PRIVATE)
-	@Id @GeneratedValue(strategy = GenerationType.SEQUENCE)
+	@Id @GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long codice;
 
 	
@@ -48,21 +48,6 @@ public class Lotto implements Serializable {
 	@OneToMany(mappedBy = "lotto")
 	private List<NonConformita> nonConformita;
 
-	// Constructors
-	public Lotto(Prodotto prodotto, int quantita, BigDecimal prezzo, Esterno fornitore) {
-		this.prodotto = prodotto;
-		this.quantita = quantita;
-		this.prezzo = prezzo;
-		this.fornitore = fornitore;
-	}
-
-	public Lotto(Prodotto prodotto, int quantita, BigDecimal prezzo,
-			 Reparto produttore) {
-		this.prodotto = prodotto;
-		this.quantita = quantita;
-		this.prezzo = prezzo;
-		this.produttore = produttore;
-	}
 
 	// Methods
 	@Override

@@ -14,13 +14,13 @@
                             <thead>
                                 <tr>
                                     <th>User</th>
-                                    <th>Reparto</th>
+                                    <th>Rep</th>
                                     <th>Email</th>
                                     <th>Nome</th>
                                     <th>Cognome</th>
                                     <th>Codice Fiscale</th>
                                     <th>Data Nascita</th>
-                                    <th>Abilitato</th>
+                                    <th>Autorit&agrave;</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -33,7 +33,7 @@
                                         <td>${u.cognome}</td>
                                         <td>${u.cf}</td>
                                         <td style="min-width:100px;">${u.dataNascita}</td>
-                                        <td>${u.abilitato}</td>
+                                        <td>${u.autorita}</td>
                                     </tr>
                                 </c:forEach>
                             </tbody>

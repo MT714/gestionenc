@@ -28,7 +28,7 @@
                         </div>
                     </div>
                 </div>
-                <a href="#" class="col-sm-6 col-xl-3">
+                <a href="/nonConformita/segnala" class="col-sm-6 col-xl-3">
                     <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                         <div class="ms-3">
                             <div class="mb-2">Nuova</div>
@@ -37,7 +37,7 @@
                     </div>
                 </a>
 
-                <c:if test="${utente.autorita eq 'SUPERVISORE' or utente.autorita eq 'ADMIN'}">
+                <c:if test="${utente.autorita eq 'SUPERVISORE'}">
                     <h2>Reparto</h2>
 
                     <div class="col-sm-6 col-xl-3">

@@ -67,15 +67,6 @@ public class Utente implements Serializable {
 	)
 	private List<Azione> azioni;
 
-	// Constructors
-	public Utente(String user,  String psw, String nome, String cognome, String cf, LocalDate dataNascita) {
-		this.user = user;
-		this.psw = psw;
-		this.nome = nome;
-		this.cognome = cognome;
-		this.cf = cf;
-		this.dataNascita = dataNascita;
-	}
 
 	// Methods
 	@Override

@@ -21,7 +21,7 @@ import lombok.Setter;
 public class Prodotto implements Serializable {
 	// Fields
 	@Setter(AccessLevel.PRIVATE)
-	@Id @GeneratedValue(strategy = GenerationType.SEQUENCE)
+	@Id @GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long codice;
 
 	private String nome;
@@ -32,12 +32,6 @@ public class Prodotto implements Serializable {
 	@Setter(AccessLevel.PRIVATE)
 	@OneToMany(mappedBy = "prodotto")
 	private List<Lotto> lotti;
-
-	// Constructors
-	public Prodotto(String nome, String descrizione) {
-		this.nome = nome;
-		this.descrizione = descrizione;
-	}
 
 	// Methods
 	@Override

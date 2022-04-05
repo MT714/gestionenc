@@ -35,13 +35,6 @@ public class Esterno implements Serializable {
 	@OneToMany(mappedBy = "cliente")
 	private List<NonConformita> reclami;
 
-	// Constructors
-	public Esterno(String piva, String nome, String telefono) {
-		this.piva = piva;
-		this.nome = nome;
-		this.telefono = telefono;
-	}
-
 	// Methods
 	@Override
 	public String toString() {

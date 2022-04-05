@@ -16,28 +16,21 @@ import pcto.gruppo4.gestionenc.service.UtentiService;
 @RequestMapping("utenti")
 public class UtentiController {
     @Autowired
-	private ControllerUtility utility;
+    private ControllerUtility utility;
     @Autowired
     private UtentiService utentiService;
 
     @GetMapping("")
     public String getIndex() {
-        return "redirect:/profilo";
-    }
-    
-    @GetMapping("profilo")
-    public String getProfilo(ModelMap model, Authentication authentication) {
-        utility.managePageInfo(model, authentication, "none", "Profilo utente");
-
-        return ControllerUtility.PRO_UTE;
+        return "redirect:/utenti/lista";
     }
 
     @GetMapping("lista")
     public String getLista(ModelMap model, Authentication authentication) {
         Utente utente = utility.managePageInfo(model, authentication, "Utenti", "Lista utenti");
 
-        return utente.getAutorita() == AutoritaUtente.SUPERVISORE ?
-            getListaRepato(model, utente.getReparto()) : getListaAzienda(model);
+        return utente.getAutorita() == AutoritaUtente.SUPERVISORE ? getListaRepato(model, utente.getReparto())
+                : getListaAzienda(model);
     }
 
     private String getListaRepato(ModelMap model, Reparto reparto) {

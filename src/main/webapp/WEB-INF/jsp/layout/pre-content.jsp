@@ -77,7 +77,7 @@
                         <div class="dropdown-menu bg-transparent border-0">
                             <a href="/azioni/listaAssegnate" class="dropdown-item">Visualizza Azioni Assegnate</a>
                             <c:if test="${utente.autorita eq 'SUPERVISORE' or utente.autorita eq 'ADMIN'}">
-                                <a href="/azioni/visualizzaTutte" class="dropdown-item">Visualizza Azioni Reparto</a>
+                                <a href="/azioni/listaReparto" class="dropdown-item">Visualizza Azioni Reparto</a>
                                 <a href="/azioni/assegnaAP" class="dropdown-item">Assegna Azione Preventiva</a>
                             </c:if>
                         </div>
@@ -85,8 +85,8 @@
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Non Conformit&agrave;</a>
                         <div class="dropdown-menu bg-transparent border-0">
-                            <a href="/nonConformita/esegui" class="dropdown-item">Esegui</a>
-                            <a href="/nonConformita/visualizzaSegnalazione" class="dropdown-item">Visualizza</a>
+                            <a href="/nonConformita/segnala" class="dropdown-item">Segnala</a>
+                            <a href="/nonConformita/visualizzaSegnalazione" class="dropdown-item">Segnalazioni Effettuate</a>
                             <c:if test="${utente.autorita eq 'SUPERVISORE' or utente.autorita eq 'ADMIN'}">
                                 <a href="/nonConformita/eseguiSegnalazioneRep" class="dropdown-item">Esegui NC Reparto</a>
                                 <a href="/nonConformita/modificaNonConformita" class="dropdown-item">Modifica</a>
@@ -112,7 +112,7 @@
         <div class="content">
             <!-- Navbar Start -->
             <nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0" aria-label="topNav">
-                <a href="menu" class="navbar-brand d-flex d-lg-none me-4">
+                <a href="/menu" class="navbar-brand d-flex d-lg-none me-4">
                     <h2 class="text-primary mb-0"><em class="fa fa-hashtag"></em></h2>
                 </a>
                 <a href="#" class="sidebar-toggler flex-shrink-0">
@@ -125,7 +125,7 @@
                             <span class="d-none d-lg-inline-flex">${utente.user}</span>
                         </a>
                         <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
-                            <a href="/utenti/profilo" class="dropdown-item">Profilo</a>
+                            <a href="/profilo" class="dropdown-item">Profilo</a>
                             <a href="/logout" class="dropdown-item">Log Out</a>
                         </div>
                     </div>

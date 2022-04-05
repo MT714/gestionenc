@@ -29,7 +29,7 @@ public class Azione implements Serializable {
 	// Fields
 	@Setter(AccessLevel.PRIVATE)
 	@Id
-	@GeneratedValue(strategy = GenerationType.SEQUENCE)
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long codice;
 
 	@Setter(AccessLevel.PRIVATE)
@@ -53,22 +53,6 @@ public class Azione implements Serializable {
 	@Setter(AccessLevel.PRIVATE)
 	@ManyToMany(mappedBy = "azioni")
 	private List<Utente> utenti;
-
-	// Constructors
-	public Azione(NonConformita nc, LocalDate dataInizio, LocalDate dataFine, String descrizione, TipoAzione tipo) {
-		this.nc = nc;
-		this.dataInizio = dataInizio;
-		this.dataFine = dataFine;
-		this.descrizione = descrizione;
-		this.tipo = tipo;
-	}
-
-	public Azione(LocalDate dataInizio, LocalDate dataFine, String descrizione, TipoAzione tipo) {
-		this.dataInizio = dataInizio;
-		this.dataFine = dataFine;
-		this.descrizione = descrizione;
-		this.tipo = tipo;
-	}
 
 	// Methods
 	public boolean isConclusa() {

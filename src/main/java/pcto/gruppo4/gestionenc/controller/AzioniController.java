@@ -8,31 +8,47 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import pcto.gruppo4.gestionenc.model.Azione;
-import pcto.gruppo4.gestionenc.model.NonConformita;
 import pcto.gruppo4.gestionenc.model.Utente;
 import pcto.gruppo4.gestionenc.service.AzioniService;
-import pcto.gruppo4.gestionenc.service.NonConformitaService;
+import pcto.gruppo4.gestionenc.service.UtentiService;
 
 @Controller
 @RequestMapping("azioni")
 public class AzioniController {
 	@Autowired
 	private ControllerUtility utility;
+	@Autowired
+	private UtentiService utentiService;
 
 	private static final String AZIONI = "Azioni";
 
-	// @Autowired
-	// private AzioniService azioniService;
-	// @Autowired
-	// private NonConformitaService nonConformitaService;
+	@Autowired
+	private AzioniService azioniService;
 
 	@GetMapping("")
-	public String getIndex() {
-		return "redirect:/listaAssegnate";
+	public String getIndex(Authentication authentication) {
+		Utente utente = utentiService.findByUser(authentication.getName());
+
+		String redirect = "redirect:/azioni/";
+		switch (utente.getAutorita()) {
+			case UTENTE:
+				redirect += "listaAssegnate";
+				break;
+			case SUPERVISORE:
+				redirect += "listaReparto";
+				break;
+			case ADMIN:
+				redirect += "";
+				break;
+		}
+		return redirect;
 	}
 
 	@GetMapping("listaAssegnate")
@@ -44,8 +60,10 @@ public class AzioniController {
 		List<Azione> concluse = new ArrayList<>();
 
 		for (Azione azione : azioni) {
-			if(azione.isConclusa()) concluse.add(azione);
-			else svolgimento.add(azione);
+			if (azione.isConclusa())
+				concluse.add(azione);
+			else
+				svolgimento.add(azione);
 		}
 
 		model.addAttribute("azioniSvolgimento", svolgimento);
@@ -54,45 +72,99 @@ public class AzioniController {
 		return ControllerUtility.VIS_AC;
 	}
 
-	// @GetMapping("assegnaAP")
-	// public String getAssegnaAP(ModelMap model, Authentication authentication) {
-	// 	utility.managePageInfo(model, authentication, AZIONI, "Assegna azione preventiva");
-	// 	return ControllerUtility.ASS_AP;
+	// @GetMapping("listaReparto")
+	// public String getListaReparto(ModelMap model, Authentication authentication)
+	// {
+	// Utente utente = utility.managePageInfo(model, authentication, AZIONI,
+	// "Visualizza tutte le azioni");
+
+	// List<Azione> azioni = azioniService.findByReparto(utente.getReparto());
+	// List<Azione> svolgimento = new ArrayList<>();
+	// List<Azione> concluse = new ArrayList<>();
+
+	// for (Azione azione : azioni) {
+	// if (azione.isConclusa())
+	// concluse.add(azione);
+	// else
+	// svolgimento.add(azione);
+	// }
+
+	// model.addAttribute("azioniSvolgimento", svolgimento);
+	// model.addAttribute("azioniConcluse", concluse);
+
+	// return ControllerUtility.VIS_AC_REP;
+	// }
+
+	// @GetMapping("info/{codice}")
+	// public String getInfoAzione(ModelMap model, Authentication authentication,
+	// @PathVariable("codice") long codice) {
+	// utility.managePageInfo(model, authentication, AZIONI, "Info azione");
+	// System.out.print(codice);
+	// Azione azione = azioniService.findByCodice(codice);
+	// model.addAttribute("azione", azione);
+	// model.addAttribute("conclusa", azione.isConclusa());
+
+	// return ControllerUtility.VIS_INFO_AZ;
 	// }
 
 	// @GetMapping("assegna")
-	// public String getAssegnaAzioniCorrettive(ModelMap model, Authentication authentication) {
-	// 	utility.managePageInfo(model, authentication, AZIONI, "Assegna azione");
+	// public String getAssegnaAzione(ModelMap model, Authentication authentication,
+	// @RequestParam long codice) {
+	// utility.managePageInfo(model, authentication, AZIONI, "Assegna azione");
 
-	// 	List<NonConformita> nc = nonConformitaService.findAll();
-	// 	model.addAttribute("nc", nc);
+	// model.addAttribute("codice", codice);
 
-	// 	return ControllerUtility.ASS_AC;
+	// return ControllerUtility.ASS_AC;
 	// }
 
-	// @GetMapping("modifica")
-	// public String getModificaAzioniCorrettive(ModelMap model, Authentication authentication) {
-	// 	utility.managePageInfo(model, authentication, AZIONI, "Modifica azione");
-	// 	return ControllerUtility.MOD_AC;
+	// @PostMapping("info")
+	// public String postInfoAzione(ModelMap model, Authentication authentication,
+	// @RequestParam long codice,
+	// @RequestParam String user) {
+	// utility.managePageInfo(model, authentication, AZIONI, "Info azione");
+
+	// Azione azione = azioniService.findByCodice(codice);
+	// Utente utente = utentiService.findByUser(user);
+	// if (utente != null)
+	// azione.getUtenti().add(utente);
+
+	// model.addAttribute("azione", azione);
+	// model.addAttribute("conclusa", azione.isConclusa());
+
+	// return ControllerUtility.VIS_INFO_AZ;
 	// }
 
-	// @GetMapping("visualizzaTutte")
-	// public String getVisualizzaAzioniCorrettive(ModelMap model, Authentication authentication) {
-	// 	utility.managePageInfo(model, authentication, AZIONI, "Visualizza tutte le azioni");
+	// @GetMapping("modifica/{codice}")
+	// public String getModifica(ModelMap model, @PathVariable long codice) {
+	// model.addAttribute("azione", azioniService.findByCodice(codice));
 
-	// 	//List<Azione> azioni = azioniService.findAll();
-	// 	//model.addAttribute("azioni", azioni);
-
-	// 	return ControllerUtility.VIS_AC_REP;
+	// return "redirect:/listaReparto";
 	// }
 
-	// @PostMapping("visualizzaTutte")
-	// public String postVisualizzaAzioni(ModelMap model, Authentication authentication) {
-	// 	utility.managePageInfo(model, authentication, AZIONI, "Visualizza tutte le azioni");
+	// @PostMapping("modifica")
+	// public String postModifica(@ModelAttribute("azione") Azione azione) {
+	// if (azione.getCodice() == 0)
+	// azioniService.saveAzione(azione);
+	// else
+	// azioniService.updateAzione(azione);
 
-	// 	//
-
-	// 	return ControllerUtility.VIS_AC_REP;
+	// return "redirect:/listaReparto";
 	// }
 
+	// @GetMapping("assegnaAP")
+	// public String getAssegnaAP(ModelMap model, Authentication authentication) {
+	// utility.managePageInfo(model, authentication, AZIONI, "Assegna azione
+	// preventiva");
+
+	// return ControllerUtility.ASS_AP;
+	// }
+
+	// @PostMapping("assegnaAP")
+	// public String getAssegnaAP(@ModelAttribute("azione") Azione azione,
+	// @RequestParam String user) {
+	// azione = azioniService.saveAzione(azione);
+	// azione.getUtenti().add(utentiService.findByUser(user));
+
+	// return "redirect:/listaReparto";
+	// }
 }
