@@ -1,8 +1,5 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
     <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-
-        <jsp:include page="../layout/pre-title.jsp;" />
-        <title>Visualizza Utenti</title>
         <jsp:include page="../layout/pre-content.jsp;" />
 
         <!-- Table Start -->

@@ -28,11 +28,7 @@
                         </div>
                     </div>
                 </div>
-<<<<<<< HEAD
                 <a href="/nonConformita/segnala" class="col-sm-6 col-xl-3">
-=======
-                <a href="../nonConformita/eseguiSegnalazione" class="col-sm-6 col-xl-3">
->>>>>>> 1dc5cdd89b852787a2cfb1ca1af3e20310622e20
                     <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                         <div class="ms-3">
                             <div class="mb-2">Nuova</div>

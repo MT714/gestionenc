@@ -30,7 +30,6 @@ public class AzioniService {
         return azioni;
     }
 
-<<<<<<< HEAD
     public List<Azione> findByReparto(Reparto reparto) {
         List<Azione> a = new ArrayList<>();
         List<Utente> utenti = reparto.getUtenti();
@@ -57,26 +56,5 @@ public class AzioniService {
             az.setRisultato(a.getRisultato());
         }
     }
-=======
-    public List<Azione> findAzioniByReparto(Reparto reparto) {
-        var utentiRep = reparto.getUtenti();
-        List<Azione> azioni = new ArrayList<>();
-        for (Utente ute : utentiRep)
-            azioni.addAll(ute.getAzioni());
-
-        return azioni;
-    }
-
-    public Azione findAzioniByID(long codice) {
-
-        var azioneID = azioniRepo.getById(codice);
-
-        return azioneID;
-    }
-
-    // public void saveAzione(Azione a) {
-    // azioniRepo.save(a);
-    // }
->>>>>>> 1dc5cdd89b852787a2cfb1ca1af3e20310622e20
 
 }

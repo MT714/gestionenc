@@ -7,10 +7,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
-<<<<<<< HEAD
 import org.springframework.web.bind.annotation.ModelAttribute;
-=======
->>>>>>> 1dc5cdd89b852787a2cfb1ca1af3e20310622e20
+
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -31,7 +29,6 @@ public class NonConformitaController {
 	private UtentiService utentiService;
 
 	private static final String NON_CONFORMITA = "NonConformita";
-<<<<<<< HEAD
 
 	@GetMapping("")
 	public String getIndex(Authentication authentication) {
@@ -101,60 +98,5 @@ public class NonConformitaController {
 
 	// return ControllerUtility.ESE_NC_REP;
 	// }
-=======
 
-	@GetMapping("eseguiSegnalazione")
-	public String getSegnalazione(ModelMap model, Authentication authentication) {
-		utility.managePageInfo(model, authentication, NON_CONFORMITA);
-
-		// if (result.hasErrors())
-		// return ControllerUtility.ERROR;
-		// model.addAttribute("codice", nc.getCodice());
-		// model.addAttribute("descrizione", nc.getDescrizione());
-		// model.addAttribute("stato", nc.getStato());
-		// model.addAttribute("dataSegnalazione", nc.getDataSegnalazione());
-		// model.addAttribute("dataFineAnalisi", nc.getDataFineAnalisi());
-		// model.addAttribute("costoRilevato", nc.getCostoRilevato());
-		// model.addAttribute("lotto", nc.getLotto());
-		// model.addAttribute("utente", nc.getUtente());
-		// model.addAttribute("reparto", nc.getReparto());
-		// model.addAttribute("azioniCorrettive", nc.getAzioniCorrettive());
-
-		return ControllerUtility.ESE_NC;
-	}
-
-	@GetMapping("visualizzaSegnalazioni")
-	public String getVisualizzaSegnalazione(ModelMap model, Authentication authentication) {
-		Utente ute = utility.managePageInfo(model, authentication, NON_CONFORMITA);
-
-		List<NonConformita> nc = ute.getSegnalazioni();
-		model.addAttribute("nc", nc);
-
-		return ControllerUtility.VIS_NC;
-	}
-
-	@GetMapping("visualizzaNCRep")
-	public String getVisualizzaSegnalazioni(ModelMap model, Authentication authentication) {
-
-		Utente sup = utility.managePageInfo(model, authentication, NON_CONFORMITA);
-
-		List<NonConformita> nc = ncService.findByReparto(sup.getReparto());
-		model.addAttribute("nc", nc);
-		return ControllerUtility.VIS_NC_REP;
-	}
-
-	@GetMapping("eseguiSegnalazioneRep")
-	public String getSegnalazioneRep(ModelMap model, Authentication authentication) {
-		utility.managePageInfo(model, authentication, NON_CONFORMITA);
-
-		return ControllerUtility.ESE_NC_REP;
-	}
-
-	@GetMapping("modifica")
-	public String getModificaNonConformita(ModelMap model, Authentication authentication) {
-		utility.managePageInfo(model, authentication, NON_CONFORMITA);
-
-		return ControllerUtility.MOD_NC;
-	}
->>>>>>> 1dc5cdd89b852787a2cfb1ca1af3e20310622e20
 }

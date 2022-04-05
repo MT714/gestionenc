@@ -1,12 +1,6 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
     <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
         <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<<<<<<< HEAD
-
-=======
-            <jsp:include page="../layout/pre-title.jsp;" />
-            <title>Visualliza Info</title>
->>>>>>> 1dc5cdd89b852787a2cfb1ca1af3e20310622e20
             <jsp:include page="../layout/pre-content.jsp;" />
 
             <div class="container-fluid pt-4 px-4">
@@ -118,7 +112,6 @@
                         </div>
                     </div>
                     <div class="col-sm-6 col-xl-3">
-<<<<<<< HEAD
                         <div>
                             <div>
                             </div>
@@ -195,43 +188,6 @@
                             </div>
                         </div>
                     </div>
-=======
-                        <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
-                            <div class="ms-3">
-                                <p class="mb-2">Utente</p>
-                                <h6 class="mb-0"></h6>
-                            </div>
-                        </div>
-                    </div>
-                    <!--DIV VUOTI PER LA GRAFICA-->
-                    <div class="col-sm-6 col-xl-3">
-                        <div>
-                            <div>
-                            </div>
-                        </div>
-                    </div>
-                    <!--DIV VUOTI PER LA GRAFICA-->
-                    <div class="col-sm-6 col-xl-3">
-                        <div>
-                            <div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6 col-xl-3">
-                        <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
-                            <form method="GET" action="assegna">
-                                <button name="codice" id="codice" value=${azione.codice} class="btn btn-info m-2">Assegna</button>
-                            </form>
-                        </div>
-                    </div>
-                    <div class="col-sm-6 col-xl-3">
-                        <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
-                            <form method="GET" action="modifica">
-                                <button name="codice" id="codice" value=${azione.codice} class="btn btn-info m-2">Modifica</button>
-                            </form>
-                        </div>
-                    </div>
->>>>>>> 1dc5cdd89b852787a2cfb1ca1af3e20310622e20
                 </div>
             </div>
             <!-- Form End -->
