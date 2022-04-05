@@ -21,6 +21,23 @@
                         </div>
                     </div>
                 </div>
+
+                <!--dropdown list-->
+                <form action="salvaNC" method="post">
+                    Seleziona blabla:&nbsp;
+                    <select name="Codice Lotto">
+                                <c:forEach items="${listCategory}" var="codice lotto>
+                                    <option value="${category.id}"></c:forEach>
+                                        <c:if test="${category.id eq selectedCatId}">selected="selected"</c:if>
+                                        >
+                                        ${category.name}
+                                    </option>
+                                </c:forEach>
+                            </select>
+                    <br/><br/>
+                    <input type="submit" value="Submit" />
+                </form>
+
             </form:form>
             <!-- Form End -->
             <jsp:include page="../layout/post-content.jsp; " />

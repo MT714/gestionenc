@@ -18,29 +18,49 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Getter @Setter
+@Getter
+@Setter
 @NoArgsConstructor(access = AccessLevel.PACKAGE)
-@Entity @Table(name = "Lotti")
+@Entity
+@Table(name = "Lotti")
 public class Lotto implements Serializable {
 	// Fields
 	@Setter(AccessLevel.PRIVATE)
+<<<<<<< HEAD
 	@Id @GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long codice;
 
 	
 	@ManyToOne @JoinColumn(name = "prodotto")
+=======
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private long codice;
+
+	@NotNull
+	@ManyToOne
+	@JoinColumn(name = "prodotto")
+>>>>>>> 1dc5cdd89b852787a2cfb1ca1af3e20310622e20
 	private Prodotto prodotto;
 
 	private int quantita = 1;
 
+<<<<<<< HEAD
+=======
+	@NotNull
+	@DecimalMin("0")
+	@Digits(integer = 18, fraction = 2)
+>>>>>>> 1dc5cdd89b852787a2cfb1ca1af3e20310622e20
 	private BigDecimal prezzo;
 
 	@Setter(AccessLevel.PRIVATE)
-	@ManyToOne @JoinColumn(name = "produttore")
+	@ManyToOne
+	@JoinColumn(name = "produttore")
 	private Reparto produttore;
 
 	@Setter(AccessLevel.PRIVATE)
-	@ManyToOne @JoinColumn(name = "fornitore")
+	@ManyToOne
+	@JoinColumn(name = "fornitore")
 	private Esterno fornitore;
 
 	// Children

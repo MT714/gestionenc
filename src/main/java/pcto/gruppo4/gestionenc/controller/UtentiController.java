@@ -20,6 +20,9 @@ public class UtentiController {
     @Autowired
     private UtentiService utentiService;
 
+
+    private static final String UTENTI = "utente";
+
     @GetMapping("")
     public String getIndex() {
         return "redirect:/utenti/lista";

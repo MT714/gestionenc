@@ -1,41 +1,46 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-    <jsp:include page="../layout/pre-content.jsp;" />
+    <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
-    <!-- Table Start -->
-    <div class="container-fluid pt-4 px-4">
-        <div class="row g-4">
-            <div class="col-12">
-                <div class="bg-light rounded h-100 p-4">
-                    <h6 class="mb-4">Tabella Azioni Correttive</h6>
-                    <div>
-                        <table class="table table-responsive">
-                            <thead>
-                                <tr>
-                                    <th>NC</th>
-                                    <th>Descrizione</th>
-                                    <th>Stato</th>
-                                    <th>Data Segnalazione</th>
-                                    <th>Data Fine Analisi</th>
-                                    <th>risultato Analisi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <c:forEach items="${nc}" var="a">
+        <jsp:include page="../layout/pre-title.jsp;" />
+        <title>Visualizza Utenti</title>
+        <jsp:include page="../layout/pre-content.jsp;" />
+
+        <!-- Table Start -->
+        <div class="container-fluid pt-4 px-4">
+            <div class="row g-4 justify-content-center">
+                <div class="col-12">
+                    <div class="bg-light rounded h-100 p-4">
+                        <h6 class="mb-4">Tabella Utenti</h6>
+                        <div>
+                            <table class="table table-responsive">
+                                <thead>
                                     <tr>
-                                        <td>${a.codice}</td>
-                                        <td>${a.descrizione}</td>
-                                        <td>${a.stato}</td>
-                                        <td style="min-width:100px;">${a.dataSegnalazione}</td>
-                                        <td style="min-width:100px;">${a.dataFineAnalisi}</td>
-                                        <td>${a.risultatoAnalisi}</td>
+                                        <th>User</th>
+                                        <th>Email</th>
+                                        <th>Nome</th>
+                                        <th>Cognome</th>
+                                        <th>Codice Fiscale</th>
+                                        <th>Data Nascita</th>
+                                        <c:forEach items="${utenti}" var="a">
                                     </tr>
-                                </c:forEach>
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>${a.user}</td>
+                                        <td>${a.email}</td>
+                                        <td>${a.nome}</td>
+                                        <td>${a.cognome}</td>
+                                        <td>${a.cf}</td>
+                                        <td style="min-width:100px;">${a.dataNascita}</td>
+                                    </tr>
+                                    </c:forEach>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    <!-- Table End -->
-    <jsp:include page="../layout/post-content.jsp;" />
+        <!-- Table End -->
+
+        <jsp:include page="../layout/post-content.jsp;" />

@@ -56,6 +56,7 @@
         <!-- Sidebar Start -->
         <div class="sidebar pe-4 pb-3">
 
+<<<<<<< HEAD
             <nav class="navbar bg-light navbar-light" aria-label="sidebar">
                 <a href="/menu" class="navbar-brand mx-4 mb-3">
                     <h3 class="text-primary">Gestione <br/>Non Conformit&agrave;</h3>
@@ -80,6 +81,23 @@
                                 <a href="/azioni/listaReparto" class="dropdown-item">Visualizza Azioni Reparto</a>
                                 <a href="/azioni/assegnaAP" class="dropdown-item">Assegna Azione Preventiva</a>
                             </c:if>
+=======
+
+            <div class="sidebar pe-4 pb-3">
+
+                <nav class="navbar bg-light navbar-light" aria-label="sidebar">
+                    <a href="../menu" class="navbar-brand mx-4 mb-3">
+                        <h3 class="text-primary">Gestione <br/>Non Conformit&agrave;</h3>
+                    </a>
+                    <div class="d-flex align-items-center ms-4 mb-4">
+                        <div class="position-relative">
+                            <img class="rounded-circle" src="/img/undraw_profile.svg" alt="" style="width: 40px; height: 40px;">
+                            <div class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"></div>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="mb-0">${utente.user}</h6>
+                            <span>${utente.autorita}</span>
+>>>>>>> 1dc5cdd89b852787a2cfb1ca1af3e20310622e20
                         </div>
                     </div>
                     <div class="nav-item dropdown">
@@ -98,6 +116,7 @@
                         <div class="nav-item dropdown">
                             <a href="#" class="nav-link dropdown-toggle ${selezionato eq 'Utenti' ? 'active' : ''}" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Utenti</a>
                             <div class="dropdown-menu bg-transparent border-0">
+<<<<<<< HEAD
                                 <a href="/utenti/lista" class="dropdown-item">Visualizza</a>
                             </div>
                         </div>
@@ -106,6 +125,37 @@
             </nav>
         </div>
         <!-- Sidebar End -->
+=======
+                                <a href="../azioni/visualizzaAssegnate" class="dropdown-item">Visualizza Azioni Assegnate</a>
+                                <c:if test="${utente.autorita eq 'SUPERVISORE' or utente.autorita eq 'ADMIN'}">
+                                    <a href="../azioni/visualizzaReparto" class="dropdown-item">Visualizza Azioni Reparto</a>
+                                </c:if>
+                            </div>
+                        </div>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle ${selezionato eq 'NonConformita' ? 'active' : ''}" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Non Conformit&agrave;</a>
+                            <div class="dropdown-menu bg-transparent border-0">
+                                <a href="../nonConformita/eseguiSegnalazione" class="dropdown-item">Esegui Segnalazione</a>
+                                <a href="../nonConformita/visualizzaSegnalazioni" class="dropdown-item">Visualizza Segnalazione</a>
+                                <c:if test="${utente.autorita eq 'SUPERVISORE' or utente.autorita eq 'ADMIN'}">
+                                    <a href="../nonConformita/eseguiSegnalazioneRep" class="dropdown-item">Esegui NC Reparto</a>
+                                    <a href="../nonConformita/visualizzaNCRep" class="dropdown-item">Visualizza NC Reparto</a>
+                                </c:if>
+                            </div>
+                        </div>
+                        <c:if test="${utente.autorita eq 'SUPERVISORE' or utente.autorita eq 'ADMIN'}">
+                            <div class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle ${selezionato eq 'utente' ? 'active' : ''}" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Utenti</a>
+                                <div class="dropdown-menu bg-transparent border-0">
+                                    <a href="../utenti/visualizza" class="dropdown-item">Visualizza</a>
+                                </div>
+                            </div>
+                        </c:if>
+                    </div>
+                </nav>
+            </div>
+            <!-- Sidebar End -->
+>>>>>>> 1dc5cdd89b852787a2cfb1ca1af3e20310622e20
 
 
         <!-- Content Start -->
