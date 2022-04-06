@@ -6,7 +6,7 @@
             <form:form method="POST" modelAttribute="nc" action="salvaNC">
 
                 <form:input type="hidden" value="0" path="codice" id="codice" />
-                <form:input type="hidden" value="${nc.utente}" path="utente" id="utente" />
+                <form:input type="hidden" value="${nc.reparto}" path="reparto" id="reparto" />
                 <br/>
 
                 <div class="col-sm-12 col-xl-6">
@@ -14,7 +14,7 @@
                         <div class="form-floating mb-3">
 
                             <h3>Descrizione</h3>
-                            <form:input path="descrizione" id="descrizione" placeholder="descrizione" width="48" height="48" />
+                            <form:textArea path="descrizione" id="descrizione" placeholder="descrizione" width="48" height="48" />
                             <br/>
 
                             <select name="lotto" id="lotto">

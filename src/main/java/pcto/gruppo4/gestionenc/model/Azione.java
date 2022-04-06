@@ -54,7 +54,20 @@ public class Azione implements Serializable {
 	@ManyToMany(mappedBy = "azioni")
 	private List<Utente> utenti;
 
+	// Constructors
+	public Azione(TipoAzione tipo) {
+		this.tipo = tipo;
+	}
+
+	public Azione(NonConformita nc) {
+		this.nc = nc;
+	}
+
 	// Methods
+	public boolean isValid() {
+		return descrizione != null && tipo != null;
+	}
+
 	public boolean isConclusa() {
 		return dataFine.isBefore(LocalDate.now());
 	}

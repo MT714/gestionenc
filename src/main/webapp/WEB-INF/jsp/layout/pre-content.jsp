@@ -78,7 +78,7 @@
                             <a href="/azioni/listaAssegnate" class="dropdown-item">Visualizza Azioni Assegnate</a>
                             <c:if test="${utente.autorita eq 'SUPERVISORE' or utente.autorita eq 'ADMIN'}">
                                 <a href="/azioni/listaReparto" class="dropdown-item">Visualizza Azioni Reparto</a>
-                                <a href="/azioni/assegnaAP" class="dropdown-item">Assegna Azione Preventiva</a>
+                                <a href="/azioni/nuovaAP" class="dropdown-item">Nuova Azione Preventiva</a>
                             </c:if>
                         </div>
                     </div>

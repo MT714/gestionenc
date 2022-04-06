@@ -133,16 +133,12 @@
                     </div>
                     <div class="col-sm-6 col-xl-3">
                         <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
-                            <form method="GET" action="assegna">
-                                <button name="codice" id="codice" value=${azione.codice} class="btn btn-info m-2">Assegna</button>
-                            </form>
+                            <a href="assegna" class="btn btn-info m-2">Assegna</a>
                         </div>
                     </div>
                     <div class="col-sm-6 col-xl-3">
                         <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
-                            <form method="GET" action="modifica">
-                                <button name="codice" id="codice" value=${azione.codice} class="btn btn-info m-2">Modifica</button>
-                            </form>
+                            <a href="modifica" class="btn btn-info m-2">Modifica</a>
                         </div>
                     </div>
                 </c:if>

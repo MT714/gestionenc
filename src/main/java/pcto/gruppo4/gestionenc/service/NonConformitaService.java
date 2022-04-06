@@ -29,8 +29,8 @@ public class NonConformitaService {
 		return nonConf;
 	}
 
-	public void save(NonConformita nc) {
-		ncRepo.save(nc);
+	public NonConformita save(NonConformita nc) {
+		return ncRepo.save(nc);
 	}
 
 	public void update(NonConformita nc) {

@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import pcto.gruppo4.gestionenc.model.Azione;
+import pcto.gruppo4.gestionenc.model.Lotto;
 import pcto.gruppo4.gestionenc.model.Reparto;
 import pcto.gruppo4.gestionenc.model.Utente;
 import pcto.gruppo4.gestionenc.repository.AzioniRepository;
@@ -32,9 +33,10 @@ public class AzioniService {
 
     public List<Azione> findByReparto(Reparto reparto) {
         List<Azione> a = new ArrayList<>();
-        List<Utente> utenti = reparto.getUtenti();
-        for (Utente ute : utenti)
-            a.addAll(ute.getAzioni());
+        List<Lotto> lotti = reparto.getLottiProdotti();
+        for (Lotto lotto : lotti)
+            for (var nc : lotto.getNonConformita())
+                a.addAll(nc.getAzioni());
         return a;
     }
 
@@ -42,11 +44,11 @@ public class AzioniService {
         return azioniRepo.getById(codice);
     }
 
-    public Azione saveAzione(Azione a) {
+    public Azione save(Azione a) {
         return azioniRepo.save(a);
     }
 
-    public void updateAzione(Azione a) {
+    public void update(Azione a) {
         var azione = azioniRepo.findById(a.getCodice());
         if (azione.isPresent()) {
             Azione az = azione.get();
@@ -54,7 +56,11 @@ public class AzioniService {
             az.setDataFine(a.getDataFine());
             az.setDescrizione(a.getDescrizione());
             az.setRisultato(a.getRisultato());
+            azioniRepo.save(az);
         }
     }
 
+    public List<Azione> findAllPreventive() {
+        return azioniRepo.findByTipo(Azione.TipoAzione.PREVENTIVA);
+    }
 }

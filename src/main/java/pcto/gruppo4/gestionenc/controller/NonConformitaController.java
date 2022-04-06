@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import pcto.gruppo4.gestionenc.model.Azione;
 import pcto.gruppo4.gestionenc.model.NonConformita;
 import pcto.gruppo4.gestionenc.model.Reparto;
 import pcto.gruppo4.gestionenc.model.Utente;
@@ -65,15 +66,17 @@ public class NonConformitaController {
 		return ControllerUtility.ESE_SEG;
 	}
 
-//	DA CONTROLLARE PERCHE' NON VISUALLIZZA NELLA TABELLA E SUL DATABASE NON AGGIUNGE IL REPARTO
 	@GetMapping("reclama")
 	public String getReclamo(ModelMap model, Authentication authentication) {
 		Utente utente = utility.managePageInfo(model, authentication, NON_CONFORMITA, "Reclama");
 
 		Reparto reparto = utente.getReparto();
+		var allLotti = lottiService.findAll();
+		for (var lotto : reparto.getLottiProdotti())
+			allLotti.remove(lotto);
 
 		model.addAttribute("nc", new NonConformita(reparto));
-		model.addAttribute("lotti", lottiService.findAll());
+		model.addAttribute("lotti", allLotti);
 
 		return ControllerUtility.ESE_SEG_REP;
 	}
@@ -163,5 +166,21 @@ public class NonConformitaController {
 		utility.managePageInfo(model, authentication, NON_CONFORMITA, "Errore");
 
 		return ControllerUtility.ERR_NC;
+	}
+
+	@GetMapping("{codice}/nuovaAC")
+	public String getNuovaAC(ModelMap model, Authentication authentication, @PathVariable long codice) {
+		utility.managePageInfo(model, authentication, NON_CONFORMITA, "Nuova Azione Correttiva");
+
+		var tipoValues = Azione.TipoAzione.values();
+		var valuesList = new ArrayList<>();
+		for (var value : tipoValues)
+			if (value != Azione.TipoAzione.PREVENTIVA)
+				valuesList.add(value);
+
+		model.addAttribute("azione", new Azione(ncService.findByCodice(codice)));
+		model.addAttribute("tipo", valuesList);
+
+		return ControllerUtility.NUO_AC;
 	}
 }

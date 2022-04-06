@@ -3,7 +3,7 @@
 
     <!-- Table Start -->
     <div class="container-fluid pt-4 px-4">
-        <h2>Tabella Azioni Assegnate</h2>
+        <h2>Tabella Azioni</h2>
         <div class="row g-4">
             <div class="col-12">
                 <div class="bg-light rounded h-100 p-4">
@@ -32,11 +32,7 @@
                                             <td style="min-width:100px;">${a.dataFine}</td>
                                             <td>${a.descrizione}</td>
                                             <td>${a.tipo}</td>
-                                            <form method="GET" action="info">
-                                                <td>
-                                                    <a href="${a.codice}/info" class="btn btn-info m-2">INFO</a>
-                                                </td>
-                                            </form>
+                                            <td><a href="${a.codice}/info" class="btn btn-info m-2">INFO</a></td>
                                         </tr>
                                 </c:forEach>
                                 </tbody>
