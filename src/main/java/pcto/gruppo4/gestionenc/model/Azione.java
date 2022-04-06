@@ -15,6 +15,8 @@ import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -27,30 +29,28 @@ import lombok.Setter;
 @Table(name = "Azioni")
 public class Azione implements Serializable {
 	// Fields
-	@Setter(AccessLevel.PRIVATE)
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long codice;
 
-	@Setter(AccessLevel.PRIVATE)
 	@ManyToOne
 	@JoinColumn(name = "nc")
 	private NonConformita nc;
 
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private LocalDate dataInizio;
 
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private LocalDate dataFine;
 
 	private String descrizione;
 
 	private String risultato;
 
-	@Setter(AccessLevel.PRIVATE)
 	@Enumerated(EnumType.STRING)
 	private TipoAzione tipo = TipoAzione.CORRETTIVA;
 
 	// Children
-	@Setter(AccessLevel.PRIVATE)
 	@ManyToMany(mappedBy = "azioni")
 	private List<Utente> utenti;
 

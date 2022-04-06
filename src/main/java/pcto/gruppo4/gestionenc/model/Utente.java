@@ -22,9 +22,11 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Getter @Setter
+@Getter
+@Setter
 @NoArgsConstructor(access = AccessLevel.PACKAGE)
-@Entity @Table(name = "Utenti")
+@Entity
+@Table(name = "Utenti")
 public class Utente implements Serializable {
 	// Fields
 	@Id
@@ -43,32 +45,26 @@ public class Utente implements Serializable {
 
 	private String cognome;
 
-	@Setter(AccessLevel.PRIVATE)
 	@Column(unique = true)
 	private String cf;
 
-	@Setter(AccessLevel.PRIVATE)
-	
 	private LocalDate dataNascita;
 
-	@ManyToOne @JoinColumn(name = "reparto")
+	@ManyToOne
+	@JoinColumn(name = "reparto")
 	private Reparto reparto;
 
 	// Children
-	@Setter(AccessLevel.PRIVATE)
+
 	@OneToMany(mappedBy = "utente", cascade = CascadeType.ALL)
 	private List<NonConformita> segnalazioni;
 
-	@Setter(AccessLevel.PRIVATE)
-	@ManyToMany(cascade = CascadeType.ALL) @JoinTable(
-		name = "UtenteAzione",
-		joinColumns = 
-			{@JoinColumn(name = "utente")},
-		inverseJoinColumns = {@JoinColumn(name = "azione")}
-		
+	@ManyToMany(cascade = CascadeType.ALL)
+	@JoinTable(name = "UtenteAzione", joinColumns = { @JoinColumn(name = "utente") }, inverseJoinColumns = {
+			@JoinColumn(name = "azione") }
+
 	)
 	private List<Azione> azioni;
-
 
 	// Methods
 	@Override

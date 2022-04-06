@@ -470,7 +470,7 @@ VALUES (
 		'2020-09-12',
 		'2020-09-12',
 		'Costo rilevato: 90',
-		16,
+		20,
 		7
 	),
 	(
@@ -479,7 +479,7 @@ VALUES (
 		'2021-01-15',
 		'2021-01-16',
 		'Costo per il ricambio: 365',
-		3,
+		24,
 		2
 	),
 	(
@@ -488,7 +488,7 @@ VALUES (
 		'2021-03-30',
 		'2021-03-30',
 		'Costo rilevato: 40',
-		9,
+		19,
 		4
 	),
 	(
@@ -497,7 +497,7 @@ VALUES (
 		'2021-05-21',
 		'2021-05-21',
 		'Necessità di cambiare locazione deposito tubi di ferro, costo rilevato: 250',
-		3,
+		30,
 		3
 	),
 	(
@@ -506,7 +506,7 @@ VALUES (
 		'2021-08-07',
 		'2021-09-16',
 		'Costo per il ricambio: 95',
-		4,
+		29,
 		3
 	),
 	(
@@ -515,7 +515,7 @@ VALUES (
 		'2021-01-12',
 		'2021-02-19',
 		'Costo rilevato: 125',
-		5,
+		23,
 		3
 	),
 	(
@@ -523,7 +523,7 @@ VALUES (
 		'CHIUSA','2021-09-09',
 		'2021-10-23',
 		'Costo rilevato: 75',
-		6,
+		22,
 		3
 	),
 	(
@@ -532,7 +532,7 @@ VALUES (
 		'2021-09-03',
 		'2021-10-28',
 		'Costo per il ricambio: 130',
-		8,
+		28,
 		3
 	),
 	(
@@ -541,7 +541,7 @@ VALUES (
 		'2021-07-01',
 		'2021-08-11',
 		'Costo rilevato: 220',
-		1,
+		31,
 		3
 	),
 	(
@@ -550,7 +550,7 @@ VALUES (
 		'2021-04-05',
 		'2021-05-28',
 		'Costo per il ricambio: 170',
-		2,
+		32,
 		3
 	),
 	(
@@ -604,7 +604,7 @@ VALUES (
 		'2021-02-19',
 		'2021-03-06',
 		'Problema col la superficie del piano, costo: 80',
-		21,
+		24,
 		'mattia1018'
 	),
 	(
@@ -622,7 +622,7 @@ VALUES (
 		'2021-09-14',
 		'2021-10-03',
 		'Costo rilevato: 85',
-		19,
+		23,
 		'massimo1013'
 	),
 	(
@@ -711,7 +711,7 @@ VALUES (
 		'nc16',
 		'APERTA',
 		'2022-05-14',
-		14,
+		26,
 		'16425570438'
 	);
 
@@ -727,28 +727,28 @@ VALUES (
 		'nc17',
 		'APERTA',
 		'2021-03-07',
-		18,
+		25,
 		'silvia1008'
 	),
 	(
 		'nc18',
 		'APERTA',
 		'2022-01-17',
-		6,
+		27,
 		'davide1002'
 	),
 	(
 		'nc19',
 		'APERTA',
 		'2021-10-10',
-		3,
+		28,
 		'francesco1014'
 	);
 
 
 
 
--- Azioni
+-- AzioniCorrettive
 INSERT INTO Azioni(nc,dataInizio,dataFine,descrizione,risultato,tipo)VALUES
 	(1,'2020-09-19','2020-09-27','aggiunto diluente per rendere meno densa la vernice01','vernice01 più liquida','CORRETTIVA'),
 	(3,'2021-01-17','2021-01-20','fatto reclamo a PIVA:19980470438','reso e cambio della merce','CORRETTIVA'),
@@ -798,31 +798,41 @@ INSERT INTO Azioni(dataInizio, dataFine, descrizione, tipo)VALUES
 -- UtenteAzione
 INSERT INTO UtenteAzione
 VALUES 
-	('alessandro1000', 1),
-    ('marco1001', 2),
-    ('marco1001', 3),
-    ('mattia1018', 4),
-    ('giovanni1016', 5),
-    ('marco1001', 6),
-    ('alessandro1000', 7),
+	('marco1001', 1),
+    ('user', 2),
+    ('andrea1004', 3),
+    ('anna1003', 4),
+    ('riccardo1017', 5),
+    ('mattia1018', 6),
+    ('davide1002', 7),
     ('marco1001', 8),
-	('massimo1013', 9),
-    ('mattia1018', 10),
-    ('massimo1013', 11),
-    ('mattia1018', 12),
-    ('anna1003', 13),
-    ('davide1002', 14),
-    ('alessandro1000', 15),
-    ('silvia1008', 16),
-	('davide1002', 17),
-    ('mattia1018', 18),
-    ('giovanni1016', 19),
-    ('mattia1018', 20),
-    ('anna1003', 21),
-    ('silvia1008', 22),
-    ('giovanni1016', 23),
-    ('silvia1008', 24),	
-	('alessandro1000', 25),
-    ('davide1002', 26),
-    ('massimo1013', 27),
-    ('anna1003', 28);
+	('riccardo1017', 9),
+	('user', 10),
+    ('mattia1018', 11),
+	('federico1007', 12),
+	('riccardo1017', 13),
+	('anna1003', 14),
+	('davide1002', 15),
+	('marco1001', 16),
+	('riccardo1017', 17),
+	('anna1003', 18),
+	('federico1007', 19),
+	('marco1001', 20),
+	('anna1003', 21),
+	('federico1007', 22),
+	('riccardo1017', 23),
+	('riccardo1017', 24),	
+	('marco1001', 25),
+	('user', 26),
+	('anna1003', 27),
+	('davide1002', 28),
+	('riccardo1017',29),
+	('federico1007',30);
+
+
+
+
+	
+    
+    
+   

@@ -15,21 +15,24 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Getter @Setter
+@Getter
+@Setter
 @NoArgsConstructor(access = AccessLevel.PACKAGE)
-@Entity @Table(name = "Prodotti")
+@Entity
+@Table(name = "Prodotti")
 public class Prodotto implements Serializable {
 	// Fields
-	@Setter(AccessLevel.PRIVATE)
-	@Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long codice;
 
 	private String nome;
-	
+
 	private String descrizione;
 
 	// Children
-	@Setter(AccessLevel.PRIVATE)
+
 	@OneToMany(mappedBy = "prodotto")
 	private List<Lotto> lotti;
 

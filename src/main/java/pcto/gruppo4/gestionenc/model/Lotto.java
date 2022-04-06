@@ -25,8 +25,6 @@ import lombok.Setter;
 @Table(name = "Lotti")
 public class Lotto implements Serializable {
 	// Fields
-	@Setter(AccessLevel.PRIVATE)
-
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long codice;
@@ -39,18 +37,16 @@ public class Lotto implements Serializable {
 
 	private BigDecimal prezzo;
 
-	@Setter(AccessLevel.PRIVATE)
 	@ManyToOne
 	@JoinColumn(name = "produttore")
 	private Reparto produttore;
 
-	@Setter(AccessLevel.PRIVATE)
 	@ManyToOne
 	@JoinColumn(name = "fornitore")
 	private Esterno fornitore;
 
 	// Children
-	@Setter(AccessLevel.PRIVATE)
+
 	@OneToMany(mappedBy = "lotto")
 	private List<NonConformita> nonConformita;
 

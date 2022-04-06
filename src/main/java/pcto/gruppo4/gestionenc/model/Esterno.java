@@ -18,7 +18,6 @@ import lombok.Setter;
 @Entity @Table(name = "Esterni")
 public class Esterno implements Serializable {
 	// Fields
-	@Setter(AccessLevel.PRIVATE)
 	@Id
 	private String piva;
 
@@ -27,11 +26,9 @@ public class Esterno implements Serializable {
 	private String telefono;
 
 	// Children
-	@Setter(AccessLevel.PRIVATE)
 	@OneToMany(mappedBy = "fornitore")
 	private List<Lotto> lottiForniti;
 
-	@Setter(AccessLevel.PRIVATE)
 	@OneToMany(mappedBy = "cliente")
 	private List<NonConformita> reclami;
 

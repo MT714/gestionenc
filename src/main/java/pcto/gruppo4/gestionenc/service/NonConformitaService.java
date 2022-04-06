@@ -42,4 +42,10 @@ public class NonConformitaService {
 			ncRepo.save(nn);
 		}
 	}
+
+	public NonConformita findByCodice(long codice) {
+		var nc =  ncRepo.findById(codice);
+		if(nc.isPresent()) return nc.get();
+		return null;
+	}
 }

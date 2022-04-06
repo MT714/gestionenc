@@ -22,7 +22,7 @@ import lombok.Setter;
 @Table(name = "Reparti")
 public class Reparto implements Serializable {
 	// Fields
-	@Setter(AccessLevel.PRIVATE)
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long codice;
@@ -32,18 +32,15 @@ public class Reparto implements Serializable {
 	private String descrizione;
 
 	// Children
-	@Setter(AccessLevel.PRIVATE)
+
 	@OneToMany(mappedBy = "reparto")
 	private List<Utente> utenti;
 
-	@Setter(AccessLevel.PRIVATE)
 	@OneToMany(mappedBy = "produttore")
 	private List<Lotto> lottiProdotti;
 
-	@Setter(AccessLevel.PRIVATE)
 	@OneToMany(mappedBy = "reparto")
 	private List<NonConformita> reclami;
-
 
 	// Methods
 	@Override

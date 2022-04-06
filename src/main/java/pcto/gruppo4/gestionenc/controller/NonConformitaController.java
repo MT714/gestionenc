@@ -1,5 +1,6 @@
 package pcto.gruppo4.gestionenc.controller;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,7 +9,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -16,6 +17,7 @@ import pcto.gruppo4.gestionenc.model.NonConformita;
 import pcto.gruppo4.gestionenc.model.Utente;
 import pcto.gruppo4.gestionenc.service.NonConformitaService;
 import pcto.gruppo4.gestionenc.service.UtentiService;
+import pcto.gruppo4.gestionenc.utility.ControllerUtility;
 
 @Controller
 @RequestMapping("nonConformita")
@@ -40,7 +42,7 @@ public class NonConformitaController {
 				redirect += "visualizzaSegnalazioni";
 				break;
 			case SUPERVISORE:
-				redirect += "";
+				redirect += "visualizzaNCReparto";
 				break;
 			case ADMIN:
 				redirect += "";
@@ -61,14 +63,13 @@ public class NonConformitaController {
 
 	@PostMapping("salvaNC")
 	public String postSalvaNC(@ModelAttribute("nc") NonConformita nc) {
-		if (nc.getLotto() == null)
-			return "redirect:/nonConformita";
+		if (!nc.isValid())
+			return "redirect:/nonConformita/errore";
 
 		if (nc.getCodice() == 0)
 			ncService.save(nc);
 		else
 			ncService.update(nc);
-
 		return "redirect:/nonConformita";
 	}
 
@@ -82,25 +83,68 @@ public class NonConformitaController {
 		return ControllerUtility.VIS_SEG;
 	}
 
-	// @GetMapping("visualizzaNCRep")
-	// public String getVisualizzaSegnalazioni(ModelMap model, Authentication
-	// authentication) {
+	@GetMapping("visualizzaNCReparto")
+	public String getVisualizzaSegnalazioni(ModelMap model, Authentication authentication) {
+		Utente sup = utility.managePageInfo(model, authentication, NON_CONFORMITA, "Visualizza NC Reparto");
 
-	// Utente sup = utility.managePageInfo(model, authentication,
-	// NON_CONFORMITA,"visualizza Segnalazioni Reparto");
+		List<NonConformita> nonConf = ncService.findByReparto(sup.getReparto());
+		List<NonConformita> segnalazioni = new ArrayList<>();
+		List<NonConformita> rifiutate = new ArrayList<>();
+		List<NonConformita> aperte = new ArrayList<>();
+		List<NonConformita> chiuse = new ArrayList<>();
+		for (var nc : nonConf) {
+			switch (nc.getStato()) {
+				case SEGNALAZIONE:
+					segnalazioni.add(nc);
+					break;
+				case RIFIUTATA:
+					rifiutate.add(nc);
+					break;
+				case APERTA:
+					aperte.add(nc);
+					break;
+				case CHIUSA:
+					chiuse.add(nc);
+					break;
+			}
+		}
 
-	// List<NonConformita> nc = ncService.findByReparto(sup.getReparto());
-	// model.addAttribute("nc", nc);
-	// return ControllerUtility.VIS_NC_REP;
-	// }
+		model.addAttribute("segnalazioni", segnalazioni);
+		model.addAttribute("rifiutate", rifiutate);
+		model.addAttribute("aperte", aperte);
+		model.addAttribute("chiuse", chiuse);
 
-	// @GetMapping("eseguiSegnalazioneRep")
-	// public String getSegnalazioneRep(ModelMap model, Authentication
-	// authentication) {
-	// utility.managePageInfo(model, authentication, NON_CONFORMITA,"esegui
-	// segnalazione reparto");
+		return ControllerUtility.VIS_NC_REP;
+	}
 
-	// return ControllerUtility.ESE_NC_REP;
-	// }
+	@GetMapping("{codice}")
+	public String getInfoIndex(@PathVariable long codice) {
+		return "redirect:/nonConformita/" + codice + "/info";
+	}
 
+	@GetMapping("{codice}/info")
+	public String getInfo(ModelMap model, Authentication authentication, @PathVariable long codice) {
+		utility.managePageInfo(model, authentication, NON_CONFORMITA, "Info Segnalazione");
+
+		model.addAttribute("nc", ncService.findByCodice(codice));
+
+		return ControllerUtility.VIS_INFO_NC;
+	}
+
+	@GetMapping("{codice}/modifica")
+	public String getModifica(ModelMap model, Authentication authentication, @PathVariable long codice) {
+		utility.managePageInfo(model, authentication, NON_CONFORMITA, "Modifica Non Conformita");
+
+		model.addAttribute("nc", ncService.findByCodice(codice));
+		model.addAttribute("stati", NonConformita.StatoNC.values());
+
+		return ControllerUtility.MOD_NC;
+	}
+
+	@GetMapping("errore")
+	public String getErrore(ModelMap model, Authentication authentication) {
+		utility.managePageInfo(model, authentication, NON_CONFORMITA, "Errore");
+
+		return ControllerUtility.ERR_NC;
+	}
 }

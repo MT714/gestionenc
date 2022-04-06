@@ -14,6 +14,8 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -25,7 +27,6 @@ import lombok.Setter;
 @Entity
 public class NonConformita implements Serializable {
 	// Fields
-	@Setter(AccessLevel.PRIVATE)
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long codice;
@@ -35,9 +36,10 @@ public class NonConformita implements Serializable {
 	@Enumerated(EnumType.STRING)
 	private StatoNC stato = StatoNC.SEGNALAZIONE;
 
-	@Setter(AccessLevel.PRIVATE)
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private LocalDate dataSegnalazione = LocalDate.now();
 
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private LocalDate dataFineAnalisi;
 
 	private String risultatoAnalisi;
@@ -46,23 +48,19 @@ public class NonConformita implements Serializable {
 	@JoinColumn(name = "lotto")
 	private Lotto lotto;
 
-	@Setter(AccessLevel.PRIVATE)
 	@ManyToOne
 	@JoinColumn(name = "cliente")
 	private Esterno cliente;
 
-	@Setter(AccessLevel.PRIVATE)
 	@ManyToOne
 	@JoinColumn(name = "utente")
 	private Utente utente;
 
-	@Setter(AccessLevel.PRIVATE)
 	@ManyToOne
 	@JoinColumn(name = "reparto")
 	private Reparto reparto;
 
 	// Children
-	@Setter(AccessLevel.PRIVATE)
 	@OneToMany(mappedBy = "nc")
 	private List<Azione> azioni;
 
@@ -72,6 +70,10 @@ public class NonConformita implements Serializable {
 	}
 
 	// Methods
+	public boolean isValid() {
+		return descrizione != null && stato != null && lotto != null;
+	}
+
 	@Override
 	public String toString() {
 		return Long.toString(codice);
