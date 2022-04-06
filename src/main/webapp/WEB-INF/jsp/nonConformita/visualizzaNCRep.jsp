@@ -6,7 +6,7 @@
         <div class="row g-4">
             <div class="col-12">
                 <div class="bg-light rounded h-100 p-4">
-                    <h6 class="mb-4">Tabella Non Conformita Reparto</h6>
+                    <h6 class="mb-4">Tabella Non Conformita Reparto: Stato SEGNALAZIONE</h6>
                     <div>
                         <table class="table table-responsive">
                             <thead>
@@ -45,7 +45,7 @@
         <div class="row g-4">
             <div class="col-12">
                 <div class="bg-light rounded h-100 p-4">
-                    <h6 class="mb-4">Tabella Non Conformita Reparto</h6>
+                    <h6 class="mb-4">Tabella Non Conformita Reparto: Stato RIFIUTATE</h6>
                     <div>
                         <table class="table table-responsive">
                             <thead>
@@ -84,7 +84,7 @@
         <div class="row g-4">
             <div class="col-12">
                 <div class="bg-light rounded h-100 p-4">
-                    <h6 class="mb-4">Tabella Non Conformita Reparto</h6>
+                    <h6 class="mb-4">Tabella Non Conformita Reparto: Stato APERTE</h6>
                     <div>
                         <table class="table table-responsive">
                             <thead>
@@ -123,7 +123,7 @@
         <div class="row g-4">
             <div class="col-12">
                 <div class="bg-light rounded h-100 p-4">
-                    <h6 class="mb-4">Tabella Non Conformita Reparto</h6>
+                    <h6 class="mb-4">Tabella Non Conformita Reparto: Stato CHIUSE</h6>
                     <div>
                         <table class="table table-responsive">
                             <thead>

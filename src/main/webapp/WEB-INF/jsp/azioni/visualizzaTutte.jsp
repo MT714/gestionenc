@@ -34,7 +34,7 @@
                                             <td>${a.tipo}</td>
                                             <form method="GET" action="info">
                                                 <td>
-                                                    <a href="info/${a.codice}" class="btn btn-info m-2">INFO</a>
+                                                    <a href="${a.codice}/info" class="btn btn-info m-2">INFO</a>
                                                 </td>
                                             </form>
                                         </tr>
@@ -74,7 +74,7 @@
                                         <td>${a.tipo}</td>
                                         <form method="GET" action="info">
                                             <td>
-                                                <a href="info/${a.codice}" class="btn btn-info m-2">INFO</a>
+                                                <a href="${a.codice}/info" class="btn btn-info m-2">INFO</a>
                                             </td>
                                         </form>
                                     </tr>

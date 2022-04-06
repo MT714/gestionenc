@@ -18,7 +18,7 @@ public class ControllerUtility {
 	public static final String ERRORE = "errore";
 
 	// Azioni Correttive
-	public static final String ASS_AC = "azioni/assegna";
+	public static final String ASS_AZ = "azioni/assegna";
 	public static final String ASS_AP = "azioni/assegnaAP";
 	public static final String MOD_AC = "azioni/modifica";
 	public static final String VIS_ASS = "azioni/visualizzaAssegnate";
@@ -28,7 +28,7 @@ public class ControllerUtility {
 	// Non Conformita
 	public static final String ESE_SEG = "nonConformita/eseguiSegnalazione";
 	public static final String VIS_SEG = "nonConformita/visualizzaSegnalazioni";
-	public static final String ESE_NC_REP = "nonConformita/eseguiNCRep";
+	public static final String ESE_SEG_REP = "nonConformita/eseguiSegnalazioneRep";
 
 	public static final String MOD_NC = "nonConformita/modifica";
 	public static final String VIS_NC_REP = "nonConformita/visualizzaNCRep";
@@ -38,6 +38,7 @@ public class ControllerUtility {
 	// Utenti
 	public static final String VIS_UTE_REP = "utenti/visualizzaRep";
 	public static final String VIS_UTE_AZ = "utenti/visualizzaAzienda";
+	public static final String VIS_INFO_UTE = "utenti/infoAzienda";
 
 	/**
 	 * Nomenclatura:

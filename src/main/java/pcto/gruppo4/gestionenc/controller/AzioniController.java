@@ -18,6 +18,7 @@ import pcto.gruppo4.gestionenc.model.Azione;
 import pcto.gruppo4.gestionenc.model.Utente;
 import pcto.gruppo4.gestionenc.service.AzioniService;
 import pcto.gruppo4.gestionenc.service.UtentiService;
+import pcto.gruppo4.gestionenc.utility.AssegnaUtility;
 import pcto.gruppo4.gestionenc.utility.ControllerUtility;
 
 @Controller
@@ -93,7 +94,12 @@ public class AzioniController {
 		return ControllerUtility.VIS_AZ_REP;
 	}
 
-	@GetMapping("info/{codice}")
+	@GetMapping("{codice}")
+	public String getInfoIndex(@PathVariable long codice) {
+		return "redirect:/azione/" + codice + "/info";
+	}
+
+	@GetMapping("{codice}/info")
 	public String getInfo(ModelMap model, Authentication authentication, @PathVariable long codice) {
 		utility.managePageInfo(model, authentication, AZIONI, "Visualizza Azioni Reparto");
 
@@ -101,6 +107,42 @@ public class AzioniController {
 
 		return ControllerUtility.VIS_INFO_AZ;
 	}
+
+	@GetMapping("{codice}/assegna")
+	public String getAssegna(ModelMap model, Authentication authentication, @PathVariable long codice) {
+		utility.managePageInfo(model, authentication, AZIONI, "Visualizza Azioni");
+
+		model.addAttribute("assegnaUtility", new AssegnaUtility(codice));
+
+		return ControllerUtility.ASS_AZ;
+	}
+
+	@GetMapping("{codice}/modifica")
+	public String getModifica(ModelMap model, Authentication authentication, @PathVariable long codice) {
+		utility.managePageInfo(model, authentication, AZIONI, "Modifica Azione");
+
+		model.addAttribute("azione", azioniService.findByCodice(codice));
+		model.addAttribute("tipi", Azione.TipoAzione.values());
+
+		return ControllerUtility.MOD_AC;
+	}
+
+	@PostMapping("saveAssegna")
+	public String postSaveAssegna(@ModelAttribute AssegnaUtility assegnaUtility) {
+		Utente utente = utentiService.findByUser(assegnaUtility.getUser());
+
+		if(utente == null)
+			return "redirect:/azioni/errore";
+
+		// utente.getAzioni().add(azioniService.findById(assegnaUtility.getAzione());
+		// forse serve usare i service per fare .save()
+		// non se se anche per solo epr utenti o anche per azioni o solo azioni o boh
+
+		return "redirect:/azioni";
+	}
+
+
+
 
 	// @GetMapping("assegna")
 	// public String getAssegnaAzioniCorrettive(ModelMap model, Authentication

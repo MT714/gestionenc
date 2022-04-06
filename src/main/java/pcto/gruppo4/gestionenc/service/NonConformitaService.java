@@ -21,10 +21,12 @@ public class NonConformitaService {
 	}
 
 	public List<NonConformita> findByReparto(Reparto reparto) {
-		List<NonConformita> nc = new ArrayList<>();
+		List<NonConformita> nonConf = new ArrayList<>();
 		for (Lotto lotto : reparto.getLottiProdotti())
-			nc.addAll(lotto.getNonConformita());
-		return nc;
+			for (var nc : lotto.getNonConformita())
+				if (!nonConf.contains(nc))
+					nonConf.add(nc);
+		return nonConf;
 	}
 
 	public void save(NonConformita nc) {
@@ -44,8 +46,9 @@ public class NonConformitaService {
 	}
 
 	public NonConformita findByCodice(long codice) {
-		var nc =  ncRepo.findById(codice);
-		if(nc.isPresent()) return nc.get();
+		var nc = ncRepo.findById(codice);
+		if (nc.isPresent())
+			return nc.get();
 		return null;
 	}
 }

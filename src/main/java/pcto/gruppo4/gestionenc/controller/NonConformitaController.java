@@ -14,7 +14,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import pcto.gruppo4.gestionenc.model.NonConformita;
+import pcto.gruppo4.gestionenc.model.Reparto;
 import pcto.gruppo4.gestionenc.model.Utente;
+import pcto.gruppo4.gestionenc.service.LottiService;
 import pcto.gruppo4.gestionenc.service.NonConformitaService;
 import pcto.gruppo4.gestionenc.service.UtentiService;
 import pcto.gruppo4.gestionenc.utility.ControllerUtility;
@@ -29,6 +31,8 @@ public class NonConformitaController {
 	private NonConformitaService ncService;
 	@Autowired
 	private UtentiService utentiService;
+	@Autowired
+	private LottiService lottiService;
 
 	private static final String NON_CONFORMITA = "NonConformita";
 
@@ -59,6 +63,19 @@ public class NonConformitaController {
 		model.addAttribute("lotti", utente.getReparto().getLottiProdotti());
 
 		return ControllerUtility.ESE_SEG;
+	}
+
+//	DA CONTROLLARE PERCHE' NON VISUALLIZZA NELLA TABELLA E SUL DATABASE NON AGGIUNGE IL REPARTO
+	@GetMapping("reclama")
+	public String getReclamo(ModelMap model, Authentication authentication) {
+		Utente utente = utility.managePageInfo(model, authentication, NON_CONFORMITA, "Reclama");
+
+		Reparto reparto = utente.getReparto();
+
+		model.addAttribute("nc", new NonConformita(reparto));
+		model.addAttribute("lotti", lottiService.findAll());
+
+		return ControllerUtility.ESE_SEG_REP;
 	}
 
 	@PostMapping("salvaNC")

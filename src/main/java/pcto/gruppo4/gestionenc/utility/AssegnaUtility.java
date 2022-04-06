@@ -14,4 +14,8 @@ public class AssegnaUtility implements Serializable {
     private String user;
 
     private long azione;
+
+    public AssegnaUtility(long codice) {
+        this.azione = codice;
+    }
 }

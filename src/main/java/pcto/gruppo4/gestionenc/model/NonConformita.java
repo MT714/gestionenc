@@ -69,6 +69,10 @@ public class NonConformita implements Serializable {
 		this.utente = utente;
 	}
 
+	public NonConformita(Reparto reparto){
+		this.reparto = reparto;
+	}
+
 	// Methods
 	public boolean isValid() {
 		return descrizione != null && stato != null && lotto != null;

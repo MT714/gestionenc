@@ -16,11 +16,8 @@
                                     <th>User</th>
                                     <th>Rep</th>
                                     <th>Email</th>
-                                    <th>Nome</th>
-                                    <th>Cognome</th>
-                                    <th>Codice Fiscale</th>
-                                    <th>Data Nascita</th>
                                     <th>Autorit&agrave;</th>
+                                    <th></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -29,11 +26,10 @@
                                         <td>${u.user}</td>
                                         <td>${u.reparto}</td>
                                         <td>${u.email}</td>
-                                        <td>${u.nome}</td>
-                                        <td>${u.cognome}</td>
-                                        <td>${u.cf}</td>
-                                        <td style="min-width:100px;">${u.dataNascita}</td>
                                         <td>${u.autorita}</td>
+                                        <td>
+                                            <a href="${u.user}/info" class="btn btn-info m-2">INFO</a>
+                                        </td>
                                     </tr>
                                 </c:forEach>
                             </tbody>
