@@ -14,7 +14,7 @@
                         <div class="form-floating mb-3">
 
                             <h3>Descrizione</h3>
-                            <form:input path="descrizione" id="descrizione" placeholder="descrizione" width="48" height="48" />
+                            <form:textarea path="descrizione" id="descrizione" placeholder="descrizione" width="48" height="48" />
                             <br/>
 
                             <select name="lotto" id="lotto">

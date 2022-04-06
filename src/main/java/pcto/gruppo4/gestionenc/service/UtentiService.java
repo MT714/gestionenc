@@ -43,4 +43,13 @@ public class UtentiService {
 
         return utentiRep;
     }
+
+    public void update(Utente ute) {
+		var utente = utentiRepo.findById(ute.getUser());
+		if (utente.isPresent()) {
+			Utente u = utente.get();
+			u.setAzioni(ute.getAzioni());
+			utentiRepo.save(u);
+		}
+	}
 }

@@ -112,9 +112,10 @@ public class AzioniController {
 
 	@GetMapping("{codice}/assegna")
 	public String getAssegna(ModelMap model, Authentication authentication, @PathVariable long codice) {
-		utility.managePageInfo(model, authentication, AZIONI, "Visualizza Azioni");
+		Utente utente = utility.managePageInfo(model, authentication, AZIONI, "Visualizza Azioni");
 
 		model.addAttribute("assegnaUtility", new AssegnaUtility(codice));
+		model.addAttribute("utenti", utente.getReparto().getUtenti());
 
 		return ControllerUtility.ASS_AZ;
 	}
@@ -135,9 +136,8 @@ public class AzioniController {
 		if (utente == null)
 			return "redirect:/azioni/errore";
 
-		// utente.getAzioni().add(azioniService.findById(assegnaUtility.getAzione());
-		// forse serve usare i service per fare .save()
-		// non se se anche per solo epr utenti o anche per azioni o solo azioni o boh
+		utente.getAzioni().add(azioniService.findByCodice(assegnaUtility.getAzione()));
+		utentiService.update(utente);
 
 		return "redirect:/azioni";
 	}
