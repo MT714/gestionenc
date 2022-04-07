@@ -32,19 +32,17 @@ public class SecurityConfigurer extends WebSecurityConfigurerAdapter {
 		final String SUPERVISORE = "SUPERVISORE";
 		final String ADMIN = "ADMIN";
 		http.authorizeRequests()
-				.antMatchers("/azioni/assegna").hasAnyAuthority(SUPERVISORE, ADMIN)
-				.antMatchers("/azioni/assegnaAP").hasAnyAuthority(SUPERVISORE, ADMIN)
-				.antMatchers("/azioni/modifica").hasAnyAuthority(SUPERVISORE, ADMIN)
-				.antMatchers("/azioni/visualizzaTutte").hasAnyAuthority(SUPERVISORE, ADMIN)
+				.antMatchers("/azioni/listaReparto").hasAuthority(SUPERVISORE)
+				.antMatchers("/azioni/listaAzienda").hasAuthority(ADMIN)
+				.antMatchers("/azioni/nuovaAP").hasAuthority(ADMIN)
+				.antMatchers("/azioni/*/*").hasAnyAuthority(SUPERVISORE, ADMIN)
 
-				.antMatchers("/nonConformita/eseguiNCRep").hasAnyAuthority(SUPERVISORE,
-						ADMIN)
-				.antMatchers("/nonConformita/modifica").hasAnyAuthority(SUPERVISORE, ADMIN)
-				.antMatchers("/nonConformita/visualizzaNCRep").hasAnyAuthority(SUPERVISORE,
-						ADMIN)
+				.antMatchers("/nonConformita/reclama").hasAuthority(SUPERVISORE)
+				.antMatchers("/nonConformita/visualizzaNCReparto").hasAuthority(SUPERVISORE)
+				.antMatchers("/nonConformita/visualizzaNCAzienda").hasAuthority(ADMIN)
+				.antMatchers("/nonConformita/*/*").hasAnyAuthority(SUPERVISORE, ADMIN)
 
-				.antMatchers("/utenti/visualizzaRep").hasAnyAuthority(SUPERVISORE)
-				.antMatchers("/utenti/visualizzaAzienda").hasAnyAuthority(ADMIN)
+				.antMatchers("/utenti/**").hasAnyAuthority(SUPERVISORE, ADMIN)
 
 				.anyRequest().authenticated()
 

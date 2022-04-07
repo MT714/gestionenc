@@ -36,7 +36,7 @@
 
                                     </div>
 
-                                    <button type="submit " class="btn btn-info m-2 ">Modifica</button>
+                                    <button type="submit " class="btn btn-info m-2 ">Crea azione</button>
                                 </div>
                             </div>
                         </div>

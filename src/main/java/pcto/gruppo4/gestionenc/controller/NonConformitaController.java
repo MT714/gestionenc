@@ -164,8 +164,9 @@ public class NonConformitaController {
 		}
 
 		model.addAttribute("segnalazioni", segnalazioni);
-		model.addAttribute("rifiutate", rifiutate);
 		model.addAttribute("aperte", aperte);
+		model.addAttribute("chiuse", chiuse);
+		model.addAttribute("rifiutate", rifiutate);
 
 		return ControllerUtility.VIS_NC_AZ;
 	}

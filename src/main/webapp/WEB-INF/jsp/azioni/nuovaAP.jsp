@@ -20,7 +20,7 @@
                                     </div>
                                     <div class="mb-3">
                                         <label class="form-label">Data Inizio</label>
-                                        <form:input value="${azione.dataInizio}" type="date" path="dataInizio" id="dataInizio" readonly="true" class="form-control" />
+                                        <form:input value="${azione.dataInizio}" type="date" path="dataInizio" id="dataInizio" class="form-control" />
 
                                     </div>
                                     <div class="mb-3">
@@ -33,5 +33,6 @@
                             </div>
                         </div>
                     </div>
+                </div>
             </form:form>
             <jsp:include page="../layout/post-content.jsp; " />
