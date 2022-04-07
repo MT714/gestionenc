@@ -8,22 +8,31 @@
                 <form:input type="hidden" value="0" path="codice" id="codice" />
                 <form:input type="hidden" value="${nc.reparto}" path="reparto" id="reparto" />
                 <br/>
+                <div class="col-md-10 offset-md-3">
+                    <div class="container-fluid pt-4 px-4">
+                        <div class="row g-4">
+                            <div class="col-sm-12 col-xl-6">
+                                <div class="bg-light rounded h-100 p-4">
+                                    <h6 class="mb-4">Nuova Segnalazione</h6>
 
-                <div class="col-sm-12 col-xl-6">
-                    <div class="bg-light rounded h-100 p-4">
-                        <div class="form-floating mb-3">
+                                    <div class="mb-3">
+                                        <label class="form-label">Descrizione</label>
+                                        <form:textarea value="${azione.descrizione}" path="descrizione" id="descrizione" class="form-control" width="48" height="48" />
 
-                            <h3>Descrizione</h3>
-                            <form:textarea path="descrizione" id="descrizione" placeholder="descrizione" width="48" height="48" />
-                            <br/>
-
-                            <select name="lotto" id="lotto">
-                                <option value="0">INSERISCI</option>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Tipo</label>
+                                        <select class="form-select" name="lotto" id="lotto">
+											<option value="0">INSERISCI</option>
                                     <c:forEach items="${lotti}" var="o">
                                         <option value="${o.codice}"> Codice: ${o.codice}, Prodotto: ${o.prodotto.nome}</option>
-                                    </c:forEach>  
+                                    </c:forEach>
                             </select>
-                            <button type=" submit " class="btn btn-info m-2 ">Invia</button>
+
+                                    </div>
+                                    <button type="submit " class="btn btn-info m-2 ">Modifica</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

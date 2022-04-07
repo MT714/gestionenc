@@ -7,18 +7,19 @@
 
                 <form:input type="hidden" value="${azione}" path="azione" id="azione" />
                 <br/>
+                <div class="col-md-10 offset-md-3">
+                    <div class="col-sm-12 col-xl-6">
+                        <div class="bg-light rounded h-100 p-4">
+                            <div class="form-floating mb-3">
 
-                <div class="col-sm-12 col-xl-6">
-                    <div class="bg-light rounded h-100 p-4">
-                        <div class="form-floating mb-3">
-
-                            <select name="user" id="user" path="user">
+                                <select name="user" id="user" path="user">
                                 <option value="0">INSERISCI</option>
                                 <c:forEach items="${utenti}" var="u">
                                     <option value="${u.user}"> Utente: ${u.user}</option>
                                 </c:forEach>
                             </select>
-                            <button type="submit" class="btn btn-info m-2 ">Invia</button>
+                                <button type="submit" class="btn btn-info m-2 ">Invia</button>
+                            </div>
                         </div>
                     </div>
                 </div>

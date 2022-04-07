@@ -50,7 +50,7 @@ public class NonConformitaController {
 				redirect += "visualizzaNCReparto";
 				break;
 			case ADMIN:
-				redirect += "";
+				redirect += "visualizzaNCAzienda";
 				break;
 		}
 		return redirect;
@@ -135,6 +135,39 @@ public class NonConformitaController {
 		model.addAttribute("chiuse", chiuse);
 
 		return ControllerUtility.VIS_NC_REP;
+	}
+
+	@GetMapping("visualizzaNCAzienda")
+	public String getVisualizzaNCAzienda(ModelMap model, Authentication authentication) {
+		utility.managePageInfo(model, authentication, NON_CONFORMITA, "Visualizza NC Azienda");
+
+		List<NonConformita> nonConf = ncService.findAll();
+		List<NonConformita> segnalazioni = new ArrayList<>();
+		List<NonConformita> rifiutate = new ArrayList<>();
+		List<NonConformita> aperte = new ArrayList<>();
+		List<NonConformita> chiuse = new ArrayList<>();
+		for (var nc : nonConf) {
+			switch (nc.getStato()) {
+				case SEGNALAZIONE:
+					segnalazioni.add(nc);
+					break;
+				case RIFIUTATA:
+					rifiutate.add(nc);
+					break;
+				case APERTA:
+					aperte.add(nc);
+					break;
+				case CHIUSA:
+					chiuse.add(nc);
+					break;
+			}
+		}
+
+		model.addAttribute("segnalazioni", segnalazioni);
+		model.addAttribute("rifiutate", rifiutate);
+		model.addAttribute("aperte", aperte);
+
+		return ControllerUtility.VIS_NC_AZ;
 	}
 
 	@GetMapping("{codice}")

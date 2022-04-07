@@ -22,7 +22,8 @@ public class ControllerUtility {
 	public static final String NUO_AP = "azioni/nuovaAP";
 	public static final String MOD_AC = "azioni/modifica";
 	public static final String VIS_ASS = "azioni/visualizzaAssegnate";
-	public static final String VIS_AZ_REP = "azioni/visualizzaTutte";
+	public static final String VIS_AZ_REP = "azioni/visualizzaReparto";
+	public static final String VIS_AZ_AZI = "azioni/visualizzaAzienda";
 	public static final String VIS_INFO_AZ = "azioni/infoAzione";
 	public static final String ERR_AZ = "azioni/erroriAzione";
 
@@ -33,6 +34,7 @@ public class ControllerUtility {
 
 	public static final String MOD_NC = "nonConformita/modifica";
 	public static final String VIS_NC_REP = "nonConformita/visualizzaNCRep";
+	public static final String VIS_NC_AZ = "nonConformita/visualizzaNCAzienda";
 	public static final String VIS_INFO_NC = "nonConformita/infoNC";
 	public static final String ERR_NC = "nonConformita/erroriNC";
 	public static final String NUO_AC = "nonConformita/nuovaAC";

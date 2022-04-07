@@ -76,8 +76,11 @@
                         <a href="#" class="nav-link dropdown-toggle ${selezionato eq 'Azioni' ? 'active' : ''}" data-bs-toggle="dropdown"><i class="fa fa-th me-2"></i>Azioni</a>
                         <div class="dropdown-menu bg-transparent border-0">
                             <a href="/azioni/listaAssegnate" class="dropdown-item">Visualizza Azioni Assegnate</a>
-                            <c:if test="${utente.autorita eq 'SUPERVISORE' or utente.autorita eq 'ADMIN'}">
+                            <c:if test="${utente.autorita eq 'SUPERVISORE'}">
                                 <a href="/azioni/listaReparto" class="dropdown-item">Visualizza Azioni Reparto</a>
+                            </c:if>
+                            <c:if test="${utente.autorita eq 'ADMIN'}">
+                                <a href="/azioni/listaAzienda" class="dropdown-item">Visualizza Azioni Azienda</a>
                                 <a href="/azioni/nuovaAP" class="dropdown-item">Nuova Azione Preventiva</a>
                             </c:if>
                         </div>
@@ -87,9 +90,12 @@
                         <div class="dropdown-menu bg-transparent border-0">
                             <a href="/nonConformita/segnala" class="dropdown-item">Segnala</a>
                             <a href="/nonConformita/visualizzaSegnalazioni" class="dropdown-item">Segnalazioni Effettuate</a>
-                            <c:if test="${utente.autorita eq 'SUPERVISORE' or utente.autorita eq 'ADMIN'}">
+                            <c:if test="${utente.autorita eq 'SUPERVISORE'}">
                                 <a href="/nonConformita/reclama" class="dropdown-item">Reclama</a>
                                 <a href="/nonConformita/visualizzaNCReparto" class="dropdown-item">Visualizza NC Reparto</a>
+                            </c:if>
+                            <c:if test="${utente.autorita eq 'ADMIN'}">
+                                <a href="/nonConformita/visualizzaNCAzienda" class="dropdown-item">Visualizza NC Azienda</a>
                             </c:if>
                         </div>
                     </div>

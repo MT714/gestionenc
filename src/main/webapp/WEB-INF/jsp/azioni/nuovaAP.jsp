@@ -4,25 +4,34 @@
             <jsp:include page="../layout/pre-content.jsp;" />
             <form:form method="POST" modelAttribute="azione" action="salvaAzione">
                 <br/>
+                <div class="col-md-10 offset-md-3">
+                    <div class="container-fluid pt-4 px-4">
+                        <div class="row g-4">
+                            <div class="col-sm-12 col-xl-6">
+                                <div class="bg-light rounded h-100 p-4">
+                                    <h6 class="mb-4">Nuova Azione Preventiva</h6>
+                                    <form:input value="0" path="codice" type="hidden" id="codice" />
+                                    <form:input value="${azione.tipo}" type="hidden" path="tipo" id="tipo" />
 
-                <div class="col-sm-12 col-xl-6">
-                    <div class="bg-light rounded h-100 p-4">
-                        <div class="form-floating mb-3">
-                            <form:input value="0" path="codice" type="hidden" id="codice" />
-                            <form:input value="${azione.tipo}" type="hidden" path="tipo" id="tipo" />
+                                    <div class="mb-3">
+                                        <label class="form-label">Descrizione</label>
+                                        <form:textarea value="${azione.descrizione}" path="descrizione" id="descrizione" class="form-control" width="48" height="48" />
 
-                            <h5>Descrizione</h5>
-                            <form:textarea value="${azione.descrizione}" path="descrizione" id="descrizione" placeholder="descrizione" width="48" height="48" />
-                            <br/>
-                            <h5>Data Inizio</h5>
-                            <form:input value="${azione.dataInizio}" type="date" path="dataInizio" id="dataInizio" class="bg-light" />
-                            <h5>Data Fine</h5>
-                            <form:input value="${azione.dataFine}" type="date" path="dataFine" id="dataFine" />
-                            <br/>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Data Inizio</label>
+                                        <form:input value="${azione.dataInizio}" type="date" path="dataInizio" id="dataInizio" readonly="true" class="form-control" />
 
-                            <button type="submit " class="btn btn-info m-2 ">Crea</button>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Data Fine</label>
+                                        <form:input value="${azione.dataFine}" type="date" path="dataFine" id="dataFine" class="form-control" />
+
+                                    </div>
+                                    <button type="submit " class="btn btn-info m-2 ">Modifica</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
             </form:form>
             <jsp:include page="../layout/post-content.jsp; " />

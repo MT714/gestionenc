@@ -50,12 +50,12 @@ public class UtentiController {
         return ControllerUtility.VIS_UTE_AZ;
     }
 
-    @GetMapping("{codice}")
+    @GetMapping("{user}")
 	public String getInfoIndex(@PathVariable String user) {
 		return "redirect:/utenti/" + user + "/info";
 	}
 
-    @GetMapping("{codice}/info")
+    @GetMapping("{user}/info")
 	public String getInfo(ModelMap model, Authentication authentication, @PathVariable String user) {
 		utility.managePageInfo(model, authentication, UTENTI, "Info Utente");
 

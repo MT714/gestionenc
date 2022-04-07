@@ -15,7 +15,7 @@
                     <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                         <div class="ms-3">
                             <p class="mb-2">User</p>
-                            <h6 class="mb-0">${utenti.user}</h6>
+                            <h6 class="mb-0">${utente.user}</h6>
                         </div>
                     </div>
                 </div>
@@ -23,7 +23,7 @@
                     <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                         <div class="ms-3">
                             <p class="mb-2">Email</p>
-                            <h6 class="mb-0">${utenti.email}</h6>
+                            <h6 class="mb-0">${utente.email}</h6>
                         </div>
                     </div>
                 </div>
@@ -38,8 +38,15 @@
                 <div class="col-sm-6 col-xl-3">
                     <div>
                         <div>
+                        </div>
+                    </div>
+                </div>
+                <!--DIV VUOTI PER LA GRAFICA-->
+                <div class="col-sm-6 col-xl-3">
+                    <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                        <div class="ms-3">
                             <p class="mb-2">Reparto</p>
-                            <h6 class="mb-0">${utenti.reparto}</h6>
+                            <h6 class="mb-0">${utente.reparto}</h6>
                         </div>
                     </div>
                 </div>
@@ -47,7 +54,7 @@
                     <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                         <div class="ms-3">
                             <p class="mb-2">Autorita</p>
-                            <h6 class="mb-0">${utenti.autorita}</h6>
+                            <h6 class="mb-0">${utente.autorita}</h6>
                         </div>
                     </div>
                 </div>
@@ -70,7 +77,7 @@
                     <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                         <div class="ms-3">
                             <p class="mb-2">Nome</p>
-                            <h6 class="mb-0">${utenti.nome}</h6>
+                            <h6 class="mb-0">${utente.nome}</h6>
                         </div>
                     </div>
                 </div>
@@ -79,7 +86,7 @@
                     <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                         <div class="ms-3">
                             <p class="mb-2">Cognome</p>
-                            <h6 class="mb-0">${utenti.cognome}</h6>
+                            <h6 class="mb-0">${utente.cognome}</h6>
                         </div>
                     </div>
                 </div>
@@ -120,6 +127,6 @@
                     </div>
                 </div>
 
-        <!-- Form End -->
+                <!-- Form End -->
 
-        <jsp:include page="../layout/post-content.jsp;" />
+                <jsp:include page="../layout/post-content.jsp;" />

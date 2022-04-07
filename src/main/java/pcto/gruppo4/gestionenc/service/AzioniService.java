@@ -9,13 +9,16 @@ import org.springframework.stereotype.Service;
 import pcto.gruppo4.gestionenc.model.Azione;
 import pcto.gruppo4.gestionenc.model.Lotto;
 import pcto.gruppo4.gestionenc.model.Reparto;
-import pcto.gruppo4.gestionenc.model.Utente;
 import pcto.gruppo4.gestionenc.repository.AzioniRepository;
 
 @Service
 public class AzioniService {
     @Autowired
     private AzioniRepository azioniRepo;
+
+    public List<Azione> findAll() {
+        return azioniRepo.findAll();
+    }
 
     public List<Azione> findAllNonConcluse() {
         List<Azione> azioni = azioniRepo.findAll();
@@ -56,6 +59,7 @@ public class AzioniService {
             az.setDataFine(a.getDataFine());
             az.setDescrizione(a.getDescrizione());
             az.setRisultato(a.getRisultato());
+            az.setUtenti(a.getUtenti());
             azioniRepo.save(az);
         }
     }

@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import pcto.gruppo4.gestionenc.model.Azione;
 import pcto.gruppo4.gestionenc.model.Utente;
@@ -20,7 +19,6 @@ import pcto.gruppo4.gestionenc.service.AzioniService;
 import pcto.gruppo4.gestionenc.service.UtentiService;
 import pcto.gruppo4.gestionenc.utility.AssegnaUtility;
 import pcto.gruppo4.gestionenc.utility.ControllerUtility;
-import org.springframework.web.bind.annotation.RequestBody;
 
 @Controller
 @RequestMapping("azioni")
@@ -48,7 +46,7 @@ public class AzioniController {
 				redirect += "listaReparto";
 				break;
 			case ADMIN:
-				redirect += "";
+				redirect += "listaAzienda";
 				break;
 		}
 		return redirect;
@@ -96,6 +94,26 @@ public class AzioniController {
 		return ControllerUtility.VIS_AZ_REP;
 	}
 
+	@GetMapping("listaAzienda")
+	public String getListaAzienda(ModelMap model, Authentication authentication) {
+		utility.managePageInfo(model, authentication, AZIONI, "Visualizza Azioni Azienda");
+
+		List<Azione> azioni = azioniService.findAll();
+		List<Azione> svolgimento = new ArrayList<>();
+		List<Azione> concluse = new ArrayList<>();
+
+		for (Azione azione : azioni)
+			if (azione.isConclusa())
+				concluse.add(azione);
+			else
+				svolgimento.add(azione);
+
+		model.addAttribute("azioniSvolgimento", svolgimento);
+		model.addAttribute("azioniConcluse", concluse);
+
+		return ControllerUtility.VIS_AZ_AZI;
+	}
+
 	@GetMapping("{codice}")
 	public String getInfoIndex(@PathVariable long codice) {
 		return "redirect:/azione/" + codice + "/info";
@@ -136,8 +154,13 @@ public class AzioniController {
 		if (utente == null)
 			return "redirect:/azioni/errore";
 
-		utente.getAzioni().add(azioniService.findByCodice(assegnaUtility.getAzione()));
+		Azione azione = azioniService.findByCodice(assegnaUtility.getAzione());
+
+		utente.getAzioni().add(azione);
+		azione.getUtenti().add(utente);
+
 		utentiService.update(utente);
+		azioniService.update(azione);
 
 		return "redirect:/azioni";
 	}
