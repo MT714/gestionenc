@@ -55,7 +55,6 @@
                                     <th>Descrizione</th>
                                     <th>Risultato</th>
                                     <th>Tipo</th>
-                                    <th></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -68,7 +67,6 @@
                                         <td>${a.descrizione}</td>
                                         <td>${a.risultato}</td>
                                         <td>${a.tipo}</td>
-                                        <td><a href="${a.codice}/concludiAzione class="btn btn-info m-2">CHIUDI</a></td>
                                     </tr>
                                 </c:forEach>
                             </tbody>

@@ -62,7 +62,7 @@ public class AppController implements ErrorController {
 		int verifica = 0;
 
 		for (Azione azione : azioni) {
-			if (azione.getDataFine().compareTo(LocalDate.now()) <= 0)
+			if (azione.isConclusa())
 				continue;
 
 			switch (azione.getTipo()) {
