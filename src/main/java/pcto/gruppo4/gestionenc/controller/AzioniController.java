@@ -194,4 +194,14 @@ public class AzioniController {
 		return ControllerUtility.NUO_AP;
 	}
 
+	@PostMapping("concludiAzione")
+	public String postTerminaAzione(@PathVariable long codice) {
+		Azione azione = azioniService.findByCodice(codice);
+		if (!azione.isValid())
+			return "redirect:/azioni/errore";
+
+		azione.concludi();
+		
+		return "redirect:/azioni";
+	}
 }

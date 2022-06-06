@@ -43,12 +43,17 @@ public class Azione implements Serializable {
 	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private LocalDate dataFine;
 
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
+	private LocalDate dataScadenza;
+
 	private String descrizione;
 
 	private String risultato;
 
 	@Enumerated(EnumType.STRING)
 	private TipoAzione tipo = TipoAzione.CORRETTIVA;
+
+	
 
 	// Children
 	@ManyToMany(mappedBy = "azioni")
@@ -69,7 +74,17 @@ public class Azione implements Serializable {
 	}
 
 	public boolean isConclusa() {
-		return dataFine.isBefore(LocalDate.now());
+		return dataFine != null && dataFine.isBefore(LocalDate.now());
+	}
+
+	public void concludi() {
+		if(dataFine != null) return;
+		dataFine = LocalDate.now();
+		nc.setStato(NonConformita.StatoNC.CHIUSA);
+ 	}
+
+	public boolean isScaduta() {
+		return dataScadenza.isBefore(LocalDate.now());
 	}
 
 	@Override

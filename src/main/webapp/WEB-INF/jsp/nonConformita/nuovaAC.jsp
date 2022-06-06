@@ -32,7 +32,7 @@
                                     </div>
                                     <div class="mb-3">
                                         <label class="form-label">Data Fine</label>
-                                        <form:input value="${azione.dataFine}" type="date" path="dataFine" id="dataFine" class="form-control" />
+                                        <form:input value="${azione.dataScadenza}" type="date" path="dataScadenza" id="dataScadenza" class="form-control" />
 
                                     </div>
 

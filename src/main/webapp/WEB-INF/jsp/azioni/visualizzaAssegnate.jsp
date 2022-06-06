@@ -18,6 +18,7 @@
                                     <th>Data Fine</th>
                                     <th>Descrizione</th>
                                     <th>Tipo</th>
+                                    <th></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -26,9 +27,10 @@
                                         <td>${a.codice}</td>
                                         <td>${a.nc}</td>
                                         <td style="min-width:100px;">${a.dataInizio}</td>
-                                        <td style="min-width:100px;">${a.dataFine}</td>
+                                        <td style="min-width:100px;">${a.dataScadenza}</td>
                                         <td>${a.descrizione}</td>
                                         <td>${a.tipo}</td>
+                                        <td><a href="${a.codice}/concludiAzione" class="btn btn-info m-2">CHIUDI</a></td>
                                     </tr>
                                 </c:forEach>
                             </tbody>
@@ -53,6 +55,7 @@
                                     <th>Descrizione</th>
                                     <th>Risultato</th>
                                     <th>Tipo</th>
+                                    <th></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -61,10 +64,11 @@
                                         <td>${a.codice}</td>
                                         <td>${a.nc}</td>
                                         <td style="min-width:100px;">${a.dataInizio}</td>
-                                        <td style="min-width:100px;">${a.dataFine}</td>
+                                        <td style="min-width:100px;">${a.dataScadenza}</td>
                                         <td>${a.descrizione}</td>
                                         <td>${a.risultato}</td>
                                         <td>${a.tipo}</td>
+                                        <td><a href="${a.codice}/concludiAzione class="btn btn-info m-2">CHIUDI</a></td>
                                     </tr>
                                 </c:forEach>
                             </tbody>

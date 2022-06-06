@@ -61,7 +61,8 @@ CREATE TABLE Azioni (
 	codice bigint UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	nc bigint UNSIGNED,
 	dataInizio date NOT NULL,
-	dataFine date NOT NULL,
+	dataFine date,
+	dataScadenza date NOT NULL,
 	descrizione varchar(200) NOT NULL,
 	risultato varchar(200),
 	tipo enum('PREVENTIVA', 'CORRETTIVA', 'VERIFICA') NOT NULL,
@@ -706,8 +707,7 @@ VALUES (
 		'2021-12-29',
 		31,
 		'16220770788'
-	),
-	(
+	), (
 		'nc16',
 		'APERTA',
 		'2022-05-14',
@@ -722,22 +722,19 @@ VALUES (
 		'2022-01-15',
 		32,
 		'cristian1011'
-	),
-	(
+	), (
 		'nc17',
 		'APERTA',
 		'2021-03-07',
 		25,
 		'silvia1008'
-	),
-	(
+	), (
 		'nc18',
 		'APERTA',
 		'2022-01-17',
 		27,
 		'davide1002'
-	),
-	(
+	), (
 		'nc19',
 		'APERTA',
 		'2021-10-10',
@@ -745,11 +742,8 @@ VALUES (
 		'francesco1014'
 	);
 
-
-
-
 -- AzioniCorrettive
-INSERT INTO Azioni(nc,dataInizio,dataFine,descrizione,risultato,tipo)VALUES
+INSERT INTO Azioni(nc,dataInizio,dataScadenza,descrizione,risultato,tipo)VALUES
 	(1,'2020-09-19','2020-09-27','aggiunto diluente per rendere meno densa la vernice01','vernice01 più liquida','CORRETTIVA'),
 	(3,'2021-01-17','2021-01-20','fatto reclamo a PIVA:19980470438','reso e cambio della merce','CORRETTIVA'),
 	(4,'2021-03-30','2021-04-05','fatto reclamo a PIVA:70088570438','reso e cambio della merce','CORRETTIVA'),
@@ -771,7 +765,7 @@ INSERT INTO Azioni(nc,dataInizio,dataFine,descrizione,risultato,tipo)VALUES
 	(28,'2021-07-30','2021-07-08','descrizione','risulatato','CORRETTIVA'),
 	(29,'2021-07-30','2021-07-08','descrizione','risulatato','CORRETTIVA'),
 	(27,'2021-10-30','2021-11-08','descrizione','risulatato','CORRETTIVA');
-INSERT INTO Azioni(nc, dataInizio, dataFine, descrizione, tipo)VALUES 
+INSERT INTO Azioni(nc, dataInizio, dataScadenza, descrizione, tipo)VALUES 
     (5,'2022-08-10','2022-08-11','descrizione','VERIFICA'),
 	(6,'2022-09-10','2022-09-11','descrizione','VERIFICA'),
 	(7,'2022-10-10','2022-10-11','descrizione','VERIFICA'),
@@ -783,7 +777,7 @@ INSERT INTO Azioni(nc, dataInizio, dataFine, descrizione, tipo)VALUES
 	(20,'2022-01-12','2022-01-15','descrizione','VERIFICA'),
 	(21,'2022-01-12','2022-01-16','descrizione','VERIFICA'),
 	(23,'2022-01-12','2022-01-17','descrizione','VERIFICA');
-INSERT INTO Azioni(dataInizio, dataFine, descrizione, tipo)VALUES 
+INSERT INTO Azioni(dataInizio, dataScadenza, descrizione, tipo)VALUES 
     ('2021-09-20','2022-04-15','descriozne','PREVENTIVA'),	
 	('2021-01-20','2022-04-15','descriozne','PREVENTIVA'),	
 	('2021-02-20','2022-04-15','descriozne','PREVENTIVA'),	
@@ -828,11 +822,3 @@ VALUES
 	('davide1002', 28),
 	('riccardo1017',29),
 	('federico1007',30);
-
-
-
-
-	
-    
-    
-   

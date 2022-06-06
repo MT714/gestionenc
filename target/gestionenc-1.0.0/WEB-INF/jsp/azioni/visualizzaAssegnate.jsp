@@ -26,7 +26,7 @@
                                         <td>${a.codice}</td>
                                         <td>${a.nc}</td>
                                         <td style="min-width:100px;">${a.dataInizio}</td>
-                                        <td style="min-width:100px;">${a.dataFine}</td>
+                                        <td style="min-width:100px;">${a.dataScadenza}</td>
                                         <td>${a.descrizione}</td>
                                         <td>${a.tipo}</td>
                                     </tr>
@@ -61,7 +61,7 @@
                                         <td>${a.codice}</td>
                                         <td>${a.nc}</td>
                                         <td style="min-width:100px;">${a.dataInizio}</td>
-                                        <td style="min-width:100px;">${a.dataFine}</td>
+                                        <td style="min-width:100px;">${a.dataScadenza}</td>
                                         <td>${a.descrizione}</td>
                                         <td>${a.risultato}</td>
                                         <td>${a.tipo}</td>

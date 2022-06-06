@@ -53,7 +53,7 @@
                     <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
                         <div class="ms-3">
                             <p class="mb-2">Data Fine</p>
-                            <h6 class="mb-0">${azione.dataFine}</h6>
+                            <h6 class="mb-0">${azione.dataScadenza}</h6>
                         </div>
                     </div>
                 </div>
